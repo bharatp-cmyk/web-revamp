@@ -1,0 +1,44 @@
+# Website (staging)
+
+The new company website, built with [Astro](https://astro.build) and published by GitHub Pages.
+Staging address: `https://bharatp-cmyk.github.io/web-revamp/`
+
+Everything is plain files. Edit them in GitHub's web editor (press `.` on the repo page, or open a file and click the pencil). Every change is saved in history and can be undone.
+
+## Where things live
+
+| To change… | Edit this |
+|---|---|
+| Menu items, offices, social links, form address, site address | `src/data/site.json` |
+| Homepage text (every section) | `src/data/home.json` |
+| Homepage section order, add or remove a section | `src/pages/index.astro` |
+| How a homepage section looks | `src/components/home/<Section>.astro` (one file per section) |
+| Colours, fonts, spacing | `src/styles/theme.css` |
+| Header and menu style | `src/components/ui/Header.astro` |
+| Footer, contact block, office clocks | `src/components/ui/Footer.astro` |
+| Case studies | `src/content/case-studies/` (one `.md` file each) |
+| Solutions (by sector) | `src/content/solutions/` |
+| Insights / blog posts | `src/content/insights/` (the site shows the newest 3) |
+| Team's Corner posts | `src/content/corner/` |
+| Client testimonials | `src/content/testimonials/` (`draft: false` to show) |
+| Old tibil.ai address → new address | `src/data/redirects.json` |
+| Region-specific text (Australia, USA) | `"regional"` blocks in `src/data/home.json` |
+| Images (team photo etc.) | put files in `public/img/`, then reference them as `/img/name.jpg` |
+
+## How publishing works
+
+- Any change to `main` rebuilds and publishes the site in a minute or two (**Actions** tab shows progress).
+- Contributions arrive as GitHub issues. Add the **approved** label and they're published automatically. See `docs/GATEKEEPER.md`.
+- Forms (contact and contribute) send to a Google Apps Script. See `apps-script/README.md`.
+
+## Moving to the TibilAI organisation / tibil.ai
+
+1. Repo Settings › General › Transfer ownership › `tibilai`.
+2. In `src/data/site.json` set `siteUrl` and `basePath`:
+   - TibilAI staging: `"https://tibilai.github.io"` and `"/web-revamp"`
+   - Live: `"https://tibil.ai"` and `""`
+3. For the live domain: Settings › Pages › Custom domain › `tibil.ai`, then point the domain's DNS to GitHub Pages. Leave the email (MX) records untouched.
+
+## Working on it locally (optional)
+
+`npm install` then `npm run dev`.

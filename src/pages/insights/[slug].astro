@@ -1,0 +1,19 @@
+---
+// INSIGHT POST TEMPLATE. Content from src/content/insights/<slug>.md.
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { url, fmtDate } from '../../scripts/url';
+export async function getStaticPaths() {
+  return (await getCollection('insights')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props; const d = p.data; const { Content } = await render(p);
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString(), author: { '@type': 'Person', name: d.author } };
+---
+<Base title={d.title} description={d.summary} schema={schema}>
+  <article class="w" style="padding-bottom:clamp(80px,12vh,140px)">
+    <div class="pg"><a class="tl" href={url('/insights/')}>← Insights</a><span class="tag" style="display:block;margin:22px 0 12px">{d.category}</span>
+      <h1 class="rv" style="max-width:18ch">{d.title}</h1><p class="by fade">{d.author} · {fmtDate(d.date)} · {d.readMinutes} min read</p></div>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>.by{color:var(--ink3);font-size:15px;margin-top:20px}</style>

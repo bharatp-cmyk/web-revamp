@@ -1,0 +1,38 @@
+# GATEKEEPER FLOW: add the label "approved" to a submission issue and this turns it into a page,
+# commits it, comments on the issue and closes it. The "Deploy site" workflow then publishes the site.
+name: Publish approved submission
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  publish:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Turn the issue into a content file
+        id: make
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
+        run: node .github/scripts/publish-issue.mjs
+      - name: Commit
+        run: |
+          git config user.name "site-publisher"
+          git config user.email "site-publisher@users.noreply.github.com"
+          git add src/content
+          git commit -m "Publish #${{ github.event.issue.number }}: ${{ steps.make.outputs.file }}" || echo "nothing to commit"
+          git push
+      - name: Tell the contributor and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Published as \`${{ steps.make.outputs.file }}\`. It will be live in a minute or two."
+          gh issue close ${{ github.event.issue.number }}

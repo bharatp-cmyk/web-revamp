@@ -1,0 +1,38 @@
+---
+// 10 · TEAM'S CORNER. Latest 6 posts from src/content/corner/, newest first. Text: home.json → "corner".
+import home from '../../data/home.json';
+import { url, fmtDate } from '../../scripts/url';
+import { getCollection } from 'astro:content';
+const c = home.corner;
+const posts = (await getCollection('corner', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
+const tones = ['#0751FF', '#24D8FF', '#9966FF', '#0B1533', '#24D8FF', '#0751FF'];
+---
+<section class="sec" id="corner" data-rail="Team's Corner">
+  <div class="w">
+    <div class="hrow"><h2 class="rv">{c.title}</h2><div class="fade"><p class="sup">{c.support}</p><div class="lk"><a class="tl" href={url(c.link.href)}>{c.link.label} <span class="arr">→</span></a><a class="tl" href={url(c.contribute.href)}>{c.contribute.label} <span class="arr">→</span></a></div></div></div>
+    <div class="feed">
+      {posts.map((p, i) => (
+        <a class="post fade" href={url(`/team-corner/#${p.id}`)} style={`--t:${tones[i % tones.length]};transition-delay:${i * 70}ms`}>
+          <div class="img">{p.data.image ? <img src={url(p.data.image)} alt="" loading="lazy" /> : <span class="kind">{p.data.kind}</span>}</div>
+          <div class="meta"><span class="who"><i>{p.data.author.slice(0, 1)}</i>{p.data.author} · {p.data.team}</span><b>{p.data.title}</b><span class="dt">{fmtDate(p.data.date)}{p.data.sample && ' · sample'}</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.lk{display:flex;gap:22px;flex-wrap:wrap}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{display:block;text-decoration:none;background:var(--surf);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .5s}
+.post:hover{transform:translateY(-5px);box-shadow:0 26px 50px -30px rgba(11,21,51,.35),0 0 0 1px var(--line)}
+.img{aspect-ratio:4/3;background:color-mix(in srgb,var(--t) 14%,#fff);position:relative;display:grid;place-items:center;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}
+.img::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t) 40%,transparent),transparent 70%);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translate(12%,-8%) scale(1.1)}}
+.kind{position:relative;font:500 14px var(--mono);color:var(--ink);background:#fff;padding:6px 12px;border-radius:99px}
+.meta{padding:16px 18px 18px;display:grid;gap:6px}.meta b{font-weight:500;font-size:17px;line-height:1.3}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}.who i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-size:12px}
+.dt{font:12px var(--mono);color:var(--ink3)}
+@media(max-width:860px){.feed{grid-template-columns:1fr 1fr}}@media(max-width:560px){.feed{grid-template-columns:1fr}}
+</style>

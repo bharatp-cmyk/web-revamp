@@ -1,0 +1,33 @@
+---
+// 11 · CLIENT VOICES. Published testimonials from src/content/testimonials/ (draft: false). Shows a holding card until the first one is approved.
+import home from '../../data/home.json';
+import { getCollection } from 'astro:content';
+const v = home.voices;
+const items = await getCollection('testimonials', ({ data }) => !data.draft);
+---
+<section class="sec" id="voices">
+  <div class="w">
+    <div class="hrow"><h2 class="rv">{v.title}</h2><p class="sup fade">{v.support}</p></div>
+    {items.length ? (
+      <div class="vs">{items.map((t) => (
+        <figure class="v fade">{t.data.video ? <div class="vid"><iframe src={t.data.video} title={`${t.data.name}, ${t.data.organisation}`} loading="lazy" allowfullscreen></iframe></div> : null}
+          <blockquote>“{t.data.quote}”</blockquote><figcaption><b>{t.data.name}</b> · {t.data.role}, {t.data.organisation}</figcaption></figure>
+      ))}</div>
+    ) : (
+      <div class="empty fade"><div class="wave">{Array.from({ length: 28 }).map((_, i) => <i style={`animation-delay:${(i * 0.07).toFixed(2)}s`}></i>)}</div>
+        <p>Client recordings appear here once approved. Clients get a private link to record a short video.</p></div>
+    )}
+  </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.v{margin:0;background:var(--surf);border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:24px}
+.vid{aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:16px}.vid iframe{width:100%;height:100%;border:0}
+blockquote{margin:0 0 14px;font-size:20px;line-height:1.4;letter-spacing:-.01em}figcaption{font-size:14px;color:var(--ink2)}figcaption b{font-weight:500;color:var(--ink)}
+.empty{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:var(--surf);border-radius:22px;box-shadow:0 0 0 1px var(--line);padding:32px}
+.empty p{margin:0;color:var(--ink2)}
+.wave{display:flex;gap:4px;align-items:center;height:60px}.wave i{width:4px;height:100%;border-radius:2px;background:var(--grad);animation:wv 1.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes wv{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+@media(max-width:600px){.empty{grid-template-columns:1fr}}
+</style>

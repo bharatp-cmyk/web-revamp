@@ -1,0 +1,5 @@
+---
+// Tibil logo. wordColor sets the "tibil" letters; the loop keeps its brand colours.
+const { wordColor = '#0751ff', height = 30, label = 'Tibil' } = Astro.props;
+---
+<svg viewBox="0 0 578 112" style={`height:${height}px;width:auto`} role="img" aria-label={label}><use href="#lm"/><use href="#lw" fill={wordColor}/></svg>

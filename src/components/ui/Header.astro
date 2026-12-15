@@ -1,0 +1,82 @@
+---
+// HEADER + MENU. Menu items come from src/data/site.json ("nav"). Edit that file to change the menu.
+import site from '../../data/site.json';
+import Logo from './Logo.astro';
+import { url } from '../../scripts/url';
+const chev = '<svg viewBox="0 0 10 6" width="10"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+---
+<header class="hd" id="hd">
+  <div class="w bar">
+    <a class="logo" href={url('/')} aria-label="Home"><Logo height={30} /></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      {site.nav.map((item) => item.children ? (
+        <div class="mi">
+          <a class="top" href={url(item.href)} aria-haspopup="true">{item.label} <span class="chev" set:html={chev} /></a>
+          <div class="mega">
+            {item.children.map((g) => (
+              <div class="c"><span class="h">{g.group}</span>{g.items.map((l) => <a href={url(l.href)}>{l.label}</a>)}</div>
+            ))}
+            {item.promo && <a class="promo" href={url(item.promo.href)}><b>{item.promo.title}</b><span>{item.promo.text} →</span></a>}
+          </div>
+        </div>
+      ) : (
+        <div class="mi"><a class="top" href={url(item.href)}>{item.label}</a></div>
+      ))}
+      <a class="btn cta" href={url(site.cta.href)}>{site.cta.label} <span class="arr">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hd{position:sticky;top:0;z-index:50;transition:transform .5s var(--ease),background .4s,box-shadow .4s}
+.hd.solid{background:rgba(250,251,253,.92);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd.hide{transform:translateY(-100%)}
+.bar{display:flex;align-items:center;gap:4px;height:76px}
+.logo{display:block;margin-right:auto;line-height:0}
+.mi{position:relative}
+.top{font-size:15px;color:var(--ink);padding:10px 14px;min-height:44px;text-decoration:none;display:flex;align-items:center;gap:7px;border-radius:999px;transition:background .25s}
+.top:hover,.mi.open .top{background:var(--mist)}
+.chev{display:inline-flex;transition:transform .3s var(--ease)}.mi.open .chev{transform:rotate(180deg)}
+.mega{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;width:min(760px,92vw);background:var(--surf);border-radius:18px;box-shadow:0 30px 60px -24px rgba(11,21,51,.28),0 0 0 1px var(--line);padding:26px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:28px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .35s var(--ease)}
+.mi.open .mega{opacity:1;visibility:visible;transform:none}
+.c{display:flex;flex-direction:column;gap:2px}.h{font:12px var(--mono);color:var(--ink3);margin-bottom:8px}
+.c a{text-decoration:none;font-size:15px;padding:7px 10px;margin:0 -10px;border-radius:8px;transition:background .2s}.c a:hover{background:var(--mist)}
+.promo{background:var(--ink);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden;text-decoration:none}
+.promo::before{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 70%)}
+.promo b{font-weight:500;font-size:19px;line-height:1.2;position:relative}.promo span{font-size:14px;color:#9FB6E8;position:relative}
+.cta{margin-left:12px;min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease)}.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.burger[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:1020px){.burger{display:block}.nav{position:fixed;inset:76px 0 0;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px var(--gutter) 40px;overflow:auto;display:none}.nav.show{display:flex}.mega{position:static;translate:none;width:auto;box-shadow:none;padding:4px 14px 16px;grid-template-columns:1fr;display:none;opacity:1;visibility:visible;transform:none}.mi.open .mega{display:grid}.top{font-size:22px;padding:14px 0;justify-content:space-between}.cta{margin:16px 0 0;justify-content:center}}
+@media(min-width:1021px){.nav{display:flex;align-items:center}}
+</style>
+
+<script>
+  const hd = document.getElementById('hd')!, nav = document.getElementById('nav')!, bg = document.getElementById('burger')!;
+  const mis = [...document.querySelectorAll<HTMLElement>('.mi')];
+  const closeAll = () => mis.forEach((m) => m.classList.remove('open'));
+  const desktop = matchMedia('(hover:hover) and (min-width:1021px)').matches;
+  mis.forEach((m) => {
+    if (!m.querySelector('.mega')) return;
+    const top = m.querySelector<HTMLAnchorElement>('.top')!;
+    if (desktop) {
+      let t: number;
+      m.addEventListener('mouseenter', () => { clearTimeout(t); mis.forEach((x) => x !== m && x.classList.remove('open')); m.classList.add('open'); });
+      m.addEventListener('mouseleave', () => { t = window.setTimeout(() => m.classList.remove('open'), 120); });
+    } else {
+      top.addEventListener('click', (e) => { if (!m.classList.contains('open')) { e.preventDefault(); closeAll(); m.classList.add('open'); } });
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); nav.classList.remove('show'); bg.setAttribute('aria-expanded', 'false'); } });
+  bg.addEventListener('click', () => { const s = nav.classList.toggle('show'); bg.setAttribute('aria-expanded', String(s)); });
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (a.classList.contains('top') && !desktop && a.parentElement!.querySelector('.mega')) return; nav.classList.remove('show'); closeAll(); bg.setAttribute('aria-expanded', 'false'); }));
+  let last = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY; hd.classList.toggle('solid', y > 40);
+    if (y > last + 6 && y > 200 && !nav.classList.contains('show') && !document.querySelector('.mi.open')) hd.classList.add('hide');
+    else if (y < last - 6) hd.classList.remove('hide');
+    last = y;
+  }, { passive: true });
+</script>

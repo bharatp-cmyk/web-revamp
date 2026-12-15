@@ -1,0 +1,59 @@
+{
+  "_help": "Site-wide settings. Change the address when the site moves (staging -> TibilAI -> tibil.ai).",
+  "siteUrl": "https://bharatp-cmyk.github.io",
+  "basePath": "/web-revamp",
+  "name": "Tibil Solutions",
+  "shortName": "Tibil",
+  "tagline": "Data. Decisions. Action!",
+  "description": "Tibil connects data across banks, plants, retailers and public programmes so the people who decide can act. Data, AI and application engineering since 2009.",
+  "formEndpoint": "",
+  "analytics": { "ga4": "", "clarity": "" },
+  "nav": [
+    { "label": "Solutions", "href": "#solutions", "children": [
+      { "group": "By sector", "items": [
+        { "label": "Banking and payments", "href": "/solutions/banking-payments/" },
+        { "label": "Manufacturing", "href": "/solutions/manufacturing/" },
+        { "label": "Retail", "href": "/solutions/retail/" },
+        { "label": "Public programmes", "href": "/solutions/public-programmes/" } ] },
+      { "group": "Try it", "items": [
+        { "label": "Data and AI maturity check", "href": "#assessment" },
+        { "label": "All solutions", "href": "/solutions/" } ] } ],
+      "promo": { "title": "One pattern, four sectors.", "text": "See how we connect data across owners", "href": "#solutions" } },
+    { "label": "Services", "href": "#how", "children": [
+      { "group": "Ways to work with us", "items": [
+        { "label": "Expert augmentation", "href": "/services/#expert-augmentation" },
+        { "label": "Custom solutions", "href": "/services/#custom-solutions" } ] },
+      { "group": "Our method", "items": [
+        { "label": "Assess, co-build, run, improve", "href": "/services/#method" } ] } ],
+      "promo": { "title": "Two ways to work with us. One method.", "text": "How we work", "href": "#how" } },
+    { "label": "Our work", "href": "#work" },
+    { "label": "Insights", "href": "#insights" },
+    { "label": "About", "href": "/about-us/", "children": [
+      { "group": "Company", "items": [
+        { "label": "About Tibil", "href": "/about-us/" },
+        { "label": "Our people", "href": "#people" },
+        { "label": "Team's Corner", "href": "/team-corner/" },
+        { "label": "Careers", "href": "/careers/" } ] },
+      { "group": "Take part", "items": [
+        { "label": "Contribute a post", "href": "/contribute/" } ] } ],
+      "promo": { "title": "Built in Bengaluru since 2009.", "text": "Meet the people", "href": "#people" } }
+  ],
+  "cta": { "label": "Talk to us", "href": "#contact" },
+  "offices": [
+    { "city": "Bengaluru, India", "tz": "Asia/Kolkata", "region": "in", "address": "Swamy Legato, Sy. No 20/7, Kadubeesanahalli, Bengaluru 560103" },
+    { "city": "Aurora, Illinois, USA", "tz": "America/Chicago", "region": "us", "address": "2300 Brookwood Ct., Aurora, IL 60502-9378" },
+    { "city": "Epping, NSW, Australia", "tz": "Australia/Sydney", "region": "au", "address": "25 Angus Ave, Epping NSW 2121" }
+  ],
+  "social": [
+    { "label": "LinkedIn", "href": "" },
+    { "label": "YouTube", "href": "" },
+    { "label": "X", "href": "" },
+    { "label": "Instagram", "href": "" }
+  ],
+  "regions": {
+    "in": { "label": "India" },
+    "us": { "label": "USA" },
+    "au": { "label": "Australia" }
+  },
+  "contactTopics": ["Building a team", "Solving a business problem", "Running a public programme", "Something else"]
+}

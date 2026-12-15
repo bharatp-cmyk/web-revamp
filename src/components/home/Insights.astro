@@ -1,0 +1,28 @@
+---
+// 12 · INSIGHTS. Newest 3 posts from src/content/insights/, automatically. Text: home.json → "insights".
+import home from '../../data/home.json';
+import { url } from '../../scripts/url';
+import { getCollection } from 'astro:content';
+const s = home.insights;
+const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<section class="sec" id="insights" data-rail="Insights">
+  <div class="w">
+    <div class="hrow"><h2 class="rv">{s.title}</h2><div class="fade"><p class="sup">{s.support}</p><a class="tl" href={url(s.link.href)}>{s.link.label} <span class="arr">→</span></a></div></div>
+    <ul class="il" id="il">
+      {posts.map((p, i) => <li><a href={url(`/insights/${p.id}/`)} data-p={i}><span class="ct">{p.data.category}</span><h3>{p.data.title}</h3><span class="dt">{p.data.date.toLocaleDateString('en-GB', { weekday: 'short' })} · {p.data.readMinutes} min</span><span class="ar">→</span></a></li>)}
+    </ul>
+  </div>
+  <div class="peek" id="peek"><svg id="pkS" viewBox="0 0 280 200" preserveAspectRatio="none"></svg></div>
+</section>
+
+<style>
+.il{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.il a{display:grid;grid-template-columns:180px minmax(0,1fr) 120px 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s var(--ease)}
+.il a:hover{padding-left:16px}
+.ct{font:13px var(--mono);color:var(--blue)}.il h3{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em}.dt{font-size:14px;color:var(--ink3)}
+.ar{font-size:22px;transition:transform .5s var(--ease)}.il a:hover .ar{transform:translateX(6px) rotate(-45deg)}
+.peek{position:fixed;left:0;top:0;width:280px;height:200px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:45;opacity:0;scale:.85;transition:opacity .35s,scale .45s var(--ease)}
+.peek.on{opacity:1;scale:1}.peek svg{width:100%;height:100%}
+@media(max-width:760px){.il a{grid-template-columns:1fr;gap:6px}.ar{display:none}}
+</style>

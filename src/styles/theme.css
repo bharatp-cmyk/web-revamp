@@ -1,0 +1,12 @@
+/* THEME: colours, fonts and spacing for the whole site. Change values here, everything updates.
+   Colours come from the Tibil logo. Light mode only. */
+:root {
+  color-scheme: light;
+  --bg: #FAFBFD; --surf: #fff; --ink: #0B1533; --ink2: #4A5470; --ink3: #8A93A8;
+  --line: #E3E7EF; --mist: #EEF2F9;
+  --blue: #0751FF; --cyan: #24D8FF; --violet: #9966FF;
+  --grad: linear-gradient(100deg, #0751FF, #24D8FF);
+  --font: Geist, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.2,.7,.1,1);
+  --radius-card: 22px; --wrap: 1360px; --gutter: max(5vw, 20px);
+}

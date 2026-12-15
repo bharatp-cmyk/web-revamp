@@ -1,0 +1,38 @@
+---
+// 7 · PROOF. Three featured stories (home.json → "proof") then case studies marked featured: true. Sideways scroll.
+import home from '../../data/home.json';
+import { url } from '../../scripts/url';
+import { getCollection } from 'astro:content';
+const p = home.proof;
+const cases = (await getCollection('case-studies', ({ data }) => data.featured && !data.draft)).slice(0, 5);
+---
+<section class="prf" id="work" data-rail="Proof">
+  <div class="st">
+    <div class="trk" id="trk">
+      <div class="intro"><h2 class="rv">{p.title}</h2><p class="sup fade">{p.support}</p><a class="tl fade" href={url('/case-studies/')}>All case studies <span class="arr">→</span></a></div>
+      {p.featured.map((f, i) => (
+        <article class="card big"><div class="vis" data-c={i}></div><div class="bd"><span class="tag">{f.tag}</span><div class="mt">{f.metric}</div><h3>{f.client}</h3><p>{f.text}</p></div></article>
+      ))}
+      {cases.map((c, i) => (
+        <a class="card" href={url(`/case-studies/${c.id}/`)}><div class="vis" data-c={i + 3}></div><div class="bd"><span class="tag">{c.data.industry} · {c.data.function}</span>{c.data.metric && <div class="mt">{c.data.metric}</div>}<h3>{c.data.title}</h3></div></a>
+      ))}
+    </div>
+    <div class="prog"><i id="pg"></i></div>
+  </div>
+</section>
+
+<style>
+.prf{position:relative;background:var(--bg)}
+.st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.trk{display:flex;gap:28px;padding-left:var(--gutter);will-change:transform}
+.intro{flex:0 0 min(460px,80vw);padding-right:20px}.intro .sup{margin-top:20px}
+.card{flex:0 0 min(400px,76vw);height:min(68vh,600px);border-radius:var(--radius-card);background:var(--surf);box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s}
+.card.big{flex-basis:min(480px,80vw)}
+a.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,21,51,.35),0 0 0 1px var(--line)}
+.vis{flex:1;position:relative;overflow:hidden;background:var(--mist);min-height:120px}.vis :global(svg){position:absolute;inset:0;width:100%;height:100%}
+.bd{padding:22px 24px 26px}.bd p{font-size:15px;color:var(--ink2);margin:10px 0 0}
+.mt{font-size:clamp(36px,3.4vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
+.bd h3{font-size:21px}
+.prog{position:absolute;left:var(--gutter);right:var(--gutter);bottom:6vh;height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink)}
+@media(max-width:760px){.prf{height:auto!important}.st{position:static;height:auto;padding:80px 0}.trk{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory}.card{scroll-snap-align:start}.prog{display:none}}
+</style>

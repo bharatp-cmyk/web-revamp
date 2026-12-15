@@ -1,0 +1,112 @@
+{
+  "_help": "Homepage text. Each block matches a file in src/components/home/. Change words here; change layout in the component. 'regional' overrides text for au or us visitors.",
+  "order": ["hero", "problem", "loop", "models", "why", "sectors", "proof", "assessment", "people", "corner", "voices", "insights"],
+  "hero": {
+    "title": "Convergence, by design.",
+    "subtitle": "Where people and AI meet.",
+    "support": "Decisions are made by people. We connect the data they need, across banks, plants, retailers and public programmes, and build it with them until it's used.",
+    "regional": {
+      "au": { "support": "Decisions are made by people. We connect the data they need across organisations, and build it with them until it's used. Accountable locally in Australia." },
+      "us": { "support": "Decisions are made by people. We connect the data they need across processors, networks and banks, and build it with them until it's used." }
+    },
+    "primary": { "label": "Start with a working session", "href": "#contact" },
+    "secondary": { "label": "How we work", "href": "#how" },
+    "photo": { "src": "", "alt": "The Tibil team" }
+  },
+  "problem": {
+    "statement": "Decisions are made by people. The data they need sits in systems no single owner controls.",
+    "people": [
+      { "role": "The risk analyst", "text": "Clearing a payment needs data from processors, card networks and banks." },
+      { "role": "The plant head", "text": "Choosing which line to fix means KPIs spread across facilities and platforms." },
+      { "role": "The merchandiser", "text": "Picking next season's designs needs sales data and outside trend signals together." },
+      { "role": "The coach", "text": "Helping a woman entrepreneur grow means brokering schemes, lenders and buyers by hand." }
+    ]
+  },
+  "loop": {
+    "title": "One method, from first look to everyday use.",
+    "steps": [
+      { "name": "Assess", "text": "Find where data and AI create the most value, and what's in the way." },
+      { "name": "Co-build", "text": "Build with the people who will use it, two to four rounds per workflow." },
+      { "name": "Run", "text": "Take it to production and keep it running, or hand it over." },
+      { "name": "Improve", "text": "Measure use and outcomes, then go round again." }
+    ]
+  },
+  "models": {
+    "title": "Two ways to work with us.",
+    "support": "Both follow the same loop: assess, co-build, run, improve.",
+    "items": [
+      { "id": "expert-augmentation", "name": "Expert augmentation", "line": "Your team, our experts.", "text": "Certified data, AI and app engineers join your team, build alongside your people and bring our method with them. You lead; scale up or down as you need.", "chips": ["You lead", "Scale up or down", "Our method included"] },
+      { "id": "custom-solutions", "name": "Custom solutions", "line": "Our team, your outcome.", "text": "We co-build the solution with your users, take it to production, then run it or hand it over. We own the outcome.", "chips": ["Co-built with users", "To production", "Run or hand over"] }
+    ]
+  },
+  "why": {
+    "title": "Three things set us apart.",
+    "items": [
+      { "name": "We connect across owners", "text": "We join systems that belong to different organisations: banks and payment processors, group companies, 100+ programme partners. Open standards, consent built in." },
+      { "name": "We co-build until it's used", "text": "We build with the people who will use it, two to four rounds per workflow, before anything scales. Adoption is designed in, not hoped for." },
+      { "name": "Enterprise and public, same rigour", "text": "Bank-grade engineering for payments and plants; field-tested design for public programmes. Each side makes us better at the other." }
+    ]
+  },
+  "sectors": {
+    "title": "One pattern, four sectors.",
+    "support": "Drag the line to move between enterprise and public work.",
+    "enterprise": { "label": "Enterprise", "title": "Banking, manufacturing, retail", "text": "Processors and bank files, KPIs across plants and group companies, sales with outside trend signals.", "links": [
+      { "label": "Banking and payments", "href": "/solutions/banking-payments/" },
+      { "label": "Manufacturing", "href": "/solutions/manufacturing/" },
+      { "label": "Retail", "href": "/solutions/retail/" } ] },
+    "public": { "label": "Public programmes", "title": "Coaches, officials, practitioners", "text": "Partner apps, government records and open networks, connected for the people in the field.", "links": [
+      { "label": "Public programmes", "href": "/solutions/public-programmes/" } ] }
+  },
+  "proof": {
+    "title": "Each convergence opened the next possibility.",
+    "support": "Three stories, then every case study.",
+    "featured": [
+      { "tag": "Payments · USA", "client": "Boost", "metric": "8+ years", "text": "Started with a custom data lake. Today we build and run its PayFac settlement-to-funding system, processor migrations and new payment integrations." },
+      { "tag": "Manufacturing · India", "client": "Hindalco, Aditya Birla Group", "metric": "−3.16 L/ton", "text": "Fuel oil saved in the cast house, where a scheduling engine fed by live furnace data replaced shift-by-shift guesswork. One of 42 initiatives across 7 group companies." },
+      { "tag": "Public programmes · India, South Africa", "client": "One brick at a time", "metric": "9 years", "text": "Each programme building on the last: EkStep and ShikshaLokam (2017), Reach to Teach (2021), cQube in 3 states (2023), Quest Alliance (2024), CRL Meghalaya and Bana Pele (2026)." }
+    ]
+  },
+  "assessment": {
+    "title": "Where does your data stand?",
+    "support": "Move the sliders for a quick read. The full assessment covers eight functional areas on a five-level scorecard.",
+    "areas": ["Data foundations", "Analytics and insight", "AI readiness", "Adoption in workflows"],
+    "cta": { "label": "Book the full assessment", "href": "#contact" }
+  },
+  "people": {
+    "title": "The people who make it happen.",
+    "support": "About 100 engineers, data scientists and designers, delivering from Bengaluru and accountable in India, the USA and Australia.",
+    "facts": [
+      { "value": "2009", "label": "Building since" },
+      { "value": "~100", "label": "Specialists" },
+      { "value": "3", "label": "Countries, local contracts" },
+      { "value": "4", "label": "Sectors" }
+    ],
+    "photo": { "src": "", "alt": "The Tibil team" },
+    "link": { "label": "Meet the team", "href": "/about-us/" }
+  },
+  "corner": {
+    "title": "From the floor.",
+    "support": "Team's Corner: what our people are learning, building and celebrating. Anyone at Tibil can post.",
+    "link": { "label": "Open Team's Corner", "href": "/team-corner/" },
+    "contribute": { "label": "Post something", "href": "/contribute/" }
+  },
+  "voices": {
+    "title": "In our clients' words.",
+    "support": "Short recordings from the people we build with."
+  },
+  "insights": {
+    "title": "What we're thinking about.",
+    "support": "Three at a time, a new one every Wednesday.",
+    "link": { "label": "All insights", "href": "/insights/" }
+  },
+  "closing": {
+    "title": "Tell us what you need to decide.",
+    "support": "We'll bring the right detail. Start with a two-hour working session with your team.",
+    "doors": [
+      { "q": "Building a team?", "a": "Expert augmentation: roles, engagement models and how our experts work inside your team.", "href": "/services/#expert-augmentation" },
+      { "q": "Solving a business problem?", "a": "Custom solutions, with the blueprint for your sector: banking and payments, manufacturing or retail.", "href": "/services/#custom-solutions" },
+      { "q": "Running a public programme?", "a": "How we co-build with field teams and hand over to government.", "href": "/solutions/public-programmes/" }
+    ]
+  },
+  "clients": ["Aditya Birla Group", "BFIL", "CreditAccess Grameen", "Muthoot Finance", "EkStep", "ShikshaLokam", "Quest Alliance", "Reach to Teach"]
+}

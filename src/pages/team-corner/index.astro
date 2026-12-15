@@ -1,0 +1,43 @@
+---
+// TEAM'S CORNER: every approved post from src/content/corner/, newest first. Posts arrive through /contribute/.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import { getCollection, render } from 'astro:content';
+import { url, fmtDate } from '../../scripts/url';
+const posts = (await getCollection('corner', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const rendered = await Promise.all(posts.map(async (p) => ({ p, C: (await render(p)).Content })));
+const kinds = [...new Set(posts.map((p) => p.data.kind))];
+---
+<Base title="Team's Corner" description="What the people at Tibil are learning, building and celebrating.">
+  <PageHead title="Team's Corner." support="Learning sessions, launches, milestones and moments from across Tibil. Anyone here can post; every post is reviewed before it goes live." crumb="From the floor" />
+  <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
+    <div class="top"><div class="kf" id="kf"><button class="on" data-k="">All</button>{kinds.map((k) => <button data-k={k}>{k}</button>)}</div><a class="btn" href={url('/contribute/')}>Post something <span class="arr">→</span></a></div>
+    <div class="feed">
+      {rendered.map(({ p, C }) => (
+        <article class="post" id={p.id} data-kind={p.data.kind}>
+          <div class="img">{p.data.image ? <img src={url(p.data.image)} alt="" loading="lazy" /> : <span class="kind">{p.data.kind}</span>}</div>
+          <div class="bd"><span class="who"><i>{p.data.author.slice(0, 1)}</i>{p.data.author} · {p.data.team}</span><h2>{p.data.title}</h2><div class="tx"><C /></div><span class="dt">{fmtDate(p.data.date)}{p.data.sample && ' · sample post'}</span></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.kf{display:flex;gap:8px;flex-wrap:wrap}.kf button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surf);cursor:pointer}.kf button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.feed{columns:3 320px;column-gap:18px}
+.post{break-inside:avoid;margin-bottom:18px;background:var(--surf);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.post:target{box-shadow:0 0 0 2px var(--blue)}
+.img{aspect-ratio:4/3;background:var(--mist);display:grid;place-items:center}.img img{width:100%;height:100%;object-fit:cover}
+.kind{font:500 14px var(--mono);background:#fff;padding:6px 12px;border-radius:99px}
+.bd{padding:18px 20px 20px}.bd h2{font-size:20px;letter-spacing:-.02em;margin:10px 0 8px}.tx{font-size:15px;color:var(--ink2)}.tx :global(p){margin:0 0 .6em}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}.who i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px}
+.dt{font:12px var(--mono);color:var(--ink3)}.post.hide{display:none}
+</style>
+<script>
+  document.getElementById('kf')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    document.querySelectorAll('#kf button').forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll<HTMLElement>('.post').forEach((p) => p.classList.toggle('hide', !!b.dataset.k && p.dataset.kind !== b.dataset.k));
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+// SERVICES: the two ways to work with us and the shared method. Text comes from home.json ("models", "loop").
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import home from '../../data/home.json';
+import { url } from '../../scripts/url';
+---
+<Base title="Services" description="Expert augmentation or custom solutions. Two ways to work with us, one method: assess, co-build, run, improve.">
+  <PageHead title="Two ways to work with us. One method." support="Bring our experts into your team, or hand us the outcome. Either way we follow the same loop." crumb="Services" />
+  {home.models.items.map((m, i) => (
+    <section class:list={['sec', { alt: i === 1 }]} id={m.id}><div class="w two">
+      <div><span class="tag">{m.line}</span><h2 class="rv">{m.name}</h2></div>
+      <div class="fade"><p class="sup">{m.text}</p><ul class="get">{m.chips.map((c) => <li>{c}</li>)}</ul><a class="btn" href={url('#contact')}>Talk about {m.name.toLowerCase()} <span class="arr">→</span></a></div>
+    </div></section>
+  ))}
+  <section class="sec" id="method"><div class="w"><h2 class="rv" style="margin-bottom:32px">The loop: assess, co-build, run, improve.</h2>
+    <ol class="loop">{home.loop.steps.map((s) => <li class="fade"><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol></div></section>
+</Base>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}.two .tag{display:block;margin-bottom:16px}
+.alt{background:var(--mist)}
+.get{list-style:none;padding:0;margin:20px 0 28px;border-top:1px solid var(--ink)}.get li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}.get li::before{content:"✓";color:var(--blue);font-weight:600}
+.loop{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.loop li{position:relative;background:var(--surf);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:24px}.loop li:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:28px;color:var(--blue)}
+.loop p{font-size:15px;color:var(--ink2);margin:10px 0 0}
+@media(max-width:860px){.two,.loop{grid-template-columns:1fr}.loop li::after{display:none}}
+</style>

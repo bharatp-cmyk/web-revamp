@@ -1,0 +1,51 @@
+---
+// HOMEPAGE. The order of sections below is the order on the page. Add, remove or reorder lines here.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Problem from '../components/home/Problem.astro';
+import Loop from '../components/home/Loop.astro';
+import Models from '../components/home/Models.astro';
+import Why from '../components/home/Why.astro';
+import Sectors from '../components/home/Sectors.astro';
+import Proof from '../components/home/Proof.astro';
+import Assessment from '../components/home/Assessment.astro';
+import People from '../components/home/People.astro';
+import Corner from '../components/home/Corner.astro';
+import Voices from '../components/home/Voices.astro';
+import Insights from '../components/home/Insights.astro';
+---
+<Base title="">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="hint" aria-hidden="true"><svg viewBox="0 0 130 28"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#24D8FF" stop-opacity="0"/><stop offset=".5" stop-color="#24D8FF"/><stop offset="1" stop-color="#0751FF"/></linearGradient></defs><path d="M2 14H120" stroke="url(#hg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/><path d="M110 5l12 9-12 9" fill="none" stroke="#0751FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+  <div class="home">
+    <Hero />
+    <Problem />
+    <Loop />
+    <Models />
+    <Why />
+    <Sectors />
+    <Proof />
+    <Assessment />
+    <People />
+    <Corner />
+    <Voices />
+    <Insights />
+  </div>
+</Base>
+
+<style is:global>
+  #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+  .home{position:relative;z-index:1}
+  #hint{position:fixed;left:0;top:0;z-index:46;pointer-events:none;width:130px;height:28px;margin:-14px 0 0;transform-origin:0 50%;transform:rotate(var(--a,0rad));opacity:0}
+  #hint svg{width:100%;height:100%;overflow:visible}
+  #hint.on{animation:hintA 2.6s var(--ease) forwards}#hint.on svg{animation:hintM 2.6s var(--ease) forwards}
+  @keyframes hintA{0%{opacity:0}18%{opacity:1}70%{opacity:1}100%{opacity:0}}@keyframes hintM{0%{transform:translateX(-14px)}100%{transform:translateX(18px)}}
+  .rail{position:fixed;right:22px;top:50%;translate:0 -50%;z-index:30;display:flex;flex-direction:column;gap:12px}
+  .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:12px;color:var(--ink3);height:14px}
+  .rail a span{opacity:0;transform:translateX(6px);transition:all .3s var(--ease);font-family:var(--mono)}
+  .rail a i{width:6px;height:6px;border-radius:50%;background:var(--ink3);opacity:.4;transition:all .35s var(--ease)}
+  .rail a:hover span,.rail a.on span{opacity:1;transform:none}.rail a.on{color:var(--ink)}.rail a.on i{opacity:1;background:var(--blue);height:22px;border-radius:3px}
+  @media(max-width:1020px){.rail{display:none}}
+</style>
+<script src="../scripts/home.js"></script>

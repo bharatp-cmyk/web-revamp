@@ -1,0 +1,28 @@
+---
+// 8 · MATURITY CHECK. Live sliders and a level ring. Text: home.json → "assessment".
+import home from '../../data/home.json';
+import { url } from '../../scripts/url';
+const a = home.assessment;
+---
+<section class="sec" id="assessment" data-rail="Maturity check">
+  <div class="w chk">
+    <div><h2 class="rv">{a.title}</h2><p class="sup fade" style="margin-top:22px">{a.support}</p><a class="btn fade mag" href={url(a.cta.href)} style="margin-top:12px">{a.cta.label} <span class="arr">→</span></a></div>
+    <div class="panel fade">
+      <div>{a.areas.map((ar, i) => <div class="sl"><label for={`sl${i}`}>{ar}<b id={`sv${i}`}>2</b></label><input type="range" id={`sl${i}`} min="1" max="5" step="1" value={[2, 3, 1, 2][i]} /></div>)}</div>
+      <div class="ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#0751FF"/><stop offset="1" stop-color="#24D8FF"/></linearGradient></defs><circle class="tr" cx="100" cy="100" r="88"/><circle class="vl" id="ringV" cx="100" cy="100" r="88" stroke-dasharray="553" stroke-dashoffset="553"/></svg><div class="lb"><b id="lvB">1</b><span>Level of 5</span></div></div>
+      <div class="lvn" id="lvn"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.panel{background:var(--surf);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 40px 80px -50px rgba(7,81,255,.35);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:32px;align-items:center}
+.sl{margin-bottom:18px}.sl label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}.sl label b{font:500 15px var(--mono);color:var(--blue)}
+.sl input{width:100%;accent-color:var(--blue);height:28px}
+.ring{position:relative;width:200px;height:200px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.tr{stroke:var(--mist)}.vl{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+.lb{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.lb b{font-size:54px;font-weight:500;letter-spacing:-.04em;line-height:1}.lb span{font-size:13px;color:var(--ink2)}
+.lvn{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.lvn i{height:6px;border-radius:3px;background:var(--mist);transition:background .5s}.lvn i.on{background:var(--blue)}
+@media(max-width:900px){.chk{grid-template-columns:1fr}.panel{grid-template-columns:1fr;justify-items:center}.panel>div:first-child{width:100%}}
+</style>

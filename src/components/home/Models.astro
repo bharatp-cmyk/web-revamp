@@ -1,0 +1,31 @@
+---
+// 4 · TWO WAYS TO WORK WITH US. Stacking cards. Text: home.json → "models".
+import home from '../../data/home.json';
+import { url } from '../../scripts/url';
+const m = home.models;
+---
+<section class="sec" id="models">
+  <div class="w">
+    <div class="hrow"><h2 class="rv">{m.title}</h2><p class="sup fade">{m.support}</p></div>
+    <div class="stks">
+      {m.items.map((it, i) => (
+        <article class={`stk k${i}`} id={it.id}>
+          <div><span class="ln">{it.line}</span><h3>{it.name}</h3><p>{it.text}</p><div class="chips">{it.chips.map((c) => <span>{c}</span>)}</div>
+            <a class="tl" href={url(`/services/#${it.id}`)}>More on {it.name.toLowerCase()} <span class="arr">→</span></a></div>
+          <div class="vz"><svg data-v={i} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.stk{position:sticky;border-radius:26px;padding:clamp(28px,4vw,56px);min-height:min(60vh,500px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-bottom:28px;transform-origin:50% 0}
+.stk h3{font-size:clamp(32px,3.6vw,54px);letter-spacing:-.035em;line-height:1;margin:6px 0 18px}
+.stk p{opacity:.8}.ln{font-size:18px;opacity:.75}
+.vz{border-radius:16px;position:relative;overflow:hidden}.vz svg{position:absolute;inset:0;width:100%;height:100%}
+.k0{top:110px;background:var(--surf);box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(11,21,51,.4)}.k0 .vz{background:var(--mist)}
+.k1{top:134px;background:var(--blue);color:#fff}.k1 .vz{background:rgba(255,255,255,.1)}.k1 .tl{color:#fff}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}.chips span{font-size:14px;padding:8px 16px;border-radius:99px;box-shadow:inset 0 0 0 1px currentColor;opacity:.85}
+@media(max-width:760px){.stk{grid-template-columns:1fr}.vz{min-height:180px}}
+</style>

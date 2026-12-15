@@ -1,0 +1,33 @@
+---
+// SOLUTIONS OVERVIEW. One card per file in src/content/solutions/, in "order".
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../../scripts/url';
+const sols = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Solutions" description="One pattern, four sectors: banking and payments, manufacturing, retail and public programmes.">
+  <PageHead title="One pattern, four sectors." support="We connect data that sits with different owners, then build with the people who decide. Pick your sector." crumb="Solutions" />
+  <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
+    <div class="grid">
+      {sols.map((s) => (
+        <a class="sc fade" href={url(`/solutions/${s.id}/`)}>
+          <h2>{s.data.title}</h2>
+          <dl><dt>Who decides</dt><dd>{s.data.whoDecides}</dd><dt>What we connect</dt><dd>{s.data.whatWeConnect}</dd><dt>Proof</dt><dd>{s.data.proof}</dd></dl>
+          <span class="tl">See the {s.data.title.toLowerCase()} blueprint <span class="arr">→</span></span>
+        </a>
+      ))}
+      <a class="sc dk fade" href={url('/#assessment')}><h2>Data and AI maturity check</h2><p>Where your data stands across eight functional areas, scored on five levels, with a roadmap.</p><span class="tl" style="color:#fff">Try the quick check <span class="arr">→</span></span></a>
+    </div>
+  </section>
+</Base>
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sc{display:flex;flex-direction:column;gap:18px;text-decoration:none;background:var(--surf);border-radius:24px;box-shadow:0 0 0 1px var(--line);padding:clamp(24px,3vw,40px);transition:transform .5s var(--ease),box-shadow .5s}
+.sc:hover{transform:translateY(-5px);box-shadow:0 30px 60px -40px rgba(11,21,51,.4),0 0 0 1px var(--line)}
+.sc h2{font-size:clamp(28px,3vw,44px)}
+dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:10px 16px;font-size:15px}dt{font:12px var(--mono);color:var(--ink3);padding-top:3px}dd{margin:0}
+.sc .tl{margin-top:auto;align-self:flex-start}
+.dk{background:var(--ink);color:#fff}.dk p{color:#C9D0DE}
+@media(max-width:800px){.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import ContactForm from '../../components/ui/ContactForm.astro';
+---
+<Base title="Contact" description="Tell us what you need to decide. Start with a two-hour working session with your team.">
+  <PageHead title="Tell us what you need to decide." support="We'll bring the right detail. Most conversations start with a two-hour working session with your team." crumb="Contact" />
+  <section class="w" style="padding-bottom:clamp(80px,12vh,140px);max-width:900px;margin-left:0"><ContactForm dark={false} /></section>
+</Base>

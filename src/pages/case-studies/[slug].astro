@@ -1,0 +1,24 @@
+---
+// CASE STUDY PAGE TEMPLATE. Content from src/content/case-studies/<slug>.md.
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { url, fmtDate } from '../../scripts/url';
+export async function getStaticPaths() {
+  return (await getCollection('case-studies')).map((c) => ({ params: { slug: c.id }, props: { c } }));
+}
+const { c } = Astro.props; const d = c.data; const { Content } = await render(c);
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    <section class="w pg"><a class="tl" href={url('/case-studies/')}>← Our work</a>
+      <h1 class="rv" style="margin-top:22px;max-width:18ch">{d.title}</h1>
+      <div class="meta fade"><span>{d.industry}</span><span>{d.function}</span><span>{d.service}</span><span>{fmtDate(d.date)}</span></div>
+      {d.metric && <div class="big fade"><b>{d.metric}</b><span>{d.metricLabel}</span></div>}
+    </section>
+    <section class="w prose" style="padding-bottom:clamp(80px,12vh,140px)"><p class="sup">{d.summary}</p><Content /></section>
+  </article>
+</Base>
+<style>
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.meta span{font-size:14px;padding:6px 14px;border-radius:99px;background:var(--mist)}
+.big{margin-top:32px}.big b{display:block;font-size:clamp(48px,6vw,88px);font-weight:500;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.big span{color:var(--ink2)}
+</style>

@@ -1,0 +1,11 @@
+---
+// REDIRECTS from old tibil.ai addresses. The list lives in src/data/redirects.json.
+import data from '../data/redirects.json';
+import { url } from '../scripts/url';
+export function getStaticPaths() {
+  return Object.entries(data.redirects).map(([from, to]) => ({ params: { old: from.replace(/^\/|\/$/g, '') }, props: { to } }));
+}
+const target = url(Astro.props.to);
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Moved</title><meta name="robots" content="noindex" /><link rel="canonical" href={target} /><meta http-equiv="refresh" content={`0; url=${target}`} /></head>
+<body><p>This page has moved to <a href={target}>{target}</a>.</p></body></html>

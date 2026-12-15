@@ -1,0 +1,27 @@
+---
+// 2 · THE PROBLEM. Statement lights word by word as you scroll; the four people appear around it. Text: home.json → "problem".
+import home from '../../data/home.json';
+const p = home.problem;
+---
+<section class="ten" id="problem" data-rail="The problem">
+  <div class="st"><div class="w in">
+    <p class="stmt" id="tw">{p.statement}</p>
+    <div class="ppl">
+      {p.people.map((x, i) => <div class={`pp p${i}`} data-k={i}><b>{x.role}</b><span>{x.text}</span></div>)}
+    </div>
+  </div></div>
+</section>
+
+<style>
+.ten{height:260vh;position:relative;z-index:1}
+.st{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.in{width:100%;position:relative;height:100%;display:flex;align-items:center}
+.stmt{font-size:clamp(30px,4vw,60px);line-height:1.08;letter-spacing:-.035em;font-weight:500;max-width:min(18ch,48vw);margin:0}
+.stmt :global(span){opacity:.14;transition:opacity .25s}.stmt :global(span.lit){opacity:1}
+.ppl{position:absolute;inset:0;pointer-events:none}
+.pp{position:absolute;width:min(260px,20vw);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:16px;padding:16px 18px;box-shadow:0 0 0 1px var(--line),0 20px 40px -30px rgba(11,21,51,.4);opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.pp.on{opacity:1;transform:none}
+.pp b{display:block;font-weight:500;font-size:16px;margin-bottom:4px}.pp span{font-size:14px;color:var(--ink2)}
+.p0{right:var(--gutter);top:12vh}.p1{right:calc(var(--gutter) + min(290px,22vw));top:30vh}.p2{right:var(--gutter);top:50vh}.p3{right:calc(var(--gutter) + min(290px,22vw));top:68vh}
+@media(max-width:860px){.ten{height:auto}.st{position:static;height:auto;padding:80px 0}.in{flex-direction:column;align-items:flex-start;height:auto}.ppl{position:static;display:grid;gap:12px;margin-top:28px;width:100%}.pp{position:static;width:auto;opacity:1;transform:none}.stmt :global(span){opacity:1}}
+</style>

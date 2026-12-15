@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import { url } from '../scripts/url';
+---
+<Base title="Page not found" noindex={true}>
+  <PageHead title="This page has moved or doesn't exist." support="Try the menu, or go back to the homepage." />
+  <section class="w" style="padding-bottom:clamp(80px,12vh,140px)"><a class="btn" href={url('/')}>Back to home <span class="arr">→</span></a></section>
+</Base>

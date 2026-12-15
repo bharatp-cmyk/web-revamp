@@ -1,0 +1,39 @@
+---
+// 1 · HERO. Text in home.json → "hero". Team photo: put the file in public/img/ and set hero.photo.src.
+import home from '../../data/home.json';
+import { url } from '../../scripts/url';
+const h = home.hero;
+const regional = JSON.stringify(Object.fromEntries(Object.entries(h.regional || {}).map(([k, v]) => [k, (v as any).support])));
+---
+<section class="hero w" id="top" data-rail="Statement">
+  <div class="txt">
+    <h1 class="rv">{h.title}</h1>
+    <p class="sub fade">{h.subtitle}</p>
+  </div>
+  <div class="row">
+    <figure class="photo fade">
+      {h.photo.src ? <img src={url(h.photo.src)} alt={h.photo.alt} /> : <div class="ph">Team photo goes here<br />public/img/team.jpg</div>}
+    </figure>
+    <div class="fade">
+      <p class="sup" data-regional={regional}>{h.support}</p>
+      <div class="act"><a class="btn mag" id="heroCta" href={url(h.primary.href)}>{h.primary.label} <span class="arr">→</span></a><a class="btn o mag" href={url(h.secondary.href)}>{h.secondary.label}</a></div>
+    </div>
+  </div>
+  <div class="cue"><span class="sc">Scroll<span class="ln"></span></span><span class="meter">Many owners, one picture <span class="bar"><i id="mtr"></i></span><b id="mtv">0%</b></span></div>
+</section>
+
+<style>
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(36px,7vh,80px) var(--gutter) 28px;position:relative;z-index:1}
+h1{font-size:clamp(52px,8.4vw,136px);line-height:.92;letter-spacing:-.05em;max-width:11ch}
+.sub{font-size:clamp(24px,2.6vw,40px);letter-spacing:-.03em;color:var(--ink2);margin:16px 0 0;font-weight:400}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(24px,4vh,44px)}
+.photo{margin:0;justify-self:start;width:min(100%,520px);aspect-ratio:16/10;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(11,21,51,.45)}
+.photo img{width:100%;height:100%;object-fit:cover}.photo .ph{height:100%;border-radius:0;background:rgba(238,242,249,.85)}
+.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.cue{display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);color:var(--ink3);border-top:1px solid var(--line);padding-top:16px;margin-top:36px}
+.sc{display:flex;align-items:center}.ln{width:1px;height:28px;background:var(--line);position:relative;overflow:hidden;margin-left:10px}.ln::after{content:"";position:absolute;inset:0;background:var(--blue);animation:drop 1.8s var(--ease) infinite}
+@keyframes drop{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+.meter{display:flex;align-items:center;gap:10px}.meter b{font-weight:500;color:var(--ink);min-width:3.2em;text-align:right}
+.bar{width:120px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grad)}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,9 @@
+---
+// Top of an inner page: a big title and a line of support text beside it.
+const { title, support = '', crumb = '' } = Astro.props;
+---
+<section class="w pg ph-head">
+  {crumb && <span class="tag">{crumb}</span>}
+  <div class="hrow" style="margin-bottom:0"><h1 class="rv">{title}</h1>{support && <p class="sup fade">{support}</p>}</div>
+</section>
+<style>.ph-head .tag{display:block;margin-bottom:18px}</style>
