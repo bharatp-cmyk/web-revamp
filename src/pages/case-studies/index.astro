@@ -10,7 +10,7 @@ const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean))] as
 const sectors = uniq(items.map((i) => i.data.sector)), fns = uniq(items.map((i) => i.data.function)), svs = uniq(items.map((i) => i.data.service));
 ---
 <Base title="Our work" description="Case studies across banking and payments, manufacturing, retail and public programmes.">
-  <PageHead title="Our work." support="Every case study, with the problem, what we built and what changed. Filter by sector, function or service." crumb="Case studies" />
+  <PageHead title="Our work." support="Each story covers who the work serves, what was going wrong, what Tibil built and what changed." crumb="Case studies" />
   <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
     <div class="flt" id="flt">
       <div><span>Sector</span><button data-f="sector" data-v="" class="on">All</button>{sectors.map((s) => <button data-f="sector" data-v={s}>{names[s]}</button>)}</div>
@@ -21,9 +21,9 @@ const sectors = uniq(items.map((i) => i.data.sector)), fns = uniq(items.map((i) 
     <div class="grid">
       {items.map((c) => (
         <a class="cc" href={url(`/case-studies/${c.id}/`)} data-sector={c.data.sector} data-function={c.data.function} data-service={c.data.service}>
-          <span class="tag">{names[c.data.sector]} · {c.data.function}</span>
-          {c.data.metric && <b class="mt">{c.data.metric}</b>}
-          <h2>{c.data.title}</h2><span class="sv">{c.data.service}</span>
+          <span class="tag">{c.data.tag}</span>
+          {c.data.metric && <b class="mt">{c.data.metric}<small>{c.data.metricLabel}</small></b>}
+          <h2>{c.data.title}</h2><p>{c.data.summary}</p><span class="sv">Read the story <span class="arr">→</span></span>
         </a>
       ))}
     </div>
@@ -38,8 +38,8 @@ const sectors = uniq(items.map((i) => i.data.sector)), fns = uniq(items.map((i) 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cc{display:flex;flex-direction:column;gap:10px;min-height:240px;text-decoration:none;background:var(--surf);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:24px;transition:transform .5s var(--ease),box-shadow .5s}
 .cc:hover{transform:translateY(-5px);box-shadow:0 30px 60px -40px rgba(11,21,51,.4),0 0 0 1px var(--line)}
-.cc h2{font-size:21px;letter-spacing:-.02em;line-height:1.25}.cc .sv{margin-top:auto;font-size:13px;color:var(--ink3)}
-.mt{font-size:34px;font-weight:500;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cc h2{font-size:21px;letter-spacing:-.02em;line-height:1.25}.cc p{margin:0;font-size:15px;color:var(--ink2)}.cc .sv{margin-top:auto;padding-top:6px;font-weight:500;color:var(--blue)}
+.mt{font-size:34px;font-weight:500;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}.mt small{display:block;font-size:13px;letter-spacing:0;margin-top:4px;color:var(--ink2);-webkit-text-fill-color:var(--ink2)}
 .cc.hide{display:none}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style>

@@ -1,19 +1,79 @@
 ---
-// INSIGHT POST TEMPLATE. Content from src/content/insights/<slug>.md.
+// INSIGHT POST TEMPLATE: full-bleed hero image, reading progress, contents list from the headings, key takeaways.
+// Content: src/content/insights/<slug>.md (image goes in public/img/insights/).
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { url, fmtDate } from '../../scripts/url';
 export async function getStaticPaths() {
   return (await getCollection('insights')).map((p) => ({ params: { slug: p.id }, props: { p } }));
 }
-const { p } = Astro.props; const d = p.data; const { Content } = await render(p);
-const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString(), author: { '@type': 'Person', name: d.author } };
+const { p } = Astro.props; const d = p.data; const { Content, headings } = await render(p);
+const others = (await getCollection('insights', ({ id, data }) => id !== p.id && !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: d.title, datePublished: d.date.toISOString(), author: { '@type': 'Organization', name: d.author }, image: d.image ? new URL(url(d.image), Astro.site).href : undefined };
 ---
 <Base title={d.title} description={d.summary} schema={schema}>
-  <article class="w" style="padding-bottom:clamp(80px,12vh,140px)">
-    <div class="pg"><a class="tl" href={url('/insights/')}>← Insights</a><span class="tag" style="display:block;margin:22px 0 12px">{d.category}</span>
-      <h1 class="rv" style="max-width:18ch">{d.title}</h1><p class="by fade">{d.author} · {fmtDate(d.date)} · {d.readMinutes} min read</p></div>
-    <div class="prose"><Content /></div>
-  </article>
+  <div class="prog" id="prog"></div>
+  <header class="hero" style={d.image ? `--img:url(${url(d.image)})` : ''}>
+    <div class="w in">
+      <a class="back" href={url('/insights/')}>← Insights</a>
+      <span class="cat">{d.category}</span>
+      <h1 class="rv">{d.title}</h1>
+      <p class="lede fade">{d.summary}</p>
+      <div class="meta fade"><span>{d.author}</span><span>{fmtDate(d.date)}</span><span>{d.readMinutes} min read</span></div>
+    </div>
+  </header>
+  <div class="w body">
+    <aside class="toc">
+      <span class="k">In this piece</span>
+      <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </aside>
+    <article class="art">
+      {d.takeaways.length > 0 && <div class="take fade"><span class="k">Key takeaways</span><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
+      <div class="prose"><Content /></div>
+      <a class="btn" href={url('/contact-us/')} style="margin-top:24px">Talk to our team <span class="arr">→</span></a>
+    </article>
+  </div>
+  {others.length > 0 && <section class="more"><div class="w"><span class="k">Keep reading</span><div class="mg">{others.map((o) => (
+    <a href={url(`/insights/${o.id}/`)} class="mc"><div class="im" style={o.data.image ? `background-image:url(${url(o.data.image)})` : ''}></div><span class="cat">{o.data.category}</span><h3>{o.data.title}</h3></a>
+  ))}</div></div></section>}
 </Base>
-<style>.by{color:var(--ink3);font-size:15px;margin-top:20px}</style>
+<style>
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--grad);z-index:60;box-shadow:0 0 12px rgba(36,216,255,.7)}
+.hero{position:relative;color:#fff;background:#060B22 var(--img) center/cover;min-height:min(78vh,720px);display:flex;align-items:flex-end;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,34,.25),rgba(6,11,34,.92) 78%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);pointer-events:none}
+.in{position:relative;z-index:1;padding-block:clamp(48px,8vh,96px);width:100%}
+.back{color:#9FB6E8;text-decoration:none;font-size:14px}.back:hover{color:#fff}
+.cat{display:inline-block;margin:24px 0 16px;font:13px var(--mono);color:var(--cyan);border:1px solid rgba(36,216,255,.45);border-radius:99px;padding:5px 12px;background:rgba(36,216,255,.08)}
+.hero h1{font-size:clamp(34px,5vw,72px);max-width:20ch;line-height:1;letter-spacing:-.04em}
+.lede{font-size:clamp(17px,1.5vw,22px);color:#C9D6F5;max-width:60ch;margin:22px 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.meta span{font:13px var(--mono);color:#9FB6E8;background:rgba(255,255,255,.06);border-radius:99px;padding:6px 12px}
+.body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-block:clamp(48px,8vh,96px)}
+.toc{position:sticky;top:100px;align-self:start}.k{display:block;font:12px var(--mono);color:var(--blue);margin-bottom:12px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}.toc li a{display:block;padding:8px 0 8px 16px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;font-size:14px;color:var(--ink2);line-height:1.35}
+.toc li a.on{border-color:var(--blue);color:var(--ink)}
+.art{max-width:72ch}
+.take{background:linear-gradient(160deg,#EEF4FF,#F4EFFF);border-radius:22px;padding:24px 26px;margin-bottom:36px;box-shadow:0 0 0 1px #D9E2F7}
+.take ul{margin:0;padding:0;list-style:none}.take li{padding:10px 0 10px 28px;position:relative;border-top:1px solid rgba(7,81,255,.1)}.take li:first-child{border-top:0}.take li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;border-radius:3px;background:var(--grad);transform:rotate(45deg)}
+.prose{font-size:clamp(17px,1.25vw,19px);line-height:1.75}
+.prose :global(h2){font-size:clamp(26px,2.4vw,34px);margin:1.8em 0 .6em;scroll-margin-top:100px}
+.prose :global(blockquote){margin:1.8em 0;padding:24px 28px;border-radius:20px;background:var(--ink);color:#fff;font-size:clamp(20px,1.8vw,26px);line-height:1.35;letter-spacing:-.015em;position:relative;overflow:hidden}
+.prose :global(blockquote::before){content:"";position:absolute;inset:auto -20% -60% auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.4),transparent 70%)}
+.prose :global(blockquote p){margin:0;position:relative}
+.prose :global(strong){font-weight:600;background:linear-gradient(transparent 62%,rgba(36,216,255,.28) 0)}
+.prose :global(ul){padding-left:1.2em}.prose :global(li){margin:.4em 0}
+.more{background:#EEF4FF;padding:clamp(56px,9vh,96px) 0}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mc{text-decoration:none;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #D3DFF6;padding-bottom:22px;transition:transform .5s var(--ease)}.mc:hover{transform:translateY(-5px)}
+.mc .im{aspect-ratio:16/8;background:#0B1533 center/cover}.mc .cat{margin:18px 22px 8px;color:var(--blue);border-color:#C6D6F7;background:#EEF4FF}.mc h3{padding:0 22px;font-size:21px}
+@media(max-width:900px){.body{grid-template-columns:1fr}.toc{position:static}.mg{grid-template-columns:1fr}}
+</style>
+<script>
+  const prog = document.getElementById('prog')!, art = document.querySelector('.art') as HTMLElement;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const tick = () => {
+    const r = art.getBoundingClientRect(); prog.style.width = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))) * 100 + '%';
+    let cur = 0; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 140) cur = i; }); links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', tick, { passive: true }); tick();
+</script>

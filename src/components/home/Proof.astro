@@ -7,6 +7,7 @@ const p = home.proof;
 const cases = (await getCollection('case-studies', ({ data }) => data.featured && !data.draft)).slice(0, 5);
 ---
 <section class="prf" id="work" data-rail="Proof">
+  <div class="w intro-m"><h2>{p.title}</h2><p class="sup">{p.support}</p><a class="tl" href={url('/case-studies/')}>All case studies <span class="arr">→</span></a></div>
   <div class="st">
     <div class="trk" id="trk">
       <div class="intro"><h2 class="rv">{p.title}</h2><p class="sup fade">{p.support}</p><a class="tl fade" href={url('/case-studies/')}>All case studies <span class="arr">→</span></a></div>
@@ -22,7 +23,7 @@ const cases = (await getCollection('case-studies', ({ data }) => data.featured &
 </section>
 
 <style>
-.prf{position:relative;background:var(--bg)}
+.prf{position:relative;background:#EEF4FF}
 .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
 .trk{display:flex;gap:28px;padding-left:var(--gutter);will-change:transform}
 .intro{flex:0 0 min(460px,80vw);padding-right:20px}.intro .sup{margin-top:20px}
@@ -34,5 +35,7 @@ a.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,21,
 .mt{font-size:clamp(36px,3.4vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
 .bd h3{font-size:21px}
 .prog{position:absolute;left:var(--gutter);right:var(--gutter);bottom:6vh;height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink)}
-@media(max-width:760px){.prf{height:auto!important}.st{position:static;height:auto;padding:80px 0}.trk{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory}.card{scroll-snap-align:start}.prog{display:none}}
+@media(max-width:760px){.prf{height:auto!important}.st{position:static;height:auto}.trk{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory}.card{scroll-snap-align:start}.prog{display:none}}
+.intro-m{display:none}
+@media(max-width:760px){.intro-m{display:block;padding-top:64px}.intro-m .sup{margin:14px 0 10px}.intro{display:none}.st{padding:24px 0 64px!important}.trk{padding-right:var(--gutter);gap:14px;scroll-padding-left:var(--gutter);-webkit-overflow-scrolling:touch}.card,.card.big{flex-basis:84vw;height:auto;min-height:440px}.vis{min-height:150px;flex:0 0 150px}}
 </style>

@@ -11,14 +11,14 @@ const [first, ...rest] = posts;
   <PageHead title="Three ideas at a time." support="A new one every Wednesday. When a new post goes up, the oldest comes off." crumb="Insights" />
   <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
     <div class="ins">
-      {first && <a class="lead fade" href={url(`/insights/${first.id}/`)}><div class="ph">Article image</div><span class="tag">{first.data.category}</span><h2>{first.data.title}</h2><p>{first.data.summary}</p><span class="dt">{fmtDate(first.data.date)} · {first.data.readMinutes} min</span></a>}
-      <div class="rest">{rest.map((p) => <a class="fade" href={url(`/insights/${p.id}/`)}><span class="tag">{p.data.category}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p><span class="dt">{fmtDate(p.data.date)} · {p.data.readMinutes} min</span></a>)}</div>
+      {first && <a class="lead fade" href={url(`/insights/${first.id}/`)}><div class="im" style={first.data.image ? `background-image:url(${url(first.data.image)})` : ''}></div><span class="tag">{first.data.category}</span><h2>{first.data.title}</h2><p>{first.data.summary}</p><span class="dt">{fmtDate(first.data.date)} · {first.data.readMinutes} min</span></a>}
+      <div class="rest">{rest.map((p) => <a class="fade sm" href={url(`/insights/${p.id}/`)}><div class="im s" style={p.data.image ? `background-image:url(${url(p.data.image)})` : ''}></div><span class="tag">{p.data.category}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p><span class="dt">{fmtDate(p.data.date)} · {p.data.readMinutes} min</span></a>)}</div>
     </div>
   </section>
 </Base>
 <style>
 .ins{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
-a{text-decoration:none}.lead .ph{aspect-ratio:16/9;margin-bottom:18px}.lead h2{font-size:clamp(28px,3vw,44px);margin:8px 0 12px}
+a{text-decoration:none}.im{aspect-ratio:16/9;margin-bottom:18px;border-radius:22px;background:#0B1533 center/cover;transition:transform .6s var(--ease)}a:hover .im{transform:scale(1.02)}.im.s{aspect-ratio:16/7;border-radius:16px;margin-bottom:12px}.lead h2{font-size:clamp(28px,3vw,44px);margin:8px 0 12px}
 .rest{display:grid;gap:22px;align-content:start}.rest a{display:block;border-top:1px solid var(--line);padding-top:18px}.rest h3{margin:6px 0 8px}
 p{color:var(--ink2);font-size:16px}.dt{font:12px var(--mono);color:var(--ink3)}
 @media(max-width:860px){.ins{grid-template-columns:1fr}}

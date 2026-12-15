@@ -11,9 +11,6 @@ const regional = JSON.stringify(Object.fromEntries(Object.entries(h.regional || 
     <p class="sub fade">{h.subtitle}</p>
   </div>
   <div class="row">
-    <figure class="photo fade">
-      {h.photo.src ? <img src={url(h.photo.src)} alt={h.photo.alt} /> : <div class="ph">Team photo goes here<br />public/img/team.jpg</div>}
-    </figure>
     <div class="fade">
       <p class="sup" data-regional={regional}>{h.support}</p>
       <div class="act"><a class="btn mag" id="heroCta" href={url(h.primary.href)}>{h.primary.label} <span class="arr">→</span></a><a class="btn o mag" href={url(h.secondary.href)}>{h.secondary.label}</a></div>
@@ -26,7 +23,7 @@ const regional = JSON.stringify(Object.fromEntries(Object.entries(h.regional || 
 .hero{min-height:calc(100vh - 76px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(36px,7vh,80px) var(--gutter) 28px;position:relative;z-index:1}
 h1{font-size:clamp(52px,8.4vw,136px);line-height:.92;letter-spacing:-.05em;max-width:11ch}
 .sub{font-size:clamp(24px,2.6vw,40px);letter-spacing:-.03em;color:var(--ink2);margin:16px 0 0;font-weight:400}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,56px);align-items:end;margin-top:clamp(24px,4vh,44px)}
+.row{display:flex;justify-content:flex-end;align-items:end;margin-top:clamp(28px,5vh,56px)}.row>div{width:min(420px,100%)}
 .photo{margin:0;justify-self:start;width:min(100%,520px);aspect-ratio:16/10;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(11,21,51,.45)}
 .photo img{width:100%;height:100%;object-fit:cover}.photo .ph{height:100%;border-radius:0;background:rgba(238,242,249,.85)}
 .act{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
@@ -35,5 +32,6 @@ h1{font-size:clamp(52px,8.4vw,136px);line-height:.92;letter-spacing:-.05em;max-w
 @keyframes drop{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
 .meter{display:flex;align-items:center;gap:10px}.meter b{font-weight:500;color:var(--ink);min-width:3.2em;text-align:right}
 .bar{width:120px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--grad)}
-@media(max-width:860px){.row{grid-template-columns:1fr}}
+@media(max-width:860px){.row{justify-content:flex-start}}
+@media(max-width:760px){.hero{min-height:calc(100svh - 76px);padding-top:28px}.meter{display:none}h1{font-size:clamp(46px,13vw,64px)}.sub{font-size:22px}.act{flex-direction:column}.act .btn{justify-content:center}}
 </style>

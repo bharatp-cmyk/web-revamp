@@ -22,9 +22,23 @@ const tw=$('#tw');tw.innerHTML=tw.textContent.trim().split(/\s+/).map(w=>`<span>
 
 /* 3 · loop: nodes + leader lines */
 const nodes=$$('.node'),lines=$('#lines');
-function drawLines(pin){const W=VW,H=VH,c=[W/2,H*(W<760?.42:.52)];lines.setAttribute('viewBox',`0 0 ${W} ${H}`);
-lines.innerHTML=nodes.map((n,i)=>{const r=n.getBoundingClientRect(),sr=n.parentElement.getBoundingClientRect();const nx=r.left-sr.left+(r.left+r.width/2<W/2?r.width:0),ny=r.top-sr.top+14;const mw=markW();const ex=c[0]+(nx<c[0]?-.28:.28)*mw,ey=c[1]+(ny<c[1]?-.08:.08)*mw;
-return `<line x1="${nx}" y1="${ny}" x2="${ex}" y2="${ey}" class="${pin>.32+i*.13?'on':''}"/>`}).join('')}
+function drawLines(pin){
+  /* place each step label next to its own point on the loop, with a short leader line */
+  if(VW<760){nodes.forEach((n,i)=>n.classList.toggle('on',pin>.32+i*.13));return}
+  const mw=markW(),u=mw/234,cx0=VW/2-117*u,cy0=VH*.52-56*u;
+  const A=[[LC[0]-56,LC[1],'l'],[RC[0]-6,RC[1]-56,'tr'],[RC[0]+56,RC[1]+4,'r'],[LC[0]+6,LC[1]+56,'bl']];
+  let svg='';
+  nodes.forEach((n,i)=>{const [lx,ly,side]=A[i];const ax=cx0+lx*u,ay=cy0+ly*u,on=pin>.32+i*.13;const w=n.offsetWidth,h=n.offsetHeight,g=56;
+    let x,y,ex,ey;
+    if(side==='l'){x=ax-g-w;y=ay-h/2;ex=ax-g+8;ey=ay}
+    else if(side==='r'){x=ax+g;y=ay-h/2;ex=ax+g-8;ey=ay}
+    else if(side==='tr'){x=ax+g*.6;y=ay-g-h;ex=ax+g*.6;ey=ay-g+2}
+    else{x=ax-g*.6-w;y=ay+g;ex=ax-g*.6;ey=ay+g-2}
+    x=clamp(x,16,VW-w-16);y=clamp(y,VH*.22,VH-h-16);
+    n.classList.toggle('l',side==='l'||side==='bl');n.classList.toggle('r',side==='r'||side==='tr');
+    n.style.transform=`translate(${x}px,${y}px)`;n.classList.toggle('on',on);
+    svg+=`<line x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}" class="${on?'on':''}"/><circle cx="${ax}" cy="${ay}" r="4" class="${on?'on':''}"/>`});
+  lines.setAttribute('viewBox',`0 0 ${VW} ${VH}`);lines.innerHTML=svg}
 
 /* 4 · models: card visuals + stacking */
 $$('.stk svg').forEach(s=>{const v=+s.dataset.v;let h='';
@@ -66,7 +80,7 @@ sls.forEach(x=>x.addEventListener('input',calc));calc();
 
 /* 12 · insights peek */
 const peek=$('#peek'),pkS=$('#pkS');let px=0,py=0,tx=0,ty=0;const pkC=[['#0751FF','#24D8FF'],['#9966FF','#24D8FF'],['#0B1533','#0751FF']];
-$$('#il a').forEach(a=>{a.addEventListener('mouseenter',()=>{const[c1,c2]=pkC[+a.dataset.p%3];pkS.innerHTML=`<defs><linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="280" height="200" fill="url(#pk)"/>`+Array.from({length:40},(_,i)=>`<circle cx="${(i*37)%280}" cy="${(i*53)%200}" r="${2+(i%4)}" fill="#fff" opacity=".35"/>`).join('');peek.classList.add('on')});a.addEventListener('mouseleave',()=>peek.classList.remove('on'))});
+$$('#il a').forEach(a=>{a.addEventListener('mouseenter',()=>{const[c1,c2]=pkC[+a.dataset.p%3];if(a.dataset.img){pkS.innerHTML=`<image href="${a.dataset.img}" width="280" height="200" preserveAspectRatio="xMidYMid slice"/>`;peek.classList.add('on');return}pkS.innerHTML=`<defs><linearGradient id="pk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="280" height="200" fill="url(#pk)"/>`+Array.from({length:40},(_,i)=>`<circle cx="${(i*37)%280}" cy="${(i*53)%200}" r="${2+(i%4)}" fill="#fff" opacity=".35"/>`).join('');peek.classList.add('on')});a.addEventListener('mouseleave',()=>peek.classList.remove('on'))});
 addEventListener('mousemove',e=>{tx=e.clientX+24;ty=e.clientY-100});
 
 /* magnetic buttons */
@@ -159,7 +173,7 @@ hint.classList.remove('on');void hint.offsetWidth;hint.classList.add('on');hintO
 /* scroll-driven UI */
 function onScroll(){SY=scrollY;
 const tp=clamp((SY-M.tTop)/(M.tH-VH));const lit=Math.floor(tp*tws.length*1.25);tws.forEach((w,i)=>w.classList.toggle('lit',i<lit));pps.forEach((p,i)=>p.classList.toggle('on',tp>.45+i*.12));
-const pin=clamp((SY-M.lTop)/(M.lH-VH));nodes.forEach((n,i)=>n.classList.toggle('on',pin>.32+i*.13));drawLines(pin);
+const pin=clamp((SY-M.lTop)/(M.lH-VH));drawLines(pin);
 if(!dragged){const r=split.getBoundingClientRect();const v=clamp(1-(r.top+r.height*.5)/VH);setCut(100-ease(clamp(v*1.8))*50)}
 if(VW>760){const pp=clamp((SY-M.pTop)/(M.pH-VH));trk.style.transform=`translateX(${-pp*(M.trW-VW+VW*.06)}px)`;$('#pg').style.width=pp*100+'%'}
 stks.forEach((s,i)=>{const n=stks[i+1];if(!n){s.style.transform='';return}const r=n.getBoundingClientRect(),sr=s.getBoundingClientRect();const k=clamp(1-(r.top-sr.top)/sr.height);s.style.transform=`scale(${1-k*.05})`;s.style.filter=`brightness(${1-k*.08})`});

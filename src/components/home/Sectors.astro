@@ -6,7 +6,7 @@ const s = home.sectors;
 ---
 <section class="sec" id="solutions" data-rail="Sectors">
   <div class="w">
-    <div class="hrow"><h2 class="rv">{s.title}</h2><p class="sup fade">{s.support}</p></div>
+    <div class="hrow"><h2 class="rv">{s.title}</h2><p class="sup fade"><span class="dsk">{s.support}</span></p></div>
     <div class="split fade" id="split">
       <div class="side ent"><svg id="entSvg" viewBox="0 0 1040 560" preserveAspectRatio="xMidYMid slice"></svg>
         <div class="tx"><span class="tag">{s.enterprise.label}</span><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p><div class="ls">{s.enterprise.links.map((l) => <a class="tl" href={url(l.href)}>{l.label} <span class="arr">→</span></a>)}</div></div></div>
@@ -29,4 +29,6 @@ const s = home.sectors;
 .hdl{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:0;z-index:3}
 .hdl::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff}
 .hdl button{position:absolute;top:50%;left:0;translate:-50% -50%;width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 10px 30px rgba(11,21,51,.18);cursor:grab;font:500 18px var(--font);color:var(--ink)}
+@media(max-width:760px){.split{height:auto;display:grid;gap:12px;border-radius:0;overflow:visible}.side{position:relative;min-height:420px;border-radius:24px;overflow:hidden;align-content:end;padding:18px}.soc{clip-path:none}.hdl{display:none}.tx{max-width:none}.soc .tx{justify-self:stretch}}
+@media(max-width:760px){.dsk{display:none}}
 </style>

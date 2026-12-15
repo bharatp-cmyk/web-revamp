@@ -2,31 +2,30 @@
 // 3 · THE LOOP. Particles converge into the Tibil mark; the four method steps appear around it. Text: home.json → "loop".
 import home from '../../data/home.json';
 const l = home.loop;
-const pos = ['n4', 'n2', 'n3', 'n1'];
+
 ---
 <section class="loop" id="how" data-rail="How we work">
   <div class="st">
     <svg id="lines"></svg>
     <div class="hdg"><h2 class="rv">{l.title}</h2></div>
-    {l.steps.map((s, i) => <div class={`node ${pos[i]}`}><b><i></i>{s.name}</b><p>{s.text}</p></div>)}
-    <p class="loopnote">Assess → Co-build → Run → Improve ↺</p>
+    <div class="nodes">{l.steps.map((s, i) => <div class={`node k${i}`}><b><i></i>{s.name}</b><p>{s.text}</p></div>)}</div>
   </div>
 </section>
 
 <style>
 .loop{height:340vh;position:relative;z-index:1}
 .st{position:sticky;top:0;height:100vh;overflow:hidden}
-.hdg{position:absolute;top:13vh;left:var(--gutter);max-width:min(560px,42vw)}
-.hdg h2{font-size:clamp(32px,3.8vw,58px)}
-.node{position:absolute;width:min(250px,22vw);opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.node.on{opacity:1;transform:none}
-.node b{display:flex;align-items:center;gap:10px;font-weight:500;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
-.node b i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(7,81,255,.12)}
-.node p{font-size:14px;color:var(--ink2);margin:0}
-.n1{left:var(--gutter);bottom:16vh}.n2{right:max(7vw,20px);top:16vh}.n3{right:max(7vw,20px);bottom:16vh}.n4{left:var(--gutter);top:44vh}
-.n2 b i{background:var(--cyan);box-shadow:0 0 0 5px rgba(36,216,255,.18)}.n3 b i{background:var(--violet);box-shadow:0 0 0 5px rgba(153,102,255,.15)}
+.hdg{position:absolute;top:12vh;left:var(--gutter);max-width:min(520px,40vw)}
+.hdg h2{font-size:clamp(30px,3.4vw,52px)}
+.node{position:absolute;left:0;top:0;width:220px;opacity:0;transition:opacity .7s var(--ease)}
+.node.on{opacity:1}
+.node b{display:flex;align-items:center;gap:10px;font-weight:500;font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
+.node b i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(7,81,255,.12);flex:none}
+.node p{font-size:14px;line-height:1.45;color:var(--ink2);margin:0}
+.k1 b i{background:var(--cyan);box-shadow:0 0 0 5px rgba(36,216,255,.18)}.k2 b i{background:var(--violet);box-shadow:0 0 0 5px rgba(153,102,255,.15)}
+.node.r{text-align:left}.node.l{text-align:right}.node.l b{flex-direction:row-reverse}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#lines :global(line){stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 5;opacity:0;transition:opacity .7s}#lines :global(line.on){opacity:.55}
-.loopnote{position:absolute;bottom:5vh;left:50%;translate:-50% 0;font:13px var(--mono);color:var(--ink3);margin:0;white-space:nowrap}
-@media(max-width:760px){.hdg{max-width:none;right:20px;top:10vh}.node{width:44vw}.n4,.n2{top:auto;bottom:34vh}}
+#lines :global(line){stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .7s}#lines :global(line.on){opacity:.7}
+#lines :global(circle){fill:var(--blue);opacity:0;transition:opacity .7s}#lines :global(circle.on){opacity:1}
+@media(max-width:760px){.hdg{max-width:none;right:var(--gutter);top:9vh}.nodes{position:absolute;left:var(--gutter);right:var(--gutter);bottom:12vh;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.node{position:static;width:auto;text-align:left!important}.node b{flex-direction:row!important;font-size:16px}.node p{font-size:13px}#lines{display:none}}
 </style>

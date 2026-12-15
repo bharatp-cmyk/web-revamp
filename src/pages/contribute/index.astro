@@ -8,11 +8,10 @@ const types = [
   { id: 'corner', label: "Team's Corner post", hint: 'A learning session, a launch, a milestone, a moment.' },
   { id: 'insight', label: 'Insight or blog post', hint: 'A point of view on AI, public programmes or how we work.' },
   { id: 'case-study', label: 'Case study', hint: 'A project: the objective, three problems, the solution and the results.' },
-  { id: 'testimonial', label: 'Client testimonial', hint: 'For clients: a short quote and, if you like, a video link.' },
 ];
 ---
 <Base title="Contribute" description="Share a post for Team's Corner, an insight, a case study or a testimonial." noindex={true}>
-  <PageHead title="Share something." support="Every submission is reviewed before it goes live. You'll hear back once it's published." crumb="Contribute" />
+  <PageHead title="Share something with Team's Corner." support="For Tibil team members. Every submission is reviewed before it goes live, and you'll hear back once it's published." crumb="Internal · Contribute" />
   <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
     <form id="cb" data-endpoint={site.formEndpoint} novalidate>
       <fieldset class="types"><legend>What are you sharing?</legend>

@@ -7,17 +7,17 @@ import { url } from '../../scripts/url';
 const sols = (await getCollection('solutions')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Solutions" description="One pattern, four sectors: banking and payments, manufacturing, retail and public programmes.">
-  <PageHead title="One pattern, four sectors." support="We connect data that sits with different owners, then build with the people who decide. Pick your sector." crumb="Solutions" />
+  <PageHead title="One pattern, four sectors." support="Decisions are made by people. The data they need sits in systems no single owner controls. Pick your sector." crumb="Solutions" />
   <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
     <div class="grid">
       {sols.map((s) => (
         <a class="sc fade" href={url(`/solutions/${s.id}/`)}>
           <h2>{s.data.title}</h2>
           <dl><dt>Who decides</dt><dd>{s.data.whoDecides}</dd><dt>What we connect</dt><dd>{s.data.whatWeConnect}</dd><dt>Proof</dt><dd>{s.data.proof}</dd></dl>
-          <span class="tl">See the {s.data.title.toLowerCase()} blueprint <span class="arr">→</span></span>
+          <span class="tl">See {s.data.title.toLowerCase()} <span class="arr">→</span></span>
         </a>
       ))}
-      <a class="sc dk fade" href={url('/#assessment')}><h2>Data and AI maturity check</h2><p>Where your data stands across eight functional areas, scored on five levels, with a roadmap.</p><span class="tl" style="color:#fff">Try the quick check <span class="arr">→</span></span></a>
+      
     </div>
   </section>
 </Base>

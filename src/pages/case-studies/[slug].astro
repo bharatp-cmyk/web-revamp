@@ -1,24 +1,174 @@
 ---
-// CASE STUDY PAGE TEMPLATE. Content from src/content/case-studies/<slug>.md.
+// CASE STUDY TEMPLATE: hero, who it's for, the challenge, what Tibil did, how it works, outcomes, closing.
+// All words come from src/content/case-studies/<slug>.md. Every button goes to the contact page.
 import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
-import { url, fmtDate } from '../../scripts/url';
+import CaseVisual from '../../components/case/CaseVisual.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../../scripts/url';
 export async function getStaticPaths() {
   return (await getCollection('case-studies')).map((c) => ({ params: { slug: c.id }, props: { c } }));
 }
-const { c } = Astro.props; const d = c.data; const { Content } = await render(c);
+const { c } = Astro.props; const d = c.data;
+const contact = url('/contact-us/');
+const n = d.who.nodes.length;
+const panelName = { architecture: 'Architecture', technology: 'Technology', timeline: 'Delivery timeline' }[d.how.panel.kind];
+const others = (await getCollection('case-studies', ({ data, id }) => id !== c.id && data.sector === d.sector && !data.draft)).slice(0, 3);
 ---
 <Base title={d.title} description={d.summary}>
-  <article>
-    <section class="w pg"><a class="tl" href={url('/case-studies/')}>← Our work</a>
-      <h1 class="rv" style="margin-top:22px;max-width:18ch">{d.title}</h1>
-      <div class="meta fade"><span>{d.industry}</span><span>{d.function}</span><span>{d.service}</span><span>{fmtDate(d.date)}</span></div>
-      {d.metric && <div class="big fade"><b>{d.metric}</b><span>{d.metricLabel}</span></div>}
-    </section>
-    <section class="w prose" style="padding-bottom:clamp(80px,12vh,140px)"><p class="sup">{d.summary}</p><Content /></section>
+  <article class="cs">
+    <!-- 1 · HERO -->
+    <section class="s blue hero"><div class="w g2">
+      <div>
+        <a class="back" href={url('/case-studies/')}>← Our work</a>
+        <span class="tagline">{d.tag}</span>
+        <h1 class="rv">{d.title}</h1>
+        <p class="lede fade">{d.summary}</p>
+        <a class="btn fade" href={contact}>Talk to our team <span class="arr">→</span></a>
+      </div>
+      <div class="fade"><CaseVisual type={d.visual} /></div>
+    </div></section>
+
+    <!-- 2 · WHO IT'S FOR -->
+    <section class="s white"><div class="w">
+      <div class="head"><h2 class="rv">{d.who.title}</h2><p class="sub fade">{d.who.subtitle}</p></div>
+      <div class="g2 who">
+        <div class={`shape ${d.who.shape} fade`} style={`--n:${n}`}>
+          {d.who.shape === 'cycle' && <div class="ringline"></div>}
+          {d.who.shape === 'hub' && <div class="hubc">{d.industry}</div>}
+          {d.who.nodes.map((x, i) => <span class="nd" style={`--i:${i}`}>{x}</span>)}
+        </div>
+        <div class="cards3">{d.who.cards.map((k, i) => <div class="card fade" style={`transition-delay:${i * 90}ms`}><span class="k">{k.label}</span><p>{k.text}</p></div>)}</div>
+      </div>
+    </div></section>
+
+    <!-- 3 · THE CHALLENGE (dark) -->
+    <section class="s dark"><div class="w">
+      <div class="head"><h2 class="rv">{d.challenge.title}</h2><p class="sub fade">{d.challenge.subtitle}</p></div>
+      <ol class="story">{d.challenge.story.map((s, i) => <li class="fade" style={`transition-delay:${i * 140}ms`}><span class="dot">{i + 1}</span><p>{s}</p></li>)}</ol>
+      <div class="g2 chg">
+        <div class="probs">{d.challenge.problems.map((p) => <div class="prob fade"><h3>{p.title}</h3><p>{p.text}</p></div>)}</div>
+        <div class="obj fade"><span class="k">Project objectives</span><ul>{d.challenge.objectives.map((o) => <li>{o}</li>)}</ul></div>
+      </div>
+    </div></section>
+
+    <!-- 4 · WHAT TIBIL DID -->
+    <section class="s blue"><div class="w">
+      <div class="head"><h2 class="rv">{d.built.title}</h2><p class="sub fade">{d.built.subtitle}</p></div>
+      <div class="g2 built">
+        <div class="feats">{d.built.features.map((f, i) => <div class="feat fade" style={`transition-delay:${i * 90}ms`}><span class="fi">{['◆', '◇', '○'][i % 3]}</span><div><h3>{f.title}</h3><p>{f.text}</p></div></div>)}</div>
+        <div class="screen fade">
+          <div class="bar"><i></i><i></i><i></i><span>{d.built.screen.title}</span></div>
+          {d.built.visual === 'chat' ? (
+            <div class="chatbox">{d.built.screen.rows.map((r, i) => <div class:list={['msg', { me: i % 2 === 0 }]} style={`animation-delay:${0.4 + i * 0.8}s`}>{r.label}</div>)}</div>
+          ) : (
+            <ul class="rows">{d.built.screen.rows.map((r, i) => (
+              <li style={`--d:${i * 0.25}s`}><span class="l">{r.label}</span><span class="v">{r.value}</span>{r.pct > 0 && <span class="m"><i style={`--p:${r.pct}%`}></i></span>}</li>
+            ))}</ul>
+          )}
+          <span class="ill">Illustrative screen</span>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- 5 · HOW IT WORKS -->
+    <section class="s white"><div class="w">
+      <div class="head"><h2 class="rv">{d.how.title}</h2><p class="sub fade">{d.how.subtitle}</p></div>
+      <div class="pipe fade" style={`--k:${d.how.steps.length}`}>
+        <div class="track"><span class="pulse"></span></div>
+        <ol>{d.how.steps.map((s, i) => <li style={`--i:${i}`}><span class="num">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+      </div>
+      <div class="panel fade"><span class="k">{panelName}</span><h3>{d.how.panel.title}</h3><ul>{d.how.panel.items.map((x) => <li>{x}</li>)}</ul></div>
+    </div></section>
+
+    <!-- 6 · OUTCOMES -->
+    <section class="s blue"><div class="w">
+      <div class="head"><h2 class="rv">{d.outcomes.title}</h2><p class="sub fade">{d.outcomes.subtitle}</p></div>
+      {d.outcomes.stats.length > 0 && <div class="stats fade">{d.outcomes.stats.map((s) => <div><b>{s.value}</b><span>{s.label}</span></div>)}</div>}
+      <div class="cards4">{d.outcomes.cards.map((k, i) => <div class="card fade" style={`transition-delay:${i * 80}ms`}><h3>{k.title}</h3><p>{k.text}</p></div>)}</div>
+    </div></section>
+
+    <!-- 7 · CLOSING -->
+    <section class="s white close"><div class="w">
+      <h2 class="rv">{d.closing.question}</h2>
+      <p class="sub fade">{d.closing.offer}</p>
+      <a class="btn fade" href={contact}>Talk to our team <span class="arr">→</span></a>
+      {others.length > 0 && <div class="more"><span class="k">More from this sector</span>{others.map((o) => <a href={url(`/case-studies/${o.id}/`)}>{o.data.title} <span class="arr">→</span></a>)}</div>}
+    </div></section>
   </article>
 </Base>
+
 <style>
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.meta span{font-size:14px;padding:6px 14px;border-radius:99px;background:var(--mist)}
-.big{margin-top:32px}.big b{display:block;font-size:clamp(48px,6vw,88px);font-weight:500;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.big span{color:var(--ink2)}
+.s{padding:clamp(72px,11vh,130px) 0}.blue{background:#EEF4FF}.white{background:#fff}.dark{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero{padding-top:clamp(40px,7vh,80px)}
+.back{display:inline-block;font-size:14px;color:var(--ink2);text-decoration:none;margin-bottom:24px}.back:hover{color:var(--blue)}
+.tagline{display:block;font:13px var(--mono);color:var(--blue);margin-bottom:16px}
+.hero h1{font-size:clamp(36px,4.6vw,66px);line-height:1;letter-spacing:-.04em}
+.lede{font-size:clamp(17px,1.4vw,21px);color:var(--ink2);margin:24px 0 30px;max-width:56ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(36px,6vh,60px)}
+.head h2{font-size:clamp(32px,3.8vw,56px)}.sub{color:var(--ink2);font-size:clamp(16px,1.3vw,19px);margin:0}
+.dark .sub{color:#B7C2DA}
+.k{display:block;font:12px var(--mono);color:var(--blue);margin-bottom:10px}.dark .k{color:var(--cyan)}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 0 0 1px #DCE5F7}.blue .card{box-shadow:0 0 0 1px #D3DFF6}
+.card p{margin:0;color:var(--ink2);font-size:15px}.card h3{font-size:20px;margin-bottom:8px}
+.cards3{display:grid;gap:14px}
+.shape{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.nd{position:absolute;padding:10px 16px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #DCE5F7,0 12px 30px -18px rgba(7,81,255,.5);font-size:14px;font-weight:500;white-space:nowrap;transform:translate(-50%,-50%);animation:bob 4s ease-in-out infinite;animation-delay:calc(var(--i) * .4s)}
+@keyframes bob{50%{transform:translate(-50%,calc(-50% - 6px))}}
+.cycle .nd{left:calc(50% + 38% * cos(calc(var(--i) * 360deg / var(--n) - 90deg)));top:calc(50% + 38% * sin(calc(var(--i) * 360deg / var(--n) - 90deg)))}
+.ringline{position:absolute;inset:12%;border-radius:50%;border:2px dashed #9DB8F5;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub .nd{left:calc(50% + 40% * cos(calc(var(--i) * 360deg / var(--n) - 90deg)));top:calc(50% + 40% * sin(calc(var(--i) * 360deg / var(--n) - 90deg)))}
+.hubc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;text-align:center;font-weight:500;padding:10px;box-shadow:0 0 0 14px rgba(7,81,255,.08),0 0 0 28px rgba(7,81,255,.05);animation:hub 3s ease-in-out infinite}
+@keyframes hub{50%{box-shadow:0 0 0 20px rgba(7,81,255,.1),0 0 0 40px rgba(7,81,255,.04)}}
+.ladder{aspect-ratio:auto;display:flex;flex-direction:column;gap:30px;padding:10px 0;max-width:520px}
+.ladder .nd{position:relative;left:auto;top:auto;transform:none;align-self:flex-start;margin-left:calc(var(--i) * 16%);animation:none;font-size:17px;padding:16px 26px;border-radius:18px;background:#fff}
+.ladder .nd:last-child{background:var(--grad);color:#fff;box-shadow:0 16px 36px -16px rgba(7,81,255,.7)}
+.ladder .nd::after{content:"";position:absolute;left:34px;top:100%;width:2px;height:30px;background:linear-gradient(#0751FF,#24D8FF);background-size:2px 8px;animation:flow 1.2s linear infinite}
+@keyframes flow{to{background-position:0 16px}}
+.ladder .nd:last-child::after{display:none}
+.story{list-style:none;padding:0;margin:0 0 clamp(40px,6vh,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.story::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.5}
+.story li{position:relative;background:rgba(255,255,255,.05);border-radius:20px;padding:56px 22px 22px}
+.story .dot{position:absolute;top:0;left:22px;width:44px;height:44px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--cyan);display:grid;place-items:center;font-weight:500;color:var(--cyan)}
+.story p{margin:0;color:#DCE3F2}
+.chg{align-items:start}
+.probs{display:grid;gap:14px}.prob{border-left:3px solid var(--cyan);padding:4px 0 4px 18px}.prob h3{font-size:20px;margin-bottom:6px}.prob p{margin:0;color:#B7C2DA;font-size:15px}
+.obj{background:linear-gradient(160deg,#13235a,#0d1a45);border-radius:22px;padding:26px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.obj ul{margin:0;padding:0;list-style:none}.obj li{padding:12px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:12px}.obj li::before{content:"→";color:var(--cyan)}
+.built{align-items:start}
+.feats{display:grid;gap:14px}.feat{display:flex;gap:16px;background:#fff;border-radius:20px;padding:22px;box-shadow:0 0 0 1px #D3DFF6}
+.fi{flex:none;width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center}
+.feat h3{font-size:19px;margin-bottom:6px}.feat p{margin:0;color:var(--ink2);font-size:15px}
+.screen{position:relative;background:#fff;border-radius:22px;box-shadow:0 0 0 1px #D3DFF6,0 40px 80px -50px rgba(7,81,255,.5);overflow:hidden;padding-bottom:36px}
+.screen .bar{display:flex;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid #E6EDF9;font-size:14px;font-weight:500}
+.screen .bar i{width:10px;height:10px;border-radius:50%;background:#DCE5F7}.screen .bar span{margin-left:10px}
+.rows{list-style:none;margin:0;padding:8px 18px}
+.rows li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #EEF2FA;opacity:0;animation:rowin .6s var(--ease) forwards;animation-delay:var(--d)}
+.rows .l{font-weight:500;font-size:15px}.rows .v{font-size:14px;color:var(--ink2)}
+.rows .m{height:8px;border-radius:4px;background:#EEF2FA;overflow:hidden}.rows .m i{display:block;height:100%;width:var(--p);background:var(--grad);transform-origin:left;animation:fill 1.4s var(--ease) both;animation-delay:calc(var(--d) + .3s)}
+@keyframes rowin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes fill{from{transform:scaleX(0)}}
+.chatbox{display:flex;flex-direction:column;gap:12px;padding:22px}
+.msg{max-width:85%;padding:12px 16px;border-radius:16px;background:#EEF4FF;font-size:15px;opacity:0;animation:rowin .6s var(--ease) forwards}.msg.me{align-self:flex-end;background:var(--blue);color:#fff}
+.ill{position:absolute;right:16px;bottom:12px;font:11px var(--mono);color:var(--ink3)}
+.pipe{position:relative;margin-bottom:28px}
+.track{position:absolute;left:4%;right:4%;top:22px;height:2px;background:#DCE5F7;overflow:hidden}
+.pulse{position:absolute;top:0;left:0;width:18%;height:100%;background:var(--grad);animation:run calc(var(--k) * 1.6s) linear infinite}
+@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(560%)}}
+.pipe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:16px;position:relative}
+.pipe li{padding-top:62px;position:relative}
+.num{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #DCE5F7;display:grid;place-items:center;font-weight:500;animation:lit calc(var(--k) * 1.6s) linear infinite;animation-delay:calc(var(--i) * 1.6s)}
+@keyframes lit{0%,18%{background:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(7,81,255,.15)}24%,100%{background:#fff;color:var(--ink);box-shadow:0 0 0 2px #DCE5F7}}
+.pipe h3{font-size:19px;margin-bottom:6px}.pipe p{margin:0;color:var(--ink2);font-size:15px}
+.panel{background:#EEF4FF;border-radius:22px;padding:26px}.panel h3{font-size:22px;margin-bottom:14px}
+.panel ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.panel li{background:#fff;border-radius:99px;padding:8px 16px;font-size:14px;box-shadow:0 0 0 1px #D3DFF6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:rgba(255,255,255,.15);border-radius:24px;overflow:hidden;margin-bottom:24px;background:var(--ink)}
+.stats div{padding:28px 26px;background:var(--ink)}.stats b{display:block;font-size:clamp(34px,3.6vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1;background:linear-gradient(100deg,#fff,#24D8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{display:block;color:#B7C2DA;font-size:14px;margin-top:8px}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.close{text-align:left}.close h2{font-size:clamp(32px,4vw,58px);max-width:20ch}.close .sub{margin:18px 0 28px;max-width:56ch}
+.more{margin-top:clamp(48px,8vh,80px);border-top:1px solid var(--line);padding-top:24px;display:grid;gap:4px}.more a{text-decoration:none;font-weight:500;padding:10px 0;border-bottom:1px solid var(--line)}.more a:hover{color:var(--blue)}
+@media(max-width:960px){.g2,.head{grid-template-columns:1fr}.cards4{grid-template-columns:1fr 1fr}.pipe ol{grid-template-columns:1fr;gap:20px}.track{display:none}.pipe li{padding:0 0 0 64px;min-height:46px}.story{grid-template-columns:1fr}.story::before{display:none}}
+@media(max-width:560px){.cards4{grid-template-columns:1fr}.rows li{grid-template-columns:1fr 1fr}.rows .m{grid-column:1/-1}.shape{max-width:340px}.nd{font-size:12px;padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){.rows li,.msg{opacity:1}}
 </style>

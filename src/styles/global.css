@@ -1,7 +1,7 @@
 /* GLOBAL: base type, buttons, links, reveal animations. Section styles live in each component. */
 @import './theme.css';
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:84px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,6vw,92px);line-height:.95;letter-spacing:-.045em}
@@ -26,3 +26,16 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{max-width:100%;display:block
 .pg{padding-block:clamp(48px,9vh,110px) clamp(32px,5vh,56px)}
 .prose{max-width:70ch}.prose h2{font-size:clamp(26px,2.6vw,36px);margin:1.6em 0 .5em}.prose li{margin:.3em 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv .wd>span,.fade{transform:none!important;opacity:1!important}}
+.sec.tint{background:#EEF4FF}
+.sec.tint .card,.sec.tint .panel{box-shadow:0 0 0 1px #D3DFF6}
+
+/* MOBILE: app-like stacked cards, tighter spacing */
+@media(max-width:760px){
+  body{font-size:17px}
+  .sec{padding:64px 0}
+  .sec.tint{margin:12px 10px;border-radius:28px;padding:56px 0}
+  .sec.tint .w{padding:0 18px}
+  h2{font-size:clamp(32px,9vw,44px)}
+  .hrow{margin-bottom:28px}
+  .btn{min-height:50px}
+}

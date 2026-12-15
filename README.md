@@ -19,8 +19,8 @@ Everything is plain files. Edit them in GitHub's web editor (press `.` on the re
 | Case studies | `src/content/case-studies/` (one `.md` file each) |
 | Solutions (by sector) | `src/content/solutions/` |
 | Insights / blog posts | `src/content/insights/` (the site shows the newest 3) |
-| Team's Corner posts | `src/content/corner/` |
-| Client testimonials | `src/content/testimonials/` (`draft: false` to show) |
+| Team's Corner posts (homepage section appears once there is a post) | `src/content/corner/`; internal submissions via `/contribute/` (not linked publicly) |
+| Client testimonials (not shown yet) | `src/content/testimonials/` |
 | Old tibil.ai address → new address | `src/data/redirects.json` |
 | Region-specific text (Australia, USA) | `"regional"` blocks in `src/data/home.json` |
 | Images (team photo etc.) | put files in `public/img/`, then reference them as `/img/name.jpg` |

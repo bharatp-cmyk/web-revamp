@@ -1,9 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/ui/PageHead.astro';
-import { url } from '../../scripts/url';
+import site from '../../data/site.json';
+import home from '../../data/home.json';
+const li = site.social.find((s) => s.label === 'LinkedIn')?.href;
 ---
-<Base title="Careers" description="Work on data, AI and applications that people actually use.">
-  <PageHead title="Build things people use." support="Placeholder. Open roles and life at Tibil go here. Current roles move over from the existing careers page." crumb="Careers" />
-  <section class="w" style="padding-bottom:clamp(80px,12vh,140px)"><a class="btn" href={url('/team-corner/')}>See Team's Corner <span class="arr">→</span></a></section>
+<Base title="Careers" description="Join about 100 engineers, data scientists and designers building data, AI and applications that people use.">
+  <PageHead title="Build things people actually use." support="About 100 engineers, data scientists and designers, delivering from Bengaluru for banks, plants, retailers and public programmes." crumb="Careers" />
+  <section class="w" style="padding-bottom:clamp(72px,11vh,120px)">
+    <div class="vals">{home.about.meaning.beliefs.map((b) => <p class="fade">{b}</p>)}</div>
+    {li && <a class="btn fade" href={`${li}jobs/`} rel="noopener">See open roles on LinkedIn <span class="arr">→</span></a>}
+  </section>
 </Base>
+<style>.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}.vals p{margin:0;background:#EEF4FF;border-radius:20px;padding:24px;font-size:17px}@media(max-width:860px){.vals{grid-template-columns:1fr}}</style>

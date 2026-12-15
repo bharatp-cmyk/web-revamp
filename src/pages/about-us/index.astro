@@ -1,32 +1,43 @@
 ---
-// ABOUT. Story, at a glance (home.json → "people"), clients and the team.
+// ABOUT: what the name means, at a glance, our story, clients and offices. Text: home.json → "about", "people", "clients".
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/ui/PageHead.astro';
 import home from '../../data/home.json';
 import site from '../../data/site.json';
-import { url } from '../../scripts/url';
-const p = home.people;
+const a = home.about; const p = home.people;
 ---
-<Base title="About" description="Built in Bengaluru since 2009. About 100 specialists in data, AI and application engineering, accountable in India, the USA and Australia.">
+<Base title="About" description="Tibil means good. Built in Bengaluru since 2009: data, AI and application engineering, accountable in India, the USA and Australia.">
   <PageHead title="Built in Bengaluru since 2009. Accountable where you are." support="Data, AI and application engineering for banks, plants, retailers and public programmes." crumb="About Tibil" />
-  <section class="w"><figure class="photo fade">{p.photo.src ? <img src={url(p.photo.src)} alt={p.photo.alt} /> : <div class="ph">Team photo goes here<br />public/img/team.jpg</div>}</figure></section>
-  <section class="sec"><div class="w two">
-    <h2 class="rv">What "Tibil" means.</h2>
-    <div class="prose fade"><p>Placeholder. The story of the name, "Tibil means good", goes here. The review called it the strongest, most personal part of the current site.</p></div>
+  <section class="s dark"><div class="w mean">
+    <div class="dict fade"><b>{a.meaning.word}</b><span class="say">{a.meaning.say}</span><span class="pos">{a.meaning.pos}</span><p class="def">{a.meaning.def}</p></div>
+    <div><h2 class="rv">The name Tibil reflects our belief that</h2><ol class="bel">{a.meaning.beliefs.map((b, i) => <li class="fade" style={`transition-delay:${i * 120}ms`}>{b}</li>)}</ol></div>
   </div></section>
-  <section class="sec"><div class="w"><h2 class="rv" style="margin-bottom:28px">At a glance</h2>
+  <section class="s white"><div class="w"><h2 class="rv" style="margin-bottom:clamp(28px,5vh,44px)">Tibil at a glance</h2>
     <div class="facts">{p.facts.map((f) => <div class="fade"><b>{f.value}</b><span>{f.label}</span></div>)}</div>
-    <p class="sup" style="margin-top:28px">Registered and paying taxes in India, the USA and Australia, with local contracts.</p></div></section>
-  <section class="sec"><div class="w"><h2 class="rv" style="margin-bottom:28px">Selected clients</h2>
-    <ul class="cl">{home.clients.map((c) => <li class="fade">{c}</li>)}</ul></div></section>
-  <section class="sec"><div class="w"><h2 class="rv" style="margin-bottom:28px">Where we are</h2>
+    <p class="sup fade" style="margin-top:28px">Registered and paying taxes in India, the USA and Australia, with local contracts. About 100 engineers, data scientists and designers, delivering from Bengaluru.</p></div></section>
+  <section class="s blue"><div class="w"><h2 class="rv" style="margin-bottom:clamp(28px,5vh,44px)">Our story</h2>
+    <ol class="tl">{a.timeline.map(([y, t]) => <li class="fade"><b>{y}</b><p>{t}</p></li>)}</ol></div></section>
+  <section class="s white"><div class="w"><h2 class="rv" style="margin-bottom:clamp(28px,5vh,44px)">Selected clients</h2>
+    <ul class="cl">{home.clients.map((c) => <li class="fade">{c.name}</li>)}</ul></div></section>
+  <section class="s blue"><div class="w"><h2 class="rv" style="margin-bottom:clamp(28px,5vh,44px)">Where we are</h2>
     <div class="offs">{site.offices.map((o) => <div class="fade"><b>{o.city}</b><span>{o.address}</span></div>)}</div></div></section>
 </Base>
 <style>
-.photo{margin:0;aspect-ratio:21/9;border-radius:26px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo .ph{height:100%;border-radius:0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}.facts div{padding:18px 16px 0 0}.facts b{display:block;font-size:clamp(36px,4vw,60px);font-weight:500;letter-spacing:-.04em;line-height:1}.facts span{color:var(--ink2);font-size:15px}
-.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}.cl li{background:var(--surf);padding:26px 22px;font-weight:500}
-.offs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.offs div{background:var(--surf);border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:22px}.offs b{display:block;font-weight:500;margin-bottom:6px}.offs span{font-size:15px;color:var(--ink2)}
-@media(max-width:860px){.two,.offs{grid-template-columns:1fr}.facts,.cl{grid-template-columns:1fr 1fr}}
+.s{padding:clamp(64px,10vh,120px) 0}.dark{background:var(--ink);color:#fff}.white{background:#fff}.blue{background:#EEF4FF}
+.mean{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.dict{border-radius:26px;padding:clamp(28px,4vw,48px);background:linear-gradient(160deg,#13235a,#0d1a45);box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.dict b{display:block;font-size:clamp(56px,7vw,104px);font-weight:500;letter-spacing:-.04em;line-height:1;background:linear-gradient(100deg,#fff,#24D8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.say{font:16px var(--mono);color:#9FB6E8;margin-right:14px}.pos{font-style:italic;color:#9FB6E8}.def{font-size:clamp(22px,2vw,30px);margin:18px 0 0;color:#fff}
+.mean h2{font-size:clamp(28px,3vw,44px);margin-bottom:24px}
+.bel{list-style:none;margin:0;padding:0;counter-reset:b}.bel li{counter-increment:b;position:relative;padding:18px 0 18px 56px;border-top:1px solid rgba(255,255,255,.12);font-size:clamp(17px,1.4vw,20px);color:#DCE3F2}
+.bel li::before{content:counter(b);position:absolute;left:0;top:16px;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1.5px var(--cyan);color:var(--cyan);display:grid;place-items:center;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.facts div{background:#EEF4FF;border-radius:20px;padding:24px}.facts b{display:block;font-size:clamp(36px,4vw,60px);font-weight:500;letter-spacing:-.04em;line-height:1}.facts span{color:var(--ink2);font-size:15px}
+.tl{list-style:none;margin:0;padding:0;position:relative}.tl::before{content:"";position:absolute;left:92px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),var(--cyan),var(--violet))}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:16px 0;position:relative}
+.tl li::after{content:"";position:absolute;left:87px;top:26px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--blue)}
+.tl b{font-size:22px;font-weight:500;letter-spacing:-.02em;padding-top:4px}.tl b{padding-right:60px}.tl p{margin:0;font-size:clamp(16px,1.3vw,19px);padding-left:32px}
+.tl li{grid-template-columns:84px minmax(0,1fr)}.tl b{padding-right:0}
+.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.cl li{background:#EEF4FF;border-radius:16px;padding:22px;font-weight:500}
+.offs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.offs div{background:#fff;border-radius:20px;box-shadow:0 0 0 1px #D3DFF6;padding:24px}.offs b{display:block;font-weight:500;margin-bottom:6px}.offs span{font-size:15px;color:var(--ink2)}
+@media(max-width:860px){.mean,.offs{grid-template-columns:1fr}.facts,.cl{grid-template-columns:1fr 1fr}}
 </style>
