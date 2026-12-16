@@ -1,14 +1,14 @@
 {
-  "_help": "Homepage text. Each block matches a file in src/components/home/. Change words here; change layout in the component. 'regional' overrides text for au or us visitors.",
+  "_help": "Homepage text. Each block matches a file in src/components/home/. Change words here; change layout in the component. In titles, wrap words in *stars* to colour them. 'regional' overrides text for au or us visitors.",
   "order": [
     "hero",
-    "problem",
+    "message",
     "loop",
     "models",
     "why",
     "sectors",
     "proof",
-    "assessment",
+    "services",
     "people",
     "corner",
     "insights"
@@ -16,15 +16,6 @@
   "hero": {
     "title": "Convergence, by design.",
     "subtitle": "Where people and AI meet.",
-    "support": "We connect data that sits with different owners, across banks, plants, retailers and public programmes, and build with the people who will use it until it's part of their day.",
-    "regional": {
-      "au": {
-        "support": "We connect data that sits with different owners and build with the people who will use it until it's part of their day. Registered in Australia, with local contracts."
-      },
-      "us": {
-        "support": "We connect data that sits with different owners, from processors and card networks to banks, and build with the people who will use it until it's part of their day."
-      }
-    },
     "primary": {
       "label": "Start with a working session",
       "href": "#contact"
@@ -34,50 +25,33 @@
       "href": "#how"
     }
   },
-  "problem": {
-    "statement": "Decisions are made by people. The data they need sits in systems no single owner controls.",
-    "people": [
-      {
-        "role": "The risk analyst",
-        "text": "Clearing a payment needs data from processors, card networks and banks."
-      },
-      {
-        "role": "The plant head",
-        "text": "Choosing which line to fix means KPIs spread across facilities and platforms."
-      },
-      {
-        "role": "The merchandiser",
-        "text": "Picking next season's designs needs sales data and outside trend signals together."
-      },
-      {
-        "role": "The coach",
-        "text": "Helping a woman entrepreneur grow means brokering schemes, lenders and buyers by hand."
-      }
-    ]
-  },
   "loop": {
-    "title": "One method, from first look to everyday use.",
+    "title": "From scattered data to *everyday intelligence*.",
     "steps": [
       {
-        "name": "Assess",
-        "text": "Find where data and AI create the most value, and what's in the way."
+        "name": "Data maturity assessment",
+        "icon": "assess",
+        "text": "A scorecard across eight areas, and a clear view of what to fix first."
       },
       {
-        "name": "Co-build",
-        "text": "Build with the people who will use it, two to four rounds per workflow."
+        "name": "Data engineering",
+        "icon": "pipes",
+        "text": "Pipelines and platforms that join data from many owners, so teams can trust it."
       },
       {
-        "name": "Run",
-        "text": "Take it to production and keep it running, or hand it over."
+        "name": "Artificial intelligence",
+        "icon": "ai",
+        "text": "Models that forecast, score and read, built with the people who act on them."
       },
       {
-        "name": "Improve",
-        "text": "Measure use and outcomes, then go round again."
+        "name": "Intelligent applications",
+        "icon": "app",
+        "text": "Apps that put the answer where the work happens, then run and improve."
       }
     ]
   },
   "models": {
-    "title": "Two ways to work with us.",
+    "title": "Two ways to *work with us*.",
     "support": "Bring our experts into your team, or hand us the outcome.",
     "items": [
       {
@@ -105,7 +79,7 @@
     ]
   },
   "why": {
-    "title": "Three things set us apart.",
+    "title": "Three things that *set us apart*.",
     "items": [
       {
         "name": "We connect across owners",
@@ -122,98 +96,136 @@
     ]
   },
   "sectors": {
-    "title": "One pattern, four sectors.",
-    "support": "Drag the line to move between enterprise and public work.",
+    "title": "Banks, plants, retailers and *public programmes*.",
+    "support": "Enterprises and public programmes share one problem: the data people need sits with many owners. We build for both.",
     "enterprise": {
       "label": "Enterprise",
-      "title": "Banking, manufacturing, retail",
-      "text": "Processors and bank files, KPIs across plants and group companies, sales with outside trend signals.",
+      "title": "Banking, manufacturing and retail",
+      "text": "Processor and bank files joined up, KPIs across plants and group companies, sales read alongside outside trend signals.",
       "links": [
         {
           "label": "Banking and payments",
-          "href": "/solutions/banking-payments/"
+          "href": "/solutions/banking-payments/",
+          "icon": "bank"
         },
         {
           "label": "Manufacturing",
-          "href": "/solutions/manufacturing/"
+          "href": "/solutions/manufacturing/",
+          "icon": "factory"
         },
         {
           "label": "Retail",
-          "href": "/solutions/retail/"
+          "href": "/solutions/retail/",
+          "icon": "retail"
         }
       ]
     },
     "public": {
       "label": "Public programmes",
-      "title": "Coaches, officials, practitioners",
-      "text": "Partner apps, government records and open networks, connected for the people in the field.",
+      "title": "Coaches, officials and field teams",
+      "text": "Partner apps, government records and open networks, connected for the people doing the work on the ground.",
       "links": [
         {
           "label": "Public programmes",
-          "href": "/solutions/public-programmes/"
+          "href": "/solutions/public-programmes/",
+          "icon": "public"
+        },
+        {
+          "label": "How we hand over to government",
+          "href": "/solutions/public-programmes/",
+          "icon": "handover"
         }
       ]
     }
   },
   "proof": {
-    "title": "Each convergence opened the next possibility.",
-    "support": "Three stories, then every case study.",
+    "title": "Results our clients *keep building on*.",
+    "support": "Long partnerships, where each project opened the next.",
     "featured": [
       {
         "tag": "Payments · USA",
         "client": "Boost",
         "metric": "8+ years",
-        "text": "Started with a custom data lake. Today we build and run its PayFac settlement-to-funding system, processor migrations and new payment integrations."
+        "metricLabel": "as Boost's data and payments engineering partner",
+        "visual": "pipeline",
+        "href": "/case-studies/automated-settlement-engine-for-b2b-payment-facilitators/",
+        "text": "It began with a custom data lake. Today we build and run its PayFac settlement-to-funding system, processor migrations and new payment integrations."
       },
       {
         "tag": "Manufacturing · India",
         "client": "Hindalco, Aditya Birla Group",
-        "metric": "−3.16 L/ton",
-        "text": "Fuel oil saved in the cast house, where a scheduling engine fed by live furnace data replaced shift-by-shift guesswork. One of 42 initiatives across 7 group companies."
+        "metric": "3.16 L/ton",
+        "metricLabel": "less fuel oil used to cast each ton of aluminium",
+        "visual": "timeline",
+        "href": "/case-studies/optimizing-cast-house-operations/",
+        "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork in the cast house. One of 42 initiatives across 7 group companies."
       },
       {
         "tag": "Public programmes · India, South Africa",
-        "client": "One brick at a time",
+        "client": "Public programmes",
         "metric": "9 years",
-        "text": "Each programme building on the last: EkStep and ShikshaLokam (2017), Reach to Teach (2021), cQube in 3 states (2023), Quest Alliance (2024), CRL Meghalaya and Bana Pele (2026)."
+        "metricLabel": "of public programmes, each one building on the last",
+        "visual": "map",
+        "href": "/solutions/public-programmes/",
+        "text": "EkStep and ShikshaLokam (2017), Reach to Teach (2021), cQube in 3 states (2023), Quest Alliance (2024), CRL Meghalaya and Bana Pele (2026)."
       }
-    ]
-  },
-  "assessment": {
-    "title": "Where does your data stand?",
-    "support": "Move the sliders for a quick read. The full assessment covers eight functional areas on a five-level scorecard.",
-    "areas": [
-      "Data foundations",
-      "Analytics and insight",
-      "AI readiness",
-      "Adoption in workflows"
     ],
-    "cta": {
-      "label": "Book the full assessment",
-      "href": "#contact"
+    "skip": [
+      "optimizing-cast-house-operations",
+      "automated-settlement-engine-for-b2b-payment-facilitators"
+    ],
+    "more": {
+      "title": "Explore all case studies",
+      "text": "Banking, manufacturing, retail, energy and public programmes.",
+      "href": "/case-studies/"
     }
   },
   "people": {
-    "title": "The people who make it happen.",
-    "support": "About 100 engineers, data scientists and designers, delivering from Bengaluru and accountable in India, the USA and Australia.",
+    "title": "The people who *make it happen*.",
+    "support": "Engineers, data scientists, designers and analysts. Each goes deep in one craft, and our teams bring the crafts together around your problem.",
     "facts": [
       {
-        "value": "2009",
-        "label": "Building since"
-      },
-      {
         "value": "~100",
-        "label": "Specialists"
-      },
-      {
-        "value": "3",
-        "label": "Countries, local contracts"
-      },
-      {
-        "value": "4",
-        "label": "Sectors"
+        "label": "specialists across six crafts"
       }
     ],
+    "crafts": [
+      {
+        "name": "Data engineering",
+        "icon": "pipes"
+      },
+      {
+        "name": "Data science and ML",
+        "icon": "chart"
+      },
+      {
+        "name": "AI and language models",
+        "icon": "ai"
+      },
+      {
+        "name": "App development",
+        "icon": "app"
+      },
+      {
+        "name": "Design and research",
+        "icon": "design"
+      },
+      {
+        "name": "Business analysis",
+        "icon": "analyst"
+      }
+    ],
+    "stack": [
+      "Azure",
+      "AWS",
+      "Databricks",
+      "Spark",
+      "Kafka",
+      "Airflow",
+      "Power BI",
+      "React"
+    ],
+    "photos": [],
     "link": {
       "label": "Meet the team",
       "href": "/about-us/"
@@ -228,33 +240,15 @@
     }
   },
   "insights": {
-    "title": "What we're thinking about.",
-    "support": "Three at a time, a new one every Wednesday.",
+    "title": "What we're *thinking about*.",
     "link": {
       "label": "All insights",
       "href": "/insights/"
     }
   },
   "closing": {
-    "title": "Tell us what you need to decide.",
-    "support": "We'll bring the right detail. Start with a two-hour working session with your team.",
-    "doors": [
-      {
-        "q": "Building a team?",
-        "a": "Expert augmentation: roles, engagement models and how our experts work inside your team.",
-        "href": "/services/#expert-augmentation"
-      },
-      {
-        "q": "Solving a business problem?",
-        "a": "Custom solutions, with the blueprint for your sector: banking and payments, manufacturing or retail.",
-        "href": "/services/#custom-solutions"
-      },
-      {
-        "q": "Running a public programme?",
-        "a": "How we co-build with field teams and hand over to government.",
-        "href": "/solutions/public-programmes/"
-      }
-    ]
+    "title": "Tell us what you need to *decide*.",
+    "support": "We'll bring the right detail. Most conversations start with a two-hour working session with your team."
   },
   "clients": [
     {
@@ -332,5 +326,63 @@
         "We deepened our commitment to AI as system-level change, not hype."
       ]
     ]
+  },
+  "message": {
+    "statement": "Decisions are made by people, yet the data they need sits with many owners. We work as *one team* with yours, so people, data and AI come together as *one system*, used every day.",
+    "trusted": "Trusted by teams at"
+  },
+  "services": {
+    "title": "Data, AI and apps, *built as one*.",
+    "support": "Four services, delivered by one team, so nothing is lost between them.",
+    "items": [
+      {
+        "name": "Data maturity assessment",
+        "icon": "assess",
+        "text": "We score where your data and AI stand across eight functional areas on a five-level scale, then agree what to fix first.",
+        "points": [
+          "8 functional areas",
+          "5-level scorecard",
+          "A prioritised roadmap"
+        ]
+      },
+      {
+        "name": "Data engineering",
+        "icon": "pipes",
+        "text": "Real-time and batch pipelines that bring data from many systems and owners into one platform your teams can trust.",
+        "points": [
+          "Real-time and batch pipelines",
+          "Lakehouse platforms",
+          "Quality checks at every stage"
+        ]
+      },
+      {
+        "name": "Artificial intelligence",
+        "icon": "ai",
+        "text": "Models that score risk, spot anomalies, forecast and read documents and images, tested with the people who act on them.",
+        "points": [
+          "Scoring and anomaly detection",
+          "Forecasting and optimisation",
+          "Document and image understanding"
+        ]
+      },
+      {
+        "name": "Intelligent applications",
+        "icon": "app",
+        "text": "Web and mobile apps, and conversational analytics, that put the answer where the work happens. Then we run and improve them.",
+        "points": [
+          "Web and mobile apps",
+          "Conversational analytics",
+          "Run, monitor, improve"
+        ]
+      }
+    ],
+    "cta": {
+      "label": "Book a data maturity assessment",
+      "href": "#contact"
+    },
+    "link": {
+      "label": "More on our services",
+      "href": "/services/"
+    }
   }
 }

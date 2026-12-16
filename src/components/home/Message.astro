@@ -1,0 +1,51 @@
+---
+// 2 · THE MESSAGE + TRUST. The statement lights word by word as you scroll; the clients who trust us sit beside it,
+// and their names run along the bottom. Text: home.json → "message". Clients and logo files: home.json → "clients".
+import home from '../../data/home.json';
+import { url, acc } from '../../scripts/url';
+const m = home.message;
+const cl = home.clients;
+const ini = (n: string) => n.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+const tones = ['#0751FF', '#7A45F0', '#0598C2', '#0B1533'];
+---
+<section class="msg bg-blue" id="message" data-rail="Our message">
+  <div class="st">
+    <div class="w inr">
+      <p class="stmt" id="tw" set:html={acc(m.statement)} />
+      <div class="trust">
+        <p class="tl2">{m.trusted}</p>
+        <div class="logos">
+          {cl.map((c, i) => (
+            <div class="lg" style={`--t:${tones[i % tones.length]};--d:${i * 70}ms`}>
+              {c.logo ? <img src={url(c.logo)} alt={c.name} loading="lazy" /> : <><i>{ini(c.name)}</i><span>{c.name}</span></>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="marq" aria-hidden="true"><div class="mq">{[...cl, ...cl, ...cl].map((c) => <span class="cl">{c.logo ? <img src={url(c.logo)} alt="" /> : c.name}<b></b></span>)}</div></div>
+  </div>
+</section>
+
+<style>
+.msg{height:210vh;position:relative;z-index:1}
+.st{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,64px);padding-top:76px;overflow:hidden}
+.inr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;width:100%}
+.stmt{font-size:clamp(26px,2.75vw,44px);line-height:1.16;letter-spacing:-.03em;font-weight:500;margin:0;max-width:24ch}
+.stmt :global(span){opacity:.16;transition:opacity .3s,color .3s}.stmt :global(span.lit){opacity:1}
+.stmt :global(span.k.lit){color:var(--blue)}
+.tl2{font:500 13px var(--mono);color:var(--ink2);margin:0 0 14px;letter-spacing:.02em}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg{display:flex;align-items:center;gap:12px;height:clamp(54px,8vh,72px);padding:0 16px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #D9E3F7,0 14px 30px -24px rgba(11,21,51,.35);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .6s var(--ease) var(--d),transform .6s var(--ease) var(--d)}
+.on .lg{opacity:1;transform:none}
+.lg i{font-style:normal;flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--t);color:#fff;font:600 13px var(--font);letter-spacing:.02em}
+.lg span{font-weight:500;font-size:clamp(14px,1.15vw,16px);line-height:1.2;letter-spacing:-.01em}
+.lg img{max-height:36px;max-width:100%;width:auto;margin:auto}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);border-block:1px solid #D9E3F7;padding:14px 0}
+.mq{display:flex;width:max-content;animation:ms-mq 50s linear infinite}
+.cl{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(17px,1.5vw,22px);font-weight:500;letter-spacing:-.02em;color:#33406A;white-space:nowrap}
+.cl b{width:7px;height:7px;border-radius:50%;background:var(--cyan)}.cl img{max-height:30px;width:auto}
+@keyframes ms-mq{to{transform:translateX(-33.333%)}}
+@media(max-width:900px){.msg{height:auto}.st{position:static;height:auto;padding:64px 0 28px}.inr{grid-template-columns:1fr}.stmt{max-width:none}.stmt :global(span){opacity:1}.lg{opacity:1;transform:none}}
+@media(max-width:760px){.msg{margin:12px 10px;border-radius:28px;overflow:hidden}.st{padding:48px 0 24px}.inr{padding:0 18px}.stmt{font-size:clamp(24px,6.6vw,30px)}}
+</style>

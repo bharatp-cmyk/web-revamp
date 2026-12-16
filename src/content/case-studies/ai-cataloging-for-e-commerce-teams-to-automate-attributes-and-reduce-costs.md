@@ -7,7 +7,7 @@
  "industry": "Retail",
  "function": "Operations",
  "service": "Gen AI",
- "featured": false,
+ "featured": true,
  "date": "2026-10-28",
  "visual": "scan",
  "who": {

@@ -1,31 +1,39 @@
 ---
-// 3 · THE LOOP. Particles converge into the Tibil mark; the four method steps appear around it. Text: home.json → "loop".
+// 3 · THE LOOP. Particles converge into the Tibil mark. A light travels round the loop as you scroll and each
+// service appears as the light reaches it: top-left, bottom-right, top-right, bottom-left (the loop's own direction).
+// Text: home.json → "loop". Positions: home.js → "loop".
 import home from '../../data/home.json';
+import { acc } from '../../scripts/url';
+import Icon from '../ui/Icon.astro';
 const l = home.loop;
-
 ---
 <section class="loop" id="how" data-rail="How we work">
   <div class="st">
-    <svg id="lines"></svg>
-    <div class="hdg"><h2 class="rv">{l.title}</h2></div>
-    <div class="nodes">{l.steps.map((s, i) => <div class={`node k${i}`}><b><i></i>{s.name}</b><p>{s.text}</p></div>)}</div>
+    <svg id="lines" aria-hidden="true"></svg>
+    <div class="hdg w"><h2 class="rv" set:html={acc(l.title)} /></div>
+    <div class="nodes">{l.steps.map((s, i) => (
+      <div class={`node k${i}`}>
+        <div class="nh"><Icon name={s.icon} size={42} /><div><span class="no">0{i + 1}</span><b>{s.name}</b></div></div>
+        <p>{s.text}</p>
+      </div>
+    ))}</div>
   </div>
 </section>
 
 <style>
-.loop{height:340vh;position:relative;z-index:1}
-.st{position:sticky;top:0;height:100vh;overflow:hidden}
-.hdg{position:absolute;top:12vh;left:var(--gutter);max-width:min(520px,40vw)}
-.hdg h2{font-size:clamp(30px,3.4vw,52px)}
-.node{position:absolute;left:0;top:0;width:220px;opacity:0;transition:opacity .7s var(--ease)}
+.loop{height:360vh;position:relative;z-index:1}
+.st{position:sticky;top:0;height:100svh;overflow:hidden}
+.hdg{position:absolute;top:max(92px,12vh);left:0;right:0;text-align:center}
+.hdg h2{margin:0 auto;max-width:22ch}
+.node{position:absolute;left:0;top:0;width:250px;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),filter .6s;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px var(--line),0 18px 36px -26px rgba(11,21,51,.45)}
 .node.on{opacity:1}
-.node b{display:flex;align-items:center;gap:10px;font-weight:500;font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
-.node b i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(7,81,255,.12);flex:none}
+.node.cur{box-shadow:0 0 0 1.5px var(--blue),0 18px 36px -22px rgba(7,81,255,.55)}
+.nh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.no{display:block;font:500 11px var(--mono);color:var(--blue);letter-spacing:.04em}
+.node b{display:block;font-weight:500;font-size:17px;letter-spacing:-.01em;line-height:1.2}
 .node p{font-size:14px;line-height:1.45;color:var(--ink2);margin:0}
-.k1 b i{background:var(--cyan);box-shadow:0 0 0 5px rgba(36,216,255,.18)}.k2 b i{background:var(--violet);box-shadow:0 0 0 5px rgba(153,102,255,.15)}
-.node.r{text-align:left}.node.l{text-align:right}.node.l b{flex-direction:row-reverse}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#lines :global(line){stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .7s}#lines :global(line.on){opacity:.7}
-#lines :global(circle){fill:var(--blue);opacity:0;transition:opacity .7s}#lines :global(circle.on){opacity:1}
-@media(max-width:760px){.hdg{max-width:none;right:var(--gutter);top:9vh}.nodes{position:absolute;left:var(--gutter);right:var(--gutter);bottom:12vh;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.node{position:static;width:auto;text-align:left!important}.node b{flex-direction:row!important;font-size:16px}.node p{font-size:13px}#lines{display:none}}
+#lines :global(path){fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:3 4;opacity:0;transition:opacity .6s}#lines :global(path.on){opacity:.75}
+#lines :global(circle){fill:#fff;stroke:var(--blue);stroke-width:2.5;opacity:0;transition:opacity .6s}#lines :global(circle.on){opacity:1}
+@media(max-width:760px){.loop{height:300vh}.hdg{top:84px;text-align:left}.hdg h2{margin:0}.nodes{position:absolute;left:14px;right:14px;bottom:3vh;display:grid;grid-template-columns:1fr 1fr;gap:8px}.node{position:static;width:auto;transform:none!important;padding:10px 12px}.nh{gap:8px}.nh :global(.ico){--s:30px!important}.node b{font-size:14px}.node p{font-size:12px}#lines{display:none}}
 </style>

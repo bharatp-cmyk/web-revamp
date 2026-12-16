@@ -2,13 +2,13 @@
 // HOMEPAGE. The order of sections below is the order on the page. Add, remove or reorder lines here.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
-import Problem from '../components/home/Problem.astro';
+import Message from '../components/home/Message.astro';
 import Loop from '../components/home/Loop.astro';
 import Models from '../components/home/Models.astro';
 import Why from '../components/home/Why.astro';
 import Sectors from '../components/home/Sectors.astro';
 import Proof from '../components/home/Proof.astro';
-import Assessment from '../components/home/Assessment.astro';
+import Services from '../components/home/Services.astro';
 import People from '../components/home/People.astro';
 import Corner from '../components/home/Corner.astro';
 import Insights from '../components/home/Insights.astro';
@@ -19,13 +19,13 @@ import Insights from '../components/home/Insights.astro';
   <nav class="rail" id="rail" aria-label="Sections"></nav>
   <div class="home">
     <Hero />
-    <Problem />
+    <Message />
     <Loop />
     <Models />
     <Why />
     <Sectors />
     <Proof />
-    <Assessment />
+    <Services />
     <People />
     <Corner />
     <Insights />
@@ -43,7 +43,7 @@ import Insights from '../components/home/Insights.astro';
   .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:12px;color:var(--ink3);height:14px}
   .rail a span{opacity:0;transform:translateX(6px);transition:all .3s var(--ease);font-family:var(--mono)}
   .rail a i{width:6px;height:6px;border-radius:50%;background:var(--ink3);opacity:.4;transition:all .35s var(--ease)}
-  .rail a:hover span,.rail a.on span{opacity:1;transform:none}.rail a.on{color:var(--ink)}.rail a.on i{opacity:1;background:var(--blue);height:22px;border-radius:3px}
+  .rail a:hover span{opacity:1;transform:none;background:#fff;padding:2px 8px;border-radius:6px;box-shadow:0 0 0 1px var(--line)}.rail a.on{color:var(--ink)}.rail a.on i{opacity:1;background:var(--blue);height:22px;border-radius:3px}
   @media(max-width:1020px){.rail{display:none}}
 </style>
 <script src="../scripts/home.js"></script>

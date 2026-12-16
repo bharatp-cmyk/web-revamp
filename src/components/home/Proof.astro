@@ -1,41 +1,67 @@
 ---
-// 7 · PROOF. Three featured stories (home.json → "proof") then case studies marked featured: true. Sideways scroll.
+// 7 · OUR WORK. Title stays on screen while the cards move sideways as you scroll.
+// Three featured stories (home.json → "proof.featured"), then case studies marked featured: true (skipping the ones
+// already told above, "proof.skip"), then a card linking to all case studies.
+// Card picture: a live illustrative scene by default. To use a photo instead, put the file in public/img/work/
+// and set "image" (featured) or "cover" (case study file).
 import home from '../../data/home.json';
-import { url } from '../../scripts/url';
+import { url, acc } from '../../scripts/url';
 import { getCollection } from 'astro:content';
+import CaseVisual from '../case/CaseVisual.astro';
+import Icon from '../ui/Icon.astro';
 const p = home.proof;
-const cases = (await getCollection('case-studies', ({ data }) => data.featured && !data.draft)).slice(0, 5);
+const cases = (await getCollection('case-studies', ({ data, id }) => data.featured && !data.draft && !p.skip.includes(id))).slice(0, 5);
+const statOf = (c: any) => { const s = c.data.outcomes?.stats?.[0]; return s ? { v: s.value, l: s.label } : c.data.metric ? { v: c.data.metric, l: c.data.metricLabel } : null; };
 ---
-<section class="prf" id="work" data-rail="Proof">
-  <div class="w intro-m"><h2>{p.title}</h2><p class="sup">{p.support}</p><a class="tl" href={url('/case-studies/')}>All case studies <span class="arr">→</span></a></div>
+<section class="prf bg-blue" id="work" data-rail="Our work">
   <div class="st">
+    <div class="w hd">
+      <div><h2 class="rv" set:html={acc(p.title)} /><p class="sup fade">{p.support}</p></div>
+      <a class="tl fade" href={url(p.more.href)}>{p.more.title} <span class="arr">→</span></a>
+    </div>
     <div class="trk" id="trk">
-      <div class="intro"><h2 class="rv">{p.title}</h2><p class="sup fade">{p.support}</p><a class="tl fade" href={url('/case-studies/')}>All case studies <span class="arr">→</span></a></div>
-      {p.featured.map((f, i) => (
-        <article class="card big"><div class="vis" data-c={i}></div><div class="bd"><span class="tag">{f.tag}</span><div class="mt">{f.metric}</div><h3>{f.client}</h3><p>{f.text}</p></div></article>
+      {p.featured.map((f: any) => (
+        <a class="card big" href={url(f.href)}>
+          <div class="vis">{f.image ? <img src={url(f.image)} alt="" loading="lazy" /> : <CaseVisual type={f.visual} />}</div>
+          <div class="bd"><span class="tag">{f.tag}</span><div class="mt"><b>{f.metric}</b><span>{f.metricLabel}</span></div><h3>{f.client}</h3><p>{f.text}</p></div>
+        </a>
       ))}
-      {cases.map((c, i) => (
-        <a class="card" href={url(`/case-studies/${c.id}/`)}><div class="vis" data-c={i + 3}></div><div class="bd"><span class="tag">{c.data.industry} · {c.data.function}</span>{c.data.metric && <div class="mt">{c.data.metric}</div>}<h3>{c.data.title}</h3></div></a>
-      ))}
+      {cases.map((c) => { const st = statOf(c); return (
+        <a class="card" href={url(`/case-studies/${c.id}/`)}>
+          <div class="vis">{c.data.cover ? <img src={url(c.data.cover)} alt="" loading="lazy" /> : <CaseVisual type={c.data.visual} />}</div>
+          <div class="bd"><span class="tag">{c.data.tag}</span>{st && <div class="mt"><b>{st.v}</b><span>{st.l.toLowerCase()}</span></div>}<h3>{c.data.title}</h3><p>{c.data.summary.split('. ')[0]}.</p></div>
+        </a>
+      ); })}
+      <a class="card more" href={url(p.more.href)}>
+        <div class="mi"><Icon name="insight" size={64} /><Icon name="chart" size={64} /><Icon name="factory" size={64} /><Icon name="public" size={64} /></div>
+        <div class="bd"><h3>{p.more.title}</h3><p>{p.more.text}</p><span class="go">See them all <span class="arr">→</span></span></div>
+      </a>
     </div>
     <div class="prog"><i id="pg"></i></div>
   </div>
 </section>
 
 <style>
-.prf{position:relative;background:#EEF4FF}
-.st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
-.trk{display:flex;gap:28px;padding-left:var(--gutter);will-change:transform}
-.intro{flex:0 0 min(460px,80vw);padding-right:20px}.intro .sup{margin-top:20px}
-.card{flex:0 0 min(400px,76vw);height:min(68vh,600px);border-radius:var(--radius-card);background:var(--surf);box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s}
-.card.big{flex-basis:min(480px,80vw)}
-a.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,21,51,.35),0 0 0 1px var(--line)}
-.vis{flex:1;position:relative;overflow:hidden;background:var(--mist);min-height:120px}.vis :global(svg){position:absolute;inset:0;width:100%;height:100%}
-.bd{padding:22px 24px 26px}.bd p{font-size:15px;color:var(--ink2);margin:10px 0 0}
-.mt{font-size:clamp(36px,3.4vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:10px 0}
-.bd h3{font-size:21px}
-.prog{position:absolute;left:var(--gutter);right:var(--gutter);bottom:6vh;height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--ink)}
-@media(max-width:760px){.prf{height:auto!important}.st{position:static;height:auto}.trk{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory}.card{scroll-snap-align:start}.prog{display:none}}
-.intro-m{display:none}
-@media(max-width:760px){.intro-m{display:block;padding-top:64px}.intro-m .sup{margin:14px 0 10px}.intro{display:none}.st{padding:24px 0 64px!important}.trk{padding-right:var(--gutter);gap:14px;scroll-padding-left:var(--gutter);-webkit-overflow-scrolling:touch}.card,.card.big{flex-basis:84vw;height:auto;min-height:440px}.vis{min-height:150px;flex:0 0 150px}}
+.prf{position:relative;z-index:1}
+.st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.5vh,32px);padding-top:76px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%}.hd .sup{margin:10px 0 0}
+.trk{--pl:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));display:flex;gap:20px;padding-left:var(--pl);will-change:transform}
+.card{flex:0 0 clamp(300px,26vw,370px);height:clamp(380px,calc(100svh - 330px),470px);border-radius:var(--radius-card);background:#fff;box-shadow:0 0 0 1px #D3DFF6;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s}
+.card.big{flex-basis:clamp(330px,29vw,410px)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,21,51,.35),0 0 0 1px #C2D3F3}
+.vis{flex:0 0 42%;position:relative;overflow:hidden;background:#0B1533}
+.vis img{width:100%;height:100%;object-fit:cover}
+.vis :global(.cv){aspect-ratio:auto!important;height:100%;border-radius:0!important;box-shadow:none!important}
+.bd{flex:1;min-height:0;padding:16px 20px 18px;display:flex;flex-direction:column;overflow:hidden}
+.mt{display:flex;align-items:baseline;gap:10px;margin:8px 0 6px;flex-wrap:wrap}
+.mt b{font-size:clamp(26px,2.4vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.mt span{font-size:13.5px;line-height:1.3;color:var(--ink);font-weight:500;flex:1 1 140px}
+.bd h3{font-size:18px;line-height:1.25;margin:2px 0 6px}
+.bd p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:#0B1533;color:#fff;box-shadow:none}
+.more .mi{flex:0 0 46%;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:24px;background:radial-gradient(circle at 30% 30%,rgba(36,216,255,.3),transparent 60%),#13235A}
+.more .bd{justify-content:flex-end;gap:6px}.more h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.03em}.more p{color:#C9D0DE}
+.go{margin-top:12px;color:var(--cyan);font-weight:500}
+.prog{margin:0 max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));height:2px;background:#D3DFF6}.prog i{display:block;height:100%;width:0;background:var(--ink)}
+@media(max-width:760px){.prf{height:auto!important;margin:12px 10px;border-radius:28px;overflow:hidden}.st{position:static;height:auto;padding:48px 0 28px}.hd{flex-direction:column;align-items:flex-start;padding:0 18px}.trk{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 8px;gap:12px;scroll-padding-left:18px}.card,.card.big{flex-basis:80vw;height:470px;scroll-snap-align:start}.prog{display:none}}
 </style>

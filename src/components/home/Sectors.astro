@@ -1,34 +1,42 @@
 ---
-// 6 · SECTORS. Draggable split between enterprise and public programmes. Text: home.json → "sectors".
+// 6 · SECTORS. Enterprise and public programmes side by side; the divider moves as you scroll (and can be dragged).
+// Text: home.json → "sectors".
 import home from '../../data/home.json';
-import { url } from '../../scripts/url';
+import { url, acc } from '../../scripts/url';
+import Icon from '../ui/Icon.astro';
 const s = home.sectors;
 ---
-<section class="sec" id="solutions" data-rail="Sectors">
+<section class="sec fit" id="solutions" data-rail="Sectors">
   <div class="w">
-    <div class="hrow"><h2 class="rv">{s.title}</h2><p class="sup fade"><span class="dsk">{s.support}</span></p></div>
+    <div class="hrow"><h2 class="rv" set:html={acc(s.title)} /><p class="sup fade">{s.support}</p></div>
     <div class="split fade" id="split">
       <div class="side ent"><svg id="entSvg" viewBox="0 0 1040 560" preserveAspectRatio="xMidYMid slice"></svg>
-        <div class="tx"><span class="tag">{s.enterprise.label}</span><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p><div class="ls">{s.enterprise.links.map((l) => <a class="tl" href={url(l.href)}>{l.label} <span class="arr">→</span></a>)}</div></div></div>
+        <div class="tx"><span class="hd"><Icon name="bank" size={40} /><span class="tag">{s.enterprise.label}</span></span><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p>
+          <div class="ls">{s.enterprise.links.map((l) => <a href={url(l.href)}><Icon name={l.icon} size={30} /><span>{l.label}</span><i class="arr">→</i></a>)}</div></div></div>
       <div class="side soc"><svg id="socSvg" viewBox="0 0 1040 560" preserveAspectRatio="xMidYMid slice"></svg>
-        <div class="tx"><span class="tag" style="color:#6b3fe0">{s.public.label}</span><h3>{s.public.title}</h3><p>{s.public.text}</p><div class="ls">{s.public.links.map((l) => <a class="tl" style="color:#6b3fe0" href={url(l.href)}>{l.label} <span class="arr">→</span></a>)}</div></div></div>
-      <div class="hdl"><button id="hdlB" aria-label="Drag to compare enterprise and public programmes" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⟷</button></div>
+        <div class="tx"><span class="hd"><Icon name="public" size={40} /><span class="tag" style="color:#6b3fe0">{s.public.label}</span></span><h3>{s.public.title}</h3><p>{s.public.text}</p>
+          <div class="ls">{s.public.links.map((l) => <a class="v" href={url(l.href)}><Icon name={l.icon} size={30} /><span>{l.label}</span><i class="arr">→</i></a>)}</div></div></div>
+      <div class="hdl"><button id="hdlB" aria-label="Move between enterprise and public programmes" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" /></svg></button></div>
     </div>
   </div>
 </section>
 
 <style>
-#solutions{background:linear-gradient(to bottom,rgba(250,251,253,0),var(--bg) 260px)}
-.split{position:relative;height:min(78vh,720px);border-radius:24px;overflow:hidden;user-select:none;touch-action:pan-y}
-.side{position:absolute;inset:0;display:grid;align-content:end;padding:clamp(24px,4vw,48px)}
+#solutions{background:#fff}
+.split{position:relative;height:clamp(380px,calc(100svh - 300px),600px);border-radius:24px;overflow:hidden;user-select:none;touch-action:pan-y}
+.side{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(18px,2.6vw,32px)}
 .side svg{position:absolute;inset:0;width:100%;height:100%}
-.ent{background:#EAF0FE}.soc{background:#F1ECFF;clip-path:inset(0 0 0 var(--cut,50%))}
-.tx{position:relative;max-width:400px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:16px;padding:22px 24px}
-.tx h3{margin:6px 0 8px}.tx p{font-size:15px;color:var(--ink2);margin-bottom:12px}.ls{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.soc .tx{justify-self:end}
+.ent{background:#EAF0FE}.soc{background:#F1ECFF;clip-path:inset(0 0 0 var(--cut,50%));justify-content:flex-end}
+.tx{position:relative;width:min(400px,44%);height:clamp(300px,calc(100svh - 360px),360px);display:flex;flex-direction:column;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:18px;padding:18px 20px;box-shadow:0 20px 40px -30px rgba(11,21,51,.4)}
+.hd{display:flex;align-items:center;gap:10px}
+.tx h3{margin:8px 0 6px;font-size:clamp(19px,1.6vw,23px)}.tx p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin:0 0 10px}
+.ls{margin-top:auto;display:grid;gap:4px}
+.ls a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;color:var(--blue);padding:5px 8px 5px 4px;border-radius:10px;transition:background .25s}
+.ls a:hover{background:#EEF4FF}.ls a.v{color:#6b3fe0}.ls a.v:hover{background:#F3EFFF}
+.ls a span{flex:1}
 .hdl{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:0;z-index:3}
 .hdl::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff}
-.hdl button{position:absolute;top:50%;left:0;translate:-50% -50%;width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 10px 30px rgba(11,21,51,.18);cursor:grab;font:500 18px var(--font);color:var(--ink)}
-@media(max-width:760px){.split{height:auto;display:grid;gap:12px;border-radius:0;overflow:visible}.side{position:relative;min-height:420px;border-radius:24px;overflow:hidden;align-content:end;padding:18px}.soc{clip-path:none}.hdl{display:none}.tx{max-width:none}.soc .tx{justify-self:stretch}}
-@media(max-width:760px){.dsk{display:none}}
+.hdl button{position:absolute;top:40%;left:0;translate:-50% -50%;width:56px;height:56px;border-radius:50%;border:0;background:#fff;box-shadow:0 10px 30px rgba(11,21,51,.18);cursor:grab;display:grid;place-items:center}
+.hdl svg{width:22px;height:22px}.hdl path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.split{height:auto;display:grid;gap:12px;border-radius:0;overflow:visible}.side{position:relative;min-height:0;border-radius:24px;overflow:hidden;padding:140px 14px 14px}.soc{clip-path:none}.hdl{display:none}.tx{width:100%;height:auto}.ls{margin-top:6px}}
 </style>

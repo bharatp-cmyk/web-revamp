@@ -15,7 +15,11 @@ Everything is plain files. Edit them in GitHub's web editor (press `.` on the re
 | How a homepage section looks | `src/components/home/<Section>.astro` (one file per section) |
 | Colours, fonts, spacing | `src/styles/theme.css` |
 | Header and menu style | `src/components/ui/Header.astro` |
-| Footer, contact block, office clocks | `src/components/ui/Footer.astro` |
+| Footer and contact block (title, line, form) | `src/components/ui/Footer.astro` |
+| Contact form fields | `src/components/ui/ContactForm.astro` |
+| Coloured words in titles | wrap them in `*stars*` in `src/data/home.json` |
+| Illustrated icons | `src/components/ui/Icon.astro` (use `<Icon name="bank" />`) |
+| Client names and logos (message section) | `"clients"` in `src/data/home.json`; logo files in `public/img/clients/` |
 | Case studies | `src/content/case-studies/` (one `.md` file each) |
 | Solutions (by sector) | `src/content/solutions/` |
 | Insights / blog posts | `src/content/insights/` (the site shows the newest 3) |
@@ -23,7 +27,9 @@ Everything is plain files. Edit them in GitHub's web editor (press `.` on the re
 | Client testimonials (not shown yet) | `src/content/testimonials/` |
 | Old tibil.ai address → new address | `src/data/redirects.json` |
 | Region-specific text (Australia, USA) | `"regional"` blocks in `src/data/home.json` |
-| Images (team photo etc.) | put files in `public/img/`, then reference them as `/img/name.jpg` |
+| Images | put files in `public/img/`, then reference them as `/img/name.jpg` |
+| Team photos (people section slideshow) | files in `public/img/team/`, listed in `"people.photos"` in `src/data/home.json` |
+| Photo on a work card | `"image"` in `proof.featured` (home.json) or `"cover"` in a case study file; files in `public/img/work/` |
 
 ## How publishing works
 

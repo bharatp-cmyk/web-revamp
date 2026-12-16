@@ -1,30 +1,115 @@
 ---
-// 5 · WHY TIBIL. Three differences; hover or tap one to open it. Text: home.json → "why".
+// 5 · WHY TIBIL. Three differences side by side, each with its own looping scene. Text: home.json → "why".
 import home from '../../data/home.json';
+import { acc } from '../../scripts/url';
+import Icon from '../ui/Icon.astro';
 const y = home.why;
+const icons = ['connect', 'cobuild', 'rigour'];
 ---
-<section class="sec tint" id="why" data-rail="Why Tibil">
+<section class="sec fit bg-cyan card-m" id="why" data-rail="Why Tibil">
   <div class="w">
-    <h2 class="rv" style="max-width:14ch;margin-bottom:clamp(36px,6vh,64px)">{y.title}</h2>
-    <div class="acc">
+    <h2 class="rv hd" set:html={acc(y.title)} />
+    <div class="cols">
       {y.items.map((it, i) => (
-        <button class:list={['it', { open: i === 0 }]} type="button" aria-expanded={i === 0 ? 'true' : 'false'}>
-          <span class="nm">{it.name}</span><span class="tx">{it.text}</span><span class="vis" data-w={i}></span>
-        </button>
+        <article class="it fade" style={`transition-delay:${i * 90}ms`}>
+          <div class={`sc s${i}`} aria-hidden="true">
+            {i === 0 && (
+              <svg viewBox="0 0 360 200">
+                <defs><linearGradient id="wg0" x1="0" x2="1"><stop offset="0" stop-color="#16C4EE" /><stop offset="1" stop-color="#0751FF" /></linearGradient></defs>
+                {[['Bank', 34], ['Processor', 92], ['Partner', 150]].map(([t, yy], k) => (
+                  <g><rect x="10" y={+yy - 18} width="92" height="36" rx="10" class="org" /><circle cx="28" cy={yy} r="7" class={`dot d${k}`} /><text x="42" y={+yy + 4} class="lb">{t}</text>
+                    <path id={`wp${k}`} d={`M102 ${yy} C150 ${yy} 140 100 180 100`} class="ln" /></g>
+                ))}
+                <circle cx="196" cy="100" r="22" fill="url(#wg0)" /><circle cx="196" cy="100" r="22" class="hub" />
+                <path d="M188 100a8 8 0 1 1 8 8 8 8 0 1 1 8 -8" fill="none" stroke="#fff" stroke-width="3" />
+                <path d="M218 100 H246" class="ln" />
+                <rect x="246" y="56" width="104" height="88" rx="12" class="rec" />
+                <text x="258" y="76" class="lb b">One record</text>
+                {[0, 1, 2].map((k) => <rect x="258" y={88 + k * 16} width="80" height="8" rx="4" class={`fld f${k}`} />)}
+                {[0, 1, 2].map((k) => <circle r="5" class={`pk c${k}`}><animateMotion dur="3s" begin={`${k * 1}s`} repeatCount="indefinite" path={`M102 ${[34, 92, 150][k]} C150 ${[34, 92, 150][k]} 140 100 180 100 H246`} /></circle>)}
+              </svg>
+            )}
+            {i === 1 && (
+              <div class="cb">
+                <div class="phn">
+                  <div class="rd"><span class="r1">Round 1</span><span class="r2">Round 2</span><span class="r3">Round 3</span></div>
+                  <div class="ui"><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i></div>
+                </div>
+                <div class="fb">
+                  <div class="who"><Icon name="analyst" size={40} /><span>Field user</span></div>
+                  <span class="bb b1">Too many steps</span><span class="bb b2">Better. Add search?</span><span class="bb b3">This is how I work ✓</span>
+                  <div class="use"><small>Daily use</small><div class="ub"><i></i></div></div>
+                </div>
+              </div>
+            )}
+            {i === 2 && (
+              <div class="eg">
+                <div class="side e"><Icon name="bank" size={52} /><span>Enterprise</span><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+                <div class="mid"><Icon name="rigour" size={64} /><svg viewBox="0 0 120 20" class="beam"><path d="M0 10 H120" /></svg></div>
+                <div class="side p"><Icon name="public" size={52} /><span>Public</span><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+              </div>
+            )}
+          </div>
+          <div class="bd"><span class="hn"><Icon name={icons[i]} size={34} /><b>0{i + 1}</b></span><h3>{it.name}</h3><p>{it.text}</p></div>
+        </article>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-.acc{display:flex;gap:14px;min-height:440px}
-.it{flex:1;position:relative;overflow:hidden;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer;background:var(--surf);border-radius:24px;box-shadow:0 0 0 1px var(--line);padding:30px;display:flex;flex-direction:column;justify-content:flex-end;transition:flex .7s var(--ease),background .4s}
-.it.open{flex:2.4;background:var(--ink);color:#fff}
-.nm{font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.1;position:relative;z-index:1}
-.tx{font-size:16px;line-height:1.55;max-width:46ch;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--ease),opacity .5s,margin .5s;position:relative;z-index:1;color:#C9D0DE}
-.it.open .tx{max-height:220px;opacity:1;margin-top:14px}
-.vis{position:absolute;inset:0;opacity:.9}
-.vis :global(svg){width:100%;height:100%}
-.it:not(.open) .vis{opacity:.18}
-@media(max-width:860px){.acc{flex-direction:column;min-height:0}.it{min-height:96px;padding:22px}.it.open{min-height:280px}.it:not(.open) .vis{opacity:0}.it.open .vis{opacity:.3}}
+.hd{margin-bottom:clamp(20px,4vh,40px);max-width:20ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.it{background:#fff;border-radius:24px;box-shadow:0 0 0 1px #CDEFF8,0 24px 48px -36px rgba(11,21,51,.4);overflow:hidden;display:flex;flex-direction:column}
+.sc{height:clamp(170px,27vh,230px);background:linear-gradient(160deg,#F2FCFF,#EAF1FF);position:relative;overflow:hidden}
+.sc svg{width:100%;height:100%}
+.bd{padding:clamp(16px,2.4vh,24px) clamp(18px,1.8vw,26px) clamp(18px,3vh,28px)}
+.hn{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.hn b{font:500 13px var(--mono);color:var(--ink3)}
+.bd h3{font-size:clamp(19px,1.6vw,24px);margin-bottom:8px}
+.bd p{font-size:clamp(14px,1.05vw,16px);line-height:1.55;color:var(--ink2);margin:0}
+/* scene 1: owners → one record */
+.org{fill:#fff;stroke:#D5E3F5}.lb{font:500 12px var(--font);fill:#33406A}.lb.b{font-size:12px;fill:#0B1533}
+.d0{fill:#0751FF}.d1{fill:#8A5CF6}.d2{fill:#F5A524}
+.ln{fill:none;stroke:#9DB8FF;stroke-width:1.5;stroke-dasharray:3 5}
+.hub{fill:none;stroke:#16C4EE;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:wy-hub 3s ease-out infinite}
+@keyframes wy-hub{0%{transform:scale(1);opacity:.8}100%{transform:scale(2);opacity:0}}
+.rec{fill:#fff;stroke:#0751FF;stroke-width:1.5}
+.fld{fill:#E3EAF7;transform-box:fill-box;transform-origin:left;animation:wy-fld 3s ease-in-out infinite}.f0{fill:#0751FF}.f1{fill:#8A5CF6;animation-delay:1s}.f2{fill:#F5A524;animation-delay:2s}
+@keyframes wy-fld{0%{transform:scaleX(.15);opacity:.5}40%,100%{transform:scaleX(1);opacity:1}}
+.pk{fill:#0751FF}.c1{fill:#8A5CF6}.c2{fill:#F5A524}
+/* scene 2: co-build rounds */
+.cb{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:16px 18px}
+.phn{width:96px;height:150px;border-radius:16px;background:#0B1533;padding:8px;display:flex;flex-direction:column;gap:6px}
+.rd{position:relative;height:16px;font:500 10px var(--mono);color:#24D8FF;text-align:center}.rd span{position:absolute;inset:0;opacity:0;animation:wy-rd 9s infinite}.r2{animation-delay:3s!important}.r3{animation-delay:6s!important}
+@keyframes wy-rd{0%,30%{opacity:1}34%,100%{opacity:0}}
+.ui{position:relative;flex:1;background:#fff;border-radius:9px}
+.ui i{position:absolute;border-radius:5px;transition:all .6s;animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:var(--ease)}
+.u1{left:8%;right:8%;top:8%;height:12%;background:#DCE6FF;animation-name:wy-u1}.u2{left:8%;width:38%;top:26%;height:28%;background:#16C4EE;animation-name:wy-u2}.u3{right:8%;width:38%;top:26%;height:28%;background:#B597FF;animation-name:wy-u3}.u4{left:8%;right:8%;top:60%;height:30%;background:#EEF2F9;animation-name:wy-u4}
+@keyframes wy-u1{0%,30%{height:9%;top:6%}34%,64%{height:12%;top:8%;background:#0751FF}68%,100%{height:12%;top:8%;background:#0751FF}}
+@keyframes wy-u2{0%,30%{width:20%;top:20%}34%,64%{width:38%;top:26%}68%,100%{width:84%;top:26%;height:22%}}
+@keyframes wy-u3{0%,30%{width:20%;top:44%;right:52%}34%,64%{width:38%;top:26%;right:8%}68%,100%{width:84%;top:52%;height:14%;right:8%}}
+@keyframes wy-u4{0%,30%{top:70%;height:22%}34%,64%{top:60%}68%,100%{top:72%;height:18%;background:#3ddc97}}
+.fb{position:relative;height:150px}
+.who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.bb{position:absolute;left:0;top:50px;font-size:12.5px;font-weight:500;background:#fff;padding:8px 12px;border-radius:12px 12px 12px 3px;box-shadow:0 8px 20px -12px rgba(11,21,51,.4);opacity:0;animation:wy-bb 9s infinite;white-space:nowrap}
+.b2{animation-delay:3s}.b3{animation-delay:6s;color:#13875A}
+@keyframes wy-bb{0%,4%{opacity:0;transform:translateY(6px)}9%,28%{opacity:1;transform:none}33%,100%{opacity:0}}
+.use{position:absolute;left:0;right:0;bottom:4px}.use small{font-size:11px;color:var(--ink3)}
+.ub{height:8px;border-radius:4px;background:#E3EAF7;overflow:hidden;margin-top:4px}.ub i{display:block;height:100%;background:linear-gradient(90deg,#16C4EE,#0751FF);animation:wy-ub 9s infinite}
+@keyframes wy-ub{0%{width:12%}33%{width:38%}66%{width:64%}95%,100%{width:94%}}
+/* scene 3: enterprise and public */
+.eg{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:14px}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:16px;padding:12px 8px;box-shadow:0 0 0 1px #D5E3F5}
+.side span{font-size:12.5px;font-weight:500}
+.bars{display:flex;gap:4px;align-items:flex-end;height:30px}.bars i{width:9px;border-radius:3px;background:#0751FF;animation:wy-br 3s ease-in-out infinite alternate}
+.p .bars i{background:#8A5CF6}
+.bars i:nth-child(1){height:40%}.bars i:nth-child(2){height:70%;animation-delay:.3s}.bars i:nth-child(3){height:55%;animation-delay:.6s}.bars i:nth-child(4){height:90%;animation-delay:.9s}
+@keyframes wy-br{to{transform:scaleY(.55)}}.bars i{transform-origin:bottom}
+.mid{position:relative;display:grid;place-items:center}
+.mid :global(.ico){animation:wy-pulse 2.4s ease-in-out infinite;position:relative;z-index:1}
+@keyframes wy-pulse{50%{transform:scale(1.08)}}
+.beam{position:absolute;width:150%;height:20px;left:-25%;top:50%;margin-top:-10px}.beam path{stroke:#16C4EE;stroke-width:2;stroke-dasharray:4 6;animation:wy-dash 1.2s linear infinite}
+@keyframes wy-dash{to{stroke-dashoffset:-20}}
+@media(max-width:960px){.cols{grid-template-columns:1fr}.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sc{height:auto;min-height:200px}}
+@media(max-width:640px){.it{display:flex}.sc{height:200px}}
 </style>

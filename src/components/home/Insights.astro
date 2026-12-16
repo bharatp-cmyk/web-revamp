@@ -1,28 +1,35 @@
 ---
-// 12 · INSIGHTS. Newest 3 posts from src/content/insights/, automatically. Text: home.json → "insights".
+// 11 · INSIGHTS. Newest 3 posts from src/content/insights/, automatically. Text: home.json → "insights".
 import home from '../../data/home.json';
-import { url } from '../../scripts/url';
+import { url, acc } from '../../scripts/url';
 import { getCollection } from 'astro:content';
 const s = home.insights;
 const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
-<section class="sec tint" id="insights" data-rail="Insights">
+<section class="sec fit bg-white" id="insights" data-rail="Insights">
   <div class="w">
-    <div class="hrow"><h2 class="rv">{s.title}</h2><div class="fade"><p class="sup">{s.support}</p><a class="tl" href={url(s.link.href)}>{s.link.label} <span class="arr">→</span></a></div></div>
-    <ul class="il" id="il">
-      {posts.map((p, i) => <li><a href={url(`/insights/${p.id}/`)} data-p={i} data-img={p.data.image ? url(p.data.image) : ''}><span class="ct">{p.data.category}</span><h3>{p.data.title}</h3><span class="dt">{p.data.date.toLocaleDateString('en-GB', { weekday: 'short' })} · {p.data.readMinutes} min</span><span class="ar">→</span></a></li>)}
-    </ul>
+    <div class="top"><h2 class="rv" set:html={acc(s.title)} /><a class="tl fade" href={url(s.link.href)}>{s.link.label} <span class="arr">→</span></a></div>
+    <div class="cards">
+      {posts.map((p, i) => (
+        <a class="pc fade" style={`transition-delay:${i * 80}ms`} href={url(`/insights/${p.id}/`)}>
+          <div class="im">{p.data.image ? <img src={url(p.data.image)} alt="" loading="lazy" /> : null}</div>
+          <div class="bd"><span class="ct">{p.data.category} · {p.data.readMinutes} min read</span><h3>{p.data.title}</h3><p>{p.data.summary}</p><span class="go">Read <span class="arr">→</span></span></div>
+        </a>
+      ))}
+    </div>
   </div>
-  <div class="peek" id="peek"><svg id="pkS" viewBox="0 0 280 200" preserveAspectRatio="none"></svg></div>
 </section>
 
 <style>
-.il{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.il a{display:grid;grid-template-columns:180px minmax(0,1fr) 120px 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s var(--ease)}
-.il a:hover{padding-left:16px}
-.ct{font:13px var(--mono);color:var(--blue)}.il h3{font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em}.dt{font-size:14px;color:var(--ink3)}
-.ar{font-size:22px;transition:transform .5s var(--ease)}.il a:hover .ar{transform:translateX(6px) rotate(-45deg)}
-.peek{position:fixed;left:0;top:0;width:280px;height:200px;border-radius:14px;overflow:hidden;pointer-events:none;z-index:45;opacity:0;scale:.85;transition:opacity .35s,scale .45s var(--ease)}
-.peek.on{opacity:1;scale:1}.peek svg{width:100%;height:100%}
-@media(max-width:760px){.il a{grid-template-columns:1fr;gap:6px}.ar{display:none}}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(20px,4vh,36px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.pc{display:flex;flex-direction:column;text-decoration:none;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .5s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(11,21,51,.35),0 0 0 1px var(--line)}
+.im{height:clamp(150px,26vh,220px);background:#EEF4FF;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.pc:hover .im img{transform:scale(1.05)}
+.bd{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ct{font:12px var(--mono);color:var(--blue)}
+.bd h3{font-size:clamp(18px,1.5vw,22px);line-height:1.25}
+.bd p{font-size:14.5px;line-height:1.5;color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.go{margin-top:auto;font-weight:500;color:var(--blue);font-size:15px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.im{height:180px}.top{flex-direction:column;align-items:flex-start}}
 </style>

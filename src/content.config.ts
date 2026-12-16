@@ -10,7 +10,7 @@ export const collections = {
     schema: z.object({
       title: z.string(), tag: z.string(), summary: z.string(), sector, industry: z.string(), function: z.string().default(''),
       service: z.string().default(''), featured: z.boolean().default(false), date: z.coerce.date(), draft: z.boolean().default(false),
-      metric: z.string().default(''), metricLabel: z.string().default(''),
+      metric: z.string().default(''), metricLabel: z.string().default(''), cover: z.string().default(''),
       visual: z.enum(['gauge', 'timeline', 'pipeline', 'graph', 'map', 'chat', 'scan', 'grid', 'rank']).default('pipeline'),
       who: z.object({ title: z.string(), subtitle: z.string(), shape: z.enum(['cycle', 'ladder', 'hub']), nodes: z.array(z.string()),
         cards: z.array(z.object({ label: z.string(), text: z.string() })) }),

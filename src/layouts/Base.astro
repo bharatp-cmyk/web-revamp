@@ -59,7 +59,10 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: s
     applyRegion();
     // Reveal animations: headings marked .rv rise word by word; .fade blocks fade in.
     document.querySelectorAll<HTMLElement>('.rv').forEach((el) => {
-      el.innerHTML = (el.textContent || '').trim().split(/\s+/).map((w, i) => `<span class="wd"><span style="transition-delay:${i * 55}ms">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span></span>`).join(' ');
+      // keeps <em> (coloured words) while splitting the heading into words
+      let i = 0; const esc = (w: string) => w.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const wrap = (txt: string, em: boolean) => txt.split(/(\s+)/).map((w) => /^\s*$/.test(w) ? w : `<span class="wd${em ? ' ac' : ''}"><span style="transition-delay:${(i++) * 55}ms">${esc(w)}</span></span>`).join('');
+      el.innerHTML = [...el.childNodes].map((n) => n.nodeType === 3 ? wrap(n.textContent || '', false) : wrap((n as HTMLElement).textContent || '', true)).join('').trim();
     });
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.rv,.fade').forEach((el) => io.observe(el));

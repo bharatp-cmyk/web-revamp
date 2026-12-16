@@ -7,7 +7,7 @@
  "industry": "Chemicals",
  "function": "Operations",
  "service": "Data engineering",
- "featured": false,
+ "featured": true,
  "date": "2026-10-28",
  "visual": "pipeline",
  "who": {

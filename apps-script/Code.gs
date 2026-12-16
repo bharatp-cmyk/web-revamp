@@ -8,7 +8,7 @@ const SHEET_CONTACT = 'Contact', SHEET_CONTRIB = 'Contributions', SHEET_SETTINGS
 function setup() {
   const ss = SpreadsheetApp.getActive();
   const make = (name, headers) => { let s = ss.getSheetByName(name); if (!s) s = ss.insertSheet(name); if (s.getLastRow() === 0) s.appendRow(headers); };
-  make(SHEET_CONTACT, ['Received', 'Name', 'Email', 'Organisation', 'Topics', 'Message', 'Page', 'Region']);
+  make(SHEET_CONTACT, ['Received', 'Name', 'Email', 'Organisation', 'Phone', 'Topics', 'Message', 'Page', 'Region']);
   make(SHEET_CONTRIB, ['Received', 'Type', 'Name', 'Email', 'Team / organisation', 'Title', 'Text', 'Link', 'GitHub issue']);
   make(SHEET_SETTINGS, ['Setting', 'Value', 'Notes']);
   const st = ss.getSheetByName(SHEET_SETTINGS);
@@ -39,10 +39,10 @@ function doPost(e) {
 
 function contact_(d, c) {
   const topics = (d.topics || []).join(', ');
-  SpreadsheetApp.getActive().getSheetByName(SHEET_CONTACT).appendRow([new Date(), c(d.name, 200), c(d.email, 200), c(d.organisation, 200), topics, c(d.message), c(d.page, 300), c(d.region, 10)]);
+  SpreadsheetApp.getActive().getSheetByName(SHEET_CONTACT).appendRow([new Date(), c(d.name, 200), c(d.email, 200), c(d.organisation, 200), c(d.phone, 40), topics, c(d.message), c(d.page, 300), c(d.region, 10)]);
   const to = [setting_('notify_default'), ...(d.topics || []).map((t) => setting_('notify_' + t))].filter(Boolean).join(',');
   if (to) MailApp.sendEmail({ to, replyTo: c(d.email, 200), subject: `Website enquiry: ${topics || 'General'} · ${c(d.name, 100)}`,
-    body: `Name: ${c(d.name)}\nEmail: ${c(d.email)}\nOrganisation: ${c(d.organisation)}\nTopics: ${topics}\nRegion: ${c(d.region)}\nPage: ${c(d.page)}\n\n${c(d.message)}` });
+    body: `Name: ${c(d.name)}\nEmail: ${c(d.email)}\nOrganisation: ${c(d.organisation)}\nPhone: ${c(d.phone)}\nTopics: ${topics}\nRegion: ${c(d.region)}\nPage: ${c(d.page)}\n\n${c(d.message)}` });
   return json_({ ok: true });
 }
 

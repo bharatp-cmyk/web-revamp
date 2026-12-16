@@ -14,81 +14,11 @@
   "nav": [
     {
       "label": "Solutions",
-      "href": "#solutions",
-      "children": [
-        {
-          "group": "By sector",
-          "items": [
-            {
-              "label": "Banking and payments",
-              "href": "/solutions/banking-payments/"
-            },
-            {
-              "label": "Manufacturing",
-              "href": "/solutions/manufacturing/"
-            },
-            {
-              "label": "Retail",
-              "href": "/solutions/retail/"
-            },
-            {
-              "label": "Public programmes",
-              "href": "/solutions/public-programmes/"
-            }
-          ]
-        },
-        {
-          "group": "Try it",
-          "items": [
-            {
-              "label": "Data and AI maturity check",
-              "href": "#assessment"
-            },
-            {
-              "label": "All solutions",
-              "href": "/solutions/"
-            }
-          ]
-        }
-      ],
-      "promo": {
-        "title": "One pattern, four sectors.",
-        "text": "See how we connect data across owners",
-        "href": "#solutions"
-      }
+      "href": "#solutions"
     },
     {
       "label": "Services",
-      "href": "#how",
-      "children": [
-        {
-          "group": "Ways to work with us",
-          "items": [
-            {
-              "label": "Expert augmentation",
-              "href": "/services/#expert-augmentation"
-            },
-            {
-              "label": "Custom solutions",
-              "href": "/services/#custom-solutions"
-            }
-          ]
-        },
-        {
-          "group": "Our method",
-          "items": [
-            {
-              "label": "Assess, co-build, run, improve",
-              "href": "/services/#method"
-            }
-          ]
-        }
-      ],
-      "promo": {
-        "title": "Two ways to work with us. One method.",
-        "text": "How we work",
-        "href": "#how"
-      }
+      "href": "#how"
     },
     {
       "label": "Our work",
@@ -100,40 +30,12 @@
     },
     {
       "label": "About",
-      "href": "/about-us/",
-      "children": [
-        {
-          "group": "Company",
-          "items": [
-            {
-              "label": "About Tibil",
-              "href": "/about-us/"
-            },
-            {
-              "label": "Our people",
-              "href": "#people"
-            },
-            {
-              "label": "Team's Corner",
-              "href": "/team-corner/"
-            },
-            {
-              "label": "Careers",
-              "href": "/careers/"
-            }
-          ]
-        }
-      ],
-      "promo": {
-        "title": "Built in Bengaluru since 2009.",
-        "text": "Meet the people",
-        "href": "#people"
-      }
+      "href": "/about-us/"
     }
   ],
   "cta": {
     "label": "Talk to us",
-    "href": "#contact"
+    "href": "/contact-us/"
   },
   "offices": [
     {
