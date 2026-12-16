@@ -35,25 +35,25 @@ const s = home.services;
             )}
             {i === 1 && (
               <svg viewBox="0 0 320 240">
-                {['Files', 'APIs', 'Apps', 'Sensors'].map((t, k) => <g><rect x="8" y={22 + k * 52} width="72" height="34" rx="9" class="src" /><text x="44" y={43 + k * 52} class="lb">{t}</text><path class="wr" d={`M80 ${39 + k * 52} C110 ${39 + k * 52} 108 120 132 120`} /></g>)}
+                {['#0751FF', '#8A5CF6', '#F5A524', '#16C4EE'].map((t, k) => <g><rect x="8" y={22 + k * 52} width="72" height="34" rx="9" class="src" /><circle cx="26" cy={39 + k * 52} r="7" fill={t} /><rect x="38" y={36 + k * 52} width="30" height="6" rx="3" fill="#C9D8F8" /><path class="wr" d={`M80 ${39 + k * 52} C110 ${39 + k * 52} 108 120 132 120`} /></g>)}
                 {['Ingest', 'Clean', 'Join'].map((t, k) => <g><rect x={132 + k * 0} y={96} width="80" height="48" rx="12" class="stg" style={`opacity:${k === 0 ? 1 : 0}`} /></g>)}
-                <rect x="132" y="96" width="80" height="48" rx="12" class="core" /><text x="172" y="125" class="lb w" id="dStep">Clean</text>
+                <rect x="132" y="96" width="80" height="48" rx="12" class="core" /><g class="gear"><circle cx="172" cy="120" r="11" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="5 4" /></g>
                 <path class="wr" d="M212 120 H238" />
                 <ellipse cx="276" cy="92" rx="36" ry="12" class="db" /><path d="M240 92 V148 c0 7 16 12 36 12 s36-5 36-12 V92" class="db" /><ellipse cx="276" cy="92" rx="36" ry="12" class="dbt" />
-                <text x="276" y="132" class="lb">One platform</text>
+                
                 {[0, 1, 2, 3].map((k) => <circle r="4.5" class={`pk p${k}`}><animateMotion dur="2.8s" begin={`${k * .7}s`} repeatCount="indefinite" path={`M80 ${39 + k * 52} C110 ${39 + k * 52} 108 120 132 120 H240 L262 120`} /></circle>)}
-                <text x="160" y="186" class="lb s">Quality checks at every stage</text>
+                
                 {[0, 1, 2].map((k) => <g transform={`translate(${118 + k * 34} 198)`}><circle r="9" class="ok" style={`animation-delay:${k * .5}s`} /><path d="M-4 0l3 3 5-6" class="tick" /></g>)}
               </svg>
             )}
             {i === 2 && (
               <div class="ai">
-                <div class="fc"><small>Forecast</small>
+                <div class="fc">
                   <svg viewBox="0 0 220 90" preserveAspectRatio="none"><path class="band" d="M110 40 L140 30 L170 24 L220 10 L220 46 L170 50 L140 52 L110 48 Z" /><path class="hist" d="M0 70 L20 62 L40 66 L60 52 L80 56 L110 44" /><path class="fut" d="M110 44 L140 40 L170 36 L220 26" /></svg>
                 </div>
                 <div class="rows">
-                  {[['Account 1042', 22], ['Account 2210', 41], ['Account 0897', 87], ['Account 3315', 30]].map(([n, v], k) => (
-                    <div class={`row ${+v > 80 ? 'hot' : ''}`}><span>{n}</span><div class="tr"><i style={`--w:${v}%;animation-delay:${k * .25}s`}></i></div><b>{v}</b>{+v > 80 && <em>Flagged</em>}</div>
+                  {[22, 41, 87, 30, 55].map((v, k) => (
+                    <div class={`row ${v > 80 ? 'hot' : ''}`}><span class="av"></span><div class="tr"><i style={`--w:${v}%;animation-delay:${k * .25}s`}></i></div>{v > 80 ? <em></em> : <b></b>}</div>
                   ))}
                 </div>
               </div>
@@ -61,13 +61,13 @@ const s = home.services;
             {i === 3 && (
               <div class="ap">
                 <div class="phone"><div class="scr">
-                  <div class="top"><span>Today</span><b>Plant 2</b></div>
-                  <div class="tiles"><div><small>Output</small><b>+6%</b></div><div><small>Delays</small><b>3</b></div></div>
-                  <div class="nba"><b>Next best action</b><span>Start remelt for batch 14 at 05:40</span></div>
+                  <div class="top"><i></i><i></i></div>
+                  <div class="tiles"><div><em style="--h:60%"></em></div><div><em style="--h:85%;background:#8A5CF6"></em></div></div>
+                  <div class="nba"><b></b><span></span></div>
                 </div></div>
                 <div class="chat">
-                  <div class="q">Which line should we fix first?</div>
-                  <div class="a"><span class="dots"><i></i><i></i><i></i></span><span class="ans">Line 3. It caused 41% of this week's delays.</span></div>
+                  <div class="q"><i></i></div>
+                  <div class="a"><span class="dots"><i></i><i></i><i></i></span><span class="ans"><i></i><i class="s"></i><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M0 30 L20 26 L40 28 L60 16 L80 18 L120 4" /></svg></span></div>
                 </div>
               </div>
             )}
@@ -146,4 +146,14 @@ const s = home.services;
 @media(max-height:760px) and (min-width:761px){.info{grid-template-columns:1fr 1fr}.info p{font-size:14px}.tab{padding:7px 12px;font-size:15.5px}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.info{grid-template-columns:1fr}}
 @media(max-width:760px){.tabs{grid-template-columns:1fr 1fr}.tab{font-size:14px;padding:8px;gap:8px}.tab :global(.ico){--s:30px!important}.demo{height:260px}.ap{grid-template-columns:110px 1fr}.phone{width:110px}}
+
+.gear{transform-origin:172px 120px;animation:sv-spin 3s linear infinite}@keyframes sv-spin{to{transform:rotate(360deg)}}
+.row{grid-template-columns:22px 1fr 18px!important}.row .av{width:22px;height:22px;border-radius:50%;background:#DCE6FF}.row b{width:12px;height:12px;border-radius:50%;background:#3ddc97}
+.row em{width:14px;height:14px;border-radius:50%;background:#ff6b8a;box-shadow:0 0 0 0 rgba(255,107,138,.6);animation:sv-ping 1.6s infinite}@keyframes sv-ping{to{box-shadow:0 0 0 10px rgba(255,107,138,0)}}
+.top{display:flex!important;flex-direction:column;gap:4px}.top i{display:block;height:6px;border-radius:3px;background:#C9D2E6;width:50%}.top i+i{height:9px;width:70%;background:#0B1533}
+.tiles div{height:44px;display:flex;align-items:flex-end}.tiles em{display:block;width:100%;height:var(--h);border-radius:5px;background:#16C4EE}
+.nba b,.nba span{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.5);margin:3px 0}.nba span{width:70%;background:#fff}
+.q i{display:block;width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.6)}
+.ans i{display:block;height:8px;border-radius:4px;background:#9DB8FF;width:80%;margin-bottom:6px}.ans i.s{width:55%}.ans svg{width:100%;height:34px}.ans path{fill:none;stroke:#0751FF;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.a:has(.ans){min-height:86px}
 </style>

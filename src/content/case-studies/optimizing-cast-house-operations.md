@@ -190,6 +190,7 @@
   "offer": "We can map your constraints and show what a data-driven schedule would change."
  },
  "metric": "−3.16 L/ton",
- "metricLabel": "Fuel oil consumption"
+ "metricLabel": "Fuel oil consumption",
+ "cover": "/img/work/cast-house.webp"
 }
 ---

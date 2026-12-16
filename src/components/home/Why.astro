@@ -16,15 +16,15 @@ const icons = ['connect', 'cobuild', 'rigour'];
             {i === 0 && (
               <svg viewBox="0 0 360 200">
                 <defs><linearGradient id="wg0" x1="0" x2="1"><stop offset="0" stop-color="#16C4EE" /><stop offset="1" stop-color="#0751FF" /></linearGradient></defs>
-                {[['Bank', 34], ['Processor', 92], ['Partner', 150]].map(([t, yy], k) => (
-                  <g><rect x="10" y={+yy - 18} width="92" height="36" rx="10" class="org" /><circle cx="28" cy={yy} r="7" class={`dot d${k}`} /><text x="42" y={+yy + 4} class="lb">{t}</text>
+                {[['bank', 34], ['factory', 92], ['public', 150]].map(([t, yy], k) => (
+                  <g><rect x="34" y={+yy - 22} width="60" height="44" rx="12" class="org" /><circle cx="48" cy={yy} r="6" class={`dot d${k}`} /><rect x="60" y={+yy - 3} width="24" height="6" rx="3" class={`dot d${k}`} opacity=".5" />
                     <path id={`wp${k}`} d={`M102 ${yy} C150 ${yy} 140 100 180 100`} class="ln" /></g>
                 ))}
                 <circle cx="196" cy="100" r="22" fill="url(#wg0)" /><circle cx="196" cy="100" r="22" class="hub" />
                 <path d="M188 100a8 8 0 1 1 8 8 8 8 0 1 1 8 -8" fill="none" stroke="#fff" stroke-width="3" />
                 <path d="M218 100 H246" class="ln" />
                 <rect x="246" y="56" width="104" height="88" rx="12" class="rec" />
-                <text x="258" y="76" class="lb b">One record</text>
+                <circle cx="266" cy="74" r="6" fill="#0751FF" /><rect x="278" y="71" width="44" height="6" rx="3" fill="#DCE6FF" />
                 {[0, 1, 2].map((k) => <rect x="258" y={88 + k * 16} width="80" height="8" rx="4" class={`fld f${k}`} />)}
                 {[0, 1, 2].map((k) => <circle r="5" class={`pk c${k}`}><animateMotion dur="3s" begin={`${k * 1}s`} repeatCount="indefinite" path={`M102 ${[34, 92, 150][k]} C150 ${[34, 92, 150][k]} 140 100 180 100 H246`} /></circle>)}
               </svg>
@@ -32,13 +32,13 @@ const icons = ['connect', 'cobuild', 'rigour'];
             {i === 1 && (
               <div class="cb">
                 <div class="phn">
-                  <div class="rd"><span class="r1">Round 1</span><span class="r2">Round 2</span><span class="r3">Round 3</span></div>
+                  <div class="rd"><span class="r1">1</span><span class="r2">2</span><span class="r3">3</span></div>
                   <div class="ui"><i class="u1"></i><i class="u2"></i><i class="u3"></i><i class="u4"></i></div>
                 </div>
                 <div class="fb">
-                  <div class="who"><Icon name="analyst" size={40} /><span>Field user</span></div>
-                  <span class="bb b1">Too many steps</span><span class="bb b2">Better. Add search?</span><span class="bb b3">This is how I work ✓</span>
-                  <div class="use"><small>Daily use</small><div class="ub"><i></i></div></div>
+                  <div class="who"><Icon name="analyst" size={44} /></div>
+                  <span class="bb b1">✗</span><span class="bb b2">~</span><span class="bb b3">✓</span>
+                  <div class="use"><div class="ub"><i></i></div></div>
                 </div>
               </div>
             )}
@@ -91,8 +91,8 @@ const icons = ['connect', 'cobuild', 'rigour'];
 @keyframes wy-u4{0%,30%{top:70%;height:22%}34%,64%{top:60%}68%,100%{top:72%;height:18%;background:#3ddc97}}
 .fb{position:relative;height:150px}
 .who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
-.bb{position:absolute;left:0;top:50px;font-size:12.5px;font-weight:500;background:#fff;padding:8px 12px;border-radius:12px 12px 12px 3px;box-shadow:0 8px 20px -12px rgba(11,21,51,.4);opacity:0;animation:wy-bb 9s infinite;white-space:nowrap}
-.b2{animation-delay:3s}.b3{animation-delay:6s;color:#13875A}
+.bb{position:absolute;left:52px;top:4px;font-size:18px;font-weight:700;color:#D6335A;min-width:40px;text-align:center;background:#fff;padding:8px 12px;border-radius:12px 12px 12px 3px;box-shadow:0 8px 20px -12px rgba(11,21,51,.4);opacity:0;animation:wy-bb 9s infinite;white-space:nowrap}
+.b2{animation-delay:3s;color:#F5A524}.b3{animation-delay:6s;color:#13875A}
 @keyframes wy-bb{0%,4%{opacity:0;transform:translateY(6px)}9%,28%{opacity:1;transform:none}33%,100%{opacity:0}}
 .use{position:absolute;left:0;right:0;bottom:4px}.use small{font-size:11px;color:var(--ink3)}
 .ub{height:8px;border-radius:4px;background:#E3EAF7;overflow:hidden;margin-top:4px}.ub i{display:block;height:100%;background:linear-gradient(90deg,#16C4EE,#0751FF);animation:wy-ub 9s infinite}

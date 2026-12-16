@@ -174,6 +174,7 @@
   "offer": "We can trace one of your payments end to end and show where the gaps are."
  },
  "metric": "",
- "metricLabel": ""
+ "metricLabel": "",
+ "cover": "/img/work/settlement.webp"
 }
 ---

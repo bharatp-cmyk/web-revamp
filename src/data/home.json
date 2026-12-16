@@ -140,43 +140,40 @@
   },
   "proof": {
     "title": "Results our clients *keep building on*.",
-    "support": "Long partnerships, where each project opened the next.",
+    "support": "One story from each part of our work.",
     "featured": [
       {
-        "tag": "Payments · USA",
-        "client": "Boost",
+        "slug": "automated-settlement-engine-for-b2b-payment-facilitators",
+        "client": "Boost Payment Solutions",
         "metric": "8+ years",
         "metricLabel": "as Boost's data and payments engineering partner",
-        "visual": "pipeline",
-        "href": "/case-studies/automated-settlement-engine-for-b2b-payment-facilitators/",
-        "text": "It began with a custom data lake. Today we build and run its PayFac settlement-to-funding system, processor migrations and new payment integrations."
+        "text": "It began with a data lake. Today we build and run its settlement-to-funding system."
       },
       {
-        "tag": "Manufacturing · India",
+        "slug": "optimizing-cast-house-operations",
         "client": "Hindalco, Aditya Birla Group",
         "metric": "3.16 L/ton",
-        "metricLabel": "less fuel oil used to cast each ton of aluminium",
-        "visual": "timeline",
-        "href": "/case-studies/optimizing-cast-house-operations/",
-        "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork in the cast house. One of 42 initiatives across 7 group companies."
+        "metricLabel": "less fuel oil to cast each ton of aluminium",
+        "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork."
       },
       {
-        "tag": "Public programmes · India, South Africa",
-        "client": "Public programmes",
-        "metric": "9 years",
-        "metricLabel": "of public programmes, each one building on the last",
-        "visual": "map",
-        "href": "/solutions/public-programmes/",
-        "text": "EkStep and ShikshaLokam (2017), Reach to Teach (2021), cQube in 3 states (2023), Quest Alliance (2024), CRL Meghalaya and Bana Pele (2026)."
+        "slug": "shikshalokam-education-data-platform",
+        "client": "ShikshaLokam",
+        "metric": "Seconds",
+        "metricLabel": "for partners to see their programme data",
+        "text": "Real-time and batch pipelines turned school activity into self-service reports."
+      },
+      {
+        "slug": "banking-device-lifecycle-management-system",
+        "client": "Banking operations",
+        "metric": "100%",
+        "metricLabel": "of payment devices visible, from onboarding to service",
+        "text": "One cloud platform to onboard, allocate, monitor and service device fleets."
       }
-    ],
-    "skip": [
-      "optimizing-cast-house-operations",
-      "automated-settlement-engine-for-b2b-payment-facilitators"
     ],
     "more": {
       "title": "Explore all case studies",
-      "text": "Banking, manufacturing, retail, energy and public programmes.",
+      "text": "Banking, manufacturing and public programmes.",
       "href": "/case-studies/"
     }
   },
@@ -252,36 +249,64 @@
   },
   "clients": [
     {
-      "name": "Aditya Birla Group",
-      "logo": ""
+      "name": "UltraTech Cement",
+      "logo": "/img/clients/ultratech-cement.webp"
     },
     {
-      "name": "BFIL",
-      "logo": ""
+      "name": "Aditya Birla Fashion and Retail",
+      "logo": "/img/clients/aditya-birla-fashion-retail.webp"
     },
     {
-      "name": "CreditAccess Grameen",
-      "logo": ""
+      "name": "Deloitte",
+      "logo": "/img/clients/deloitte.webp"
     },
     {
-      "name": "Muthoot Finance",
-      "logo": ""
+      "name": "Adactin",
+      "logo": "/img/clients/adactin.webp"
     },
     {
-      "name": "EkStep",
-      "logo": ""
+      "name": "Passport",
+      "logo": "/img/clients/passport.webp"
     },
     {
-      "name": "ShikshaLokam",
-      "logo": ""
+      "name": "HP",
+      "logo": "/img/clients/hp.webp"
     },
     {
-      "name": "Quest Alliance",
-      "logo": ""
+      "name": "Toyota",
+      "logo": "/img/clients/toyota.webp"
     },
     {
-      "name": "Reach to Teach",
-      "logo": ""
+      "name": "Boost Payment Solutions",
+      "logo": "/img/clients/boost-payment-solutions.webp"
+    },
+    {
+      "name": "IBM",
+      "logo": "/img/clients/ibm.webp"
+    },
+    {
+      "name": "Bosch",
+      "logo": "/img/clients/bosch.webp"
+    },
+    {
+      "name": "Caterpillar",
+      "logo": "/img/clients/caterpillar.webp"
+    },
+    {
+      "name": "Bharat Financial Inclusion",
+      "logo": "/img/clients/bharat-financial-inclusion.webp"
+    },
+    {
+      "name": "Hindalco",
+      "logo": "/img/clients/hindalco.webp"
+    },
+    {
+      "name": "Muthoot Fincorp",
+      "logo": "/img/clients/muthoot-fincorp.webp"
+    },
+    {
+      "name": "Birla Carbon",
+      "logo": "/img/clients/birla-carbon.webp"
     }
   ],
   "about": {
@@ -328,8 +353,8 @@
     ]
   },
   "message": {
-    "statement": "Decisions are made by people, yet the data they need sits with many owners. We work as *one team* with yours, so people, data and AI come together as *one system*, used every day.",
-    "trusted": "Trusted by teams at"
+    "statement": "When your people, our engineers, your data and AI *work as one*, ideas stop being projects and become *the way your business runs*.",
+    "trusted": "Trusted by"
   },
   "services": {
     "title": "Data, AI and apps, *built as one*.",

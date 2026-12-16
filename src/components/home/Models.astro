@@ -25,33 +25,33 @@ const icons = ['team', 'outcome'];
           </div>
           {i === 0 ? (
             <div class="scene s0" aria-hidden="true">
-              <div class="sh"><b>Sprint board</b><span class="live"><i></i>Your team</span></div>
+              
               <div class="crew">
                 <span class="av a1">RK</span><span class="av a2">MS</span><span class="av a3">PL</span>
                 <span class="av t t1"><em></em>DE</span><span class="av t t2"><em></em>DS</span>
-                <span class="toast">2 Tibil experts joined</span>
+                <span class="toast">+2</span>
               </div>
               <div class="kb">
-                {['To do', 'Doing', 'Done'].map((c) => <div class="col"><span>{c}</span></div>)}
-                <div class="tk j1"><i style="background:#0751FF"></i>Ingest partner files</div>
-                <div class="tk j2"><i style="background:#8A93A8"></i>Define KPIs</div>
-                <div class="tk j3"><i style="background:#16C4EE"></i>Train risk model</div>
+                {[0, 1, 2].map((c) => <div class="col"><i class={`cd c${c}`}></i></div>)}
+                <div class="tk j1"><i style="background:#0751FF"></i><b></b></div>
+                <div class="tk j2"><i style="background:#8A93A8"></i><b></b></div>
+                <div class="tk j3"><i style="background:#16C4EE"></i><b></b></div>
               </div>
               <span class="ill">Illustrative</span>
             </div>
           ) : (
             <div class="scene s1" aria-hidden="true">
-              <ol class="steps"><li class="p1">Co-build</li><li class="p2">To production</li><li class="p3">Run or hand over</li></ol>
+              <ol class="steps"><li class="p1">Build</li><li class="p2">Launch</li><li class="p3">Run</li></ol>
               <div class="bar"><i></i></div>
               <div class="app">
-                <div class="ah"><span></span><span></span><span></span><b class="lv">Live</b></div>
+                <div class="ah"><span></span><span></span><span></span><b class="lv"></b></div>
                 <div class="ab">
                   <div class="wire w1"></div><div class="wire w2"></div><div class="wire w3"></div>
-                  <div class="kpi q1"><small>Processed</small><b>98.6%</b></div><div class="kpi q2"><small>Exceptions</small><b>−42%</b></div>
+                  <div class="kpi q1"><i></i><i></i><i></i><i></i></div><div class="kpi q2"><em></em></div>
                   <svg class="ch" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 L30 52 L60 55 L90 38 L120 40 L150 22 L200 12" /></svg>
                 </div>
               </div>
-              <div class="done"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" /></svg>Outcome delivered</div>
+              <div class="done"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" /></svg></div>
               <span class="ill">Illustrative</span>
             </div>
           )}
@@ -129,4 +129,11 @@ const icons = ['team', 'outcome'];
 @media(max-height:760px) and (min-width:761px){.card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.chips{grid-template-columns:1fr 1fr 1fr}.chips li{font-size:13px}}
 @media(max-width:900px){.top{flex-direction:column;align-items:flex-start}}
 @media(max-width:760px){.mdl{height:auto}.st{position:static;height:auto;padding:56px 0 24px}.sw{display:none}.stage{display:grid;gap:14px}.card{position:relative;inset:auto;transform:none!important;filter:none!important;grid-template-columns:1fr;margin:0 12px;padding:22px}.scene{min-height:300px;height:300px}}
+
+.cd{display:block;width:18px;height:6px;border-radius:3px;background:#C9D2E6}.c1{background:#9DB8FF}.c2{background:#3ddc97}
+.tk b{display:block;flex:1;height:8px;border-radius:4px;background:#E3E8F2;margin-top:4px}
+.tk{min-height:34px}
+.kpi.q1{display:flex;align-items:flex-end;gap:6px;padding:10px}.kpi.q1 i{flex:1;border-radius:3px;background:#0751FF}.kpi.q1 i:nth-child(1){height:40%}.kpi.q1 i:nth-child(2){height:65%;background:#16C4EE}.kpi.q1 i:nth-child(3){height:52%}.kpi.q1 i:nth-child(4){height:88%;background:#8A5CF6}
+.kpi.q2{display:grid;place-items:center}.kpi.q2 em{width:36px;height:36px;border-radius:50%;background:conic-gradient(#8A5CF6 0 72%,#E3DAFB 0)}
+.lv{width:10px;height:10px;padding:0!important;border-radius:50%}
 </style>

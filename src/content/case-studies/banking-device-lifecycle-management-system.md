@@ -7,7 +7,7 @@
  "industry": "BFSI",
  "function": "Operations",
  "service": "Application development",
- "featured": false,
+ "featured": true,
  "date": "2026-10-28",
  "visual": "map",
  "who": {
@@ -178,6 +178,7 @@
   "offer": "We can walk through your device lifecycle and show where visibility breaks."
  },
  "metric": "100%",
- "metricLabel": "Device lifecycle visibility"
+ "metricLabel": "Device lifecycle visibility",
+ "cover": "/img/work/device-management.webp"
 }
 ---

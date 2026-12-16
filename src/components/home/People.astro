@@ -21,7 +21,7 @@ const p = home.people as any;
     <div class="show fade" id="show">
       {p.photos.length > 0 ? p.photos.map((ph: any, i: number) => <figure class:list={['pho', { on: i === 0 }]}><img src={url(ph.src)} alt={ph.alt} loading="lazy" /></figure>) : (
         <div class="orbit" aria-hidden="true">
-          <div class="core"><Icon name="people" size={110} /><b>One team</b></div>
+          <div class="core"><Icon name="people" size={84} /><b>One team</b></div>
           <div class="rg r1"></div><div class="rg r2"></div>
           <div class="sat">{p.crafts.map((c: any, i: number) => <span class="s" style={`--a:${i * 60}deg`}><span class="si"><Icon name={c.icon} size={54} /><em>{c.name}</em></span></span>)}</div>
         </div>
@@ -40,15 +40,15 @@ const p = home.people as any;
 .crafts li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;background:#fff;border-radius:14px;padding:6px 12px 6px 6px;box-shadow:0 0 0 1px #E3DAFB}
 .stack{margin:clamp(14px,2.6vh,22px) 0}.stack span{font:500 12px var(--mono);color:var(--ink3)}
 .stack div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.stack i{font-style:normal;font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px #DCD0FA}
-.show{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 180px);width:100%;justify-self:center;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#fff,#EEE7FF);box-shadow:0 30px 60px -40px rgba(122,69,240,.5)}
+.show{position:relative;aspect-ratio:4/5;width:min(100%,calc((100svh - 180px)*.8));justify-self:center;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#fff,#EEE7FF);box-shadow:0 30px 60px -40px rgba(122,69,240,.5)}
 .pho{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
 .pho img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s linear}
 .pho.on{opacity:1}.pho.on img{transform:scale(1)}
 .dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.dots i.on{background:#fff;width:20px;border-radius:4px}
 .orbit{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
-.core{position:relative;z-index:2;display:grid;justify-items:center;gap:4px;background:#fff;border-radius:50%;width:44%;aspect-ratio:1;align-content:center;box-shadow:0 20px 50px -24px rgba(122,69,240,.6)}
+.core{position:relative;z-index:2;display:grid;justify-items:center;gap:4px;background:#fff;border-radius:50%;width:34cqmin;aspect-ratio:1;align-content:center;box-shadow:0 20px 50px -24px rgba(122,69,240,.6)}
 .core b{font-weight:500;font-size:15px}
-.rg{position:absolute;border-radius:50%;border:1.5px dashed #CDBDF7}.r1{width:70%;aspect-ratio:1}.r2{width:96%;aspect-ratio:1;border-style:solid;border-color:#E6DCFB}
+.rg{position:absolute;border-radius:50%;border:1.5px dashed #CDBDF7}.r1{width:74cqmin;aspect-ratio:1}.r2{width:96cqmin;aspect-ratio:1;border-style:solid;border-color:#E6DCFB}
 .sat{position:absolute;inset:0;animation:pp-spin 60s linear infinite}
 .s{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(-37cqmin)}
 .si{position:absolute;translate:-50% -50%;display:grid;justify-items:center;gap:2px;transform:rotate(calc(-1 * var(--a)));animation:pp-spin 60s linear infinite reverse}

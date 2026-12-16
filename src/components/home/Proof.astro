@@ -1,7 +1,6 @@
 ---
 // 7 · OUR WORK. Title stays on screen while the cards move sideways as you scroll.
-// Three featured stories (home.json → "proof.featured"), then case studies marked featured: true (skipping the ones
-// already told above, "proof.skip"), then a card linking to all case studies.
+// One card per case study listed in home.json → "proof.featured" (slug + headline figure), then a card linking to all case studies.
 // Card picture: a live illustrative scene by default. To use a photo instead, put the file in public/img/work/
 // and set "image" (featured) or "cover" (case study file).
 import home from '../../data/home.json';
@@ -9,9 +8,9 @@ import { url, acc } from '../../scripts/url';
 import { getCollection } from 'astro:content';
 import CaseVisual from '../case/CaseVisual.astro';
 import Icon from '../ui/Icon.astro';
-const p = home.proof;
-const cases = (await getCollection('case-studies', ({ data, id }) => data.featured && !data.draft && !p.skip.includes(id))).slice(0, 5);
-const statOf = (c: any) => { const s = c.data.outcomes?.stats?.[0]; return s ? { v: s.value, l: s.label } : c.data.metric ? { v: c.data.metric, l: c.data.metricLabel } : null; };
+const p = home.proof as any;
+const all = await getCollection('case-studies', ({ data }) => !data.draft);
+const cards = p.featured.map((f: any) => ({ ...f, c: all.find((x) => x.id === f.slug) })).filter((f: any) => f.c);
 ---
 <section class="prf bg-blue" id="work" data-rail="Our work">
   <div class="st">
@@ -20,20 +19,14 @@ const statOf = (c: any) => { const s = c.data.outcomes?.stats?.[0]; return s ? {
       <a class="tl fade" href={url(p.more.href)}>{p.more.title} <span class="arr">→</span></a>
     </div>
     <div class="trk" id="trk">
-      {p.featured.map((f: any) => (
-        <a class="card big" href={url(f.href)}>
-          <div class="vis">{f.image ? <img src={url(f.image)} alt="" loading="lazy" /> : <CaseVisual type={f.visual} />}</div>
-          <div class="bd"><span class="tag">{f.tag}</span><div class="mt"><b>{f.metric}</b><span>{f.metricLabel}</span></div><h3>{f.client}</h3><p>{f.text}</p></div>
+      {cards.map((f: any) => (
+        <a class="card big" href={url(`/case-studies/${f.c.id}/`)}>
+          <div class="vis">{f.c.data.cover ? <img src={url(f.c.data.cover)} alt="" loading="lazy" /> : <CaseVisual type={f.c.data.visual} />}</div>
+          <div class="bd"><span class="tag">{f.c.data.tag}</span><div class="mt"><b>{f.metric}</b><span>{f.metricLabel}</span></div><h3>{f.client}</h3><p>{f.text}</p></div>
         </a>
       ))}
-      {cases.map((c) => { const st = statOf(c); return (
-        <a class="card" href={url(`/case-studies/${c.id}/`)}>
-          <div class="vis">{c.data.cover ? <img src={url(c.data.cover)} alt="" loading="lazy" /> : <CaseVisual type={c.data.visual} />}</div>
-          <div class="bd"><span class="tag">{c.data.tag}</span>{st && <div class="mt"><b>{st.v}</b><span>{st.l.toLowerCase()}</span></div>}<h3>{c.data.title}</h3><p>{c.data.summary.split('. ')[0]}.</p></div>
-        </a>
-      ); })}
       <a class="card more" href={url(p.more.href)}>
-        <div class="mi"><Icon name="insight" size={64} /><Icon name="chart" size={64} /><Icon name="factory" size={64} /><Icon name="public" size={64} /></div>
+        <div class="mi"><Icon name="bank" size={64} /><Icon name="factory" size={64} /><Icon name="public" size={64} /><Icon name="app" size={64} /></div>
         <div class="bd"><h3>{p.more.title}</h3><p>{p.more.text}</p><span class="go">See them all <span class="arr">→</span></span></div>
       </a>
     </div>
@@ -46,10 +39,10 @@ const statOf = (c: any) => { const s = c.data.outcomes?.stats?.[0]; return s ? {
 .st{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.5vh,32px);padding-top:76px}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%}.hd .sup{margin:10px 0 0}
 .trk{--pl:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));display:flex;gap:20px;padding-left:var(--pl);will-change:transform}
-.card{flex:0 0 clamp(300px,26vw,370px);height:clamp(380px,calc(100svh - 330px),470px);border-radius:var(--radius-card);background:#fff;box-shadow:0 0 0 1px #D3DFF6;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s}
+.card{flex:0 0 clamp(300px,26vw,370px);height:clamp(360px,calc(100svh - 330px),440px);border-radius:var(--radius-card);background:#fff;box-shadow:0 0 0 1px #D3DFF6;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s}
 .card.big{flex-basis:clamp(330px,29vw,410px)}
 .card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(11,21,51,.35),0 0 0 1px #C2D3F3}
-.vis{flex:0 0 42%;position:relative;overflow:hidden;background:#0B1533}
+.vis{flex:0 0 clamp(120px,22vh,220px);position:relative;overflow:hidden;background:#0B1533}
 .vis img{width:100%;height:100%;object-fit:cover}
 .vis :global(.cv){aspect-ratio:auto!important;height:100%;border-radius:0!important;box-shadow:none!important}
 .bd{flex:1;min-height:0;padding:16px 20px 18px;display:flex;flex-direction:column;overflow:hidden}
