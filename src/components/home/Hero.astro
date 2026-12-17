@@ -3,9 +3,11 @@
 // Text: home.json → "hero".
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
-const h = home.hero;
+const h = home.hero as any;
 ---
-<section class="hero" id="top" data-rail="Home">
+<section class="hero" id="top" data-rail="Home" data-v="1">
+  <!-- DESIGN 2 only: background video (free Pexels clip, loaded only when design 2 is shown). Swap the file in home.json → hero.video -->
+  <div class="vbg" aria-hidden="true"><video id="heroVid" muted loop playsinline preload="none" poster={h.video.poster} data-src={h.video.src}></video><i></i></div>
   <div class="w inr">
     <div class="txt">
       <h1 class="rv" set:html={acc(h.title)} />
@@ -17,6 +19,7 @@ const h = home.hero;
       <span class="cap c1">People</span><span class="cap c2">AI</span>
     </div>
   </div>
+  <div class="vsw" role="group" aria-label="Hero design (review only)"><span>Hero</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button></div>
   <a class="cue" href="#message" aria-label="Scroll to the next section"><span></span></a>
 </section>
 
@@ -35,4 +38,39 @@ h1{font-size:clamp(44px,4.7vw,78px);line-height:1;letter-spacing:-.045em;max-wid
 @keyframes hr-cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 @media(max-width:900px){.inr{grid-template-columns:1fr;gap:8px}.art{max-width:min(420px,86vw)}h1{max-width:none}}
 @media(max-width:760px){.hero{min-height:0}.inr{padding-block:28px 56px}h1{font-size:clamp(42px,12vw,60px)}.sub{font-size:21px}.act{flex-direction:column}.act .btn{justify-content:center}.cue{display:none}.cap{font-size:11px}}
+
+/* ---- DESIGN 2: centred text over a dark tech video ---- */
+.vbg{display:none;position:absolute;inset:0;overflow:hidden;background:#05091A}
+.vbg video{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vbg i{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(5,9,26,.35),rgba(5,9,26,.85) 75%),linear-gradient(180deg,rgba(7,81,255,.18),rgba(153,102,255,.12));mix-blend-mode:normal}
+.hero[data-v="2"]{background:#05091A;color:#fff;min-height:calc(100svh - 76px)}
+.hero[data-v="2"] .vbg{display:block}
+.hero[data-v="2"] .art{display:none}
+.hero[data-v="2"] .inr{grid-template-columns:1fr;justify-items:center;text-align:center;position:relative}
+.hero[data-v="2"] h1{color:#fff;font-size:clamp(46px,6.4vw,104px);max-width:12ch;margin:0 auto}
+.hero[data-v="2"] h1 :global(em),.hero[data-v="2"] h1 :global(.ac>span){color:var(--cyan)}
+.hero[data-v="2"] .sub{color:#C9D4F2;font-size:clamp(20px,2.2vw,32px)}
+.hero[data-v="2"] .act{justify-content:center}
+.hero[data-v="2"] .btn.o{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.hero[data-v="2"] .btn.o:hover{background:rgba(255,255,255,.1)}
+.hero[data-v="2"] .cue{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}.hero[data-v="2"] .cue span{background:var(--cyan)}
+/* review switch: lets reviewers flip between the two hero designs */
+.vsw{position:absolute;left:var(--gutter);bottom:18px;z-index:3;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(11,21,51,.4);font:500 12px var(--mono);color:var(--ink2)}
+.vsw button{width:30px;height:30px;border-radius:50%;border:0;background:transparent;font:600 13px var(--font);color:var(--ink2);cursor:pointer}
+.vsw button[aria-pressed="true"]{background:var(--blue);color:#fff}
 </style>
+
+<script>
+  // Hero design switch (review only). Remembers the choice; ?hero=2 in the address also opens design 2.
+  const hero = document.getElementById('top')!, vid = document.getElementById('heroVid') as HTMLVideoElement;
+  const set = (v: string) => {
+    hero.dataset.v = v;
+    hero.querySelectorAll<HTMLButtonElement>('.vsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    if (v === '2') { if (!vid.src) vid.src = vid.dataset.src!; vid.play().catch(() => {}); } else vid.pause();
+    try { localStorage.setItem('heroV', v); } catch {}
+  };
+  hero.querySelectorAll<HTMLButtonElement>('.vsw button').forEach((b) => b.addEventListener('click', () => set(b.dataset.v!)));
+  let start = new URLSearchParams(location.search).get('hero');
+  if (!start) { try { start = localStorage.getItem('heroV'); } catch {} }
+  if (start === '2') set('2');
+</script>

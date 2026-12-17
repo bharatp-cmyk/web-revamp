@@ -23,6 +23,11 @@
     "secondary": {
       "label": "How we work",
       "href": "#how"
+    },
+    "video": {
+      "src": "https://videos.pexels.com/video-files/34645139/14683900_1280_720_30fps.mp4",
+      "poster": "https://images.pexels.com/videos/34645139/abstract-analysis-artificial-background-34645139.jpeg?w=1280",
+      "credit": "Pexels (free licence): Futuristic Digital Grid with Dynamic Flow"
     }
   },
   "loop": {
