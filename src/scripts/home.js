@@ -13,7 +13,7 @@ const markY=()=>VW<760?VH*.42:HB+(VH-HB)/2+6;
 let lenis=null;
 if(!RM){lenis=new Lenis({lerp:.1,smoothWheel:true});}
 const jumpOff=h=>h==='#how'?VH*.95:0;
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a)return;const u=new URL(a.href,location.href);if(u.pathname!==location.pathname||!u.hash)return;const t=document.getElementById(u.hash.slice(1));if(!t)return;e.preventDefault();history.replaceState(null,'',u.hash);
+document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest('a[href*="#"]');if(!a)return;const u=new URL(a.href,location.href);if(u.pathname!==location.pathname||!u.hash)return;const t=document.getElementById(u.hash.slice(1));if(!t)return;e.preventDefault();history.replaceState(null,'',u.hash);
   if(lenis)lenis.scrollTo(t,{offset:jumpOff(u.hash)});else window.scrollTo({top:t.getBoundingClientRect().top+scrollY+jumpOff(u.hash)})});
 
 /* section rail */
@@ -54,7 +54,7 @@ const HA=(()=>{const c=$('#heroArt');if(!c)return{frame(){}};const g=c.getContex
   return{frame(time){if(RM||SY>VH*1.1||c.closest('[data-v="2"]'))return;if(!S)size();const t=time/1000,dt=Math.min(.05,t-last||0);last=t;step(dt,t);draw(t)}}})();
 
 /* ===== 2 · message: words light up, client tiles appear ===== */
-const tw=$('#tw');{let h='';tw.childNodes.forEach(n=>{const em=n.nodeType!==3;(n.textContent||'').split(/(\s+)/).forEach(w=>{if(!w)return;h+=/^\s+$/.test(w)?w:`<span${em?' class="k"':''}>${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`})});tw.innerHTML=h}
+const tw=$('#tw');{let h='';tw.childNodes.forEach(n=>{if(n.nodeName==='BR'){h+='<br>';return}const em=n.nodeType!==3;(n.textContent||'').split(/(\s+)/).forEach(w=>{if(!w)return;h+=/^\s+$/.test(w)?w:`<span${em?' class="k"':''}>${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`})});tw.innerHTML=h}
 const tws=$$('span',tw),msg=$('#message');
 /* logos: scattered positions → one ring around the Tibil mark, driven by scroll (k: 0 scattered … 1 ring) */
 const cloud=$('#cloud'),lgs=$$('#cloud .lg'),wires=$('#wires');let LK=-1;
@@ -92,10 +92,11 @@ function drawComet(ox,oy,u,vis){if(!ORDER||vis<.3||LAP<=0||LAP>=1)return;const h
 
 /* ===== 4 · ways to work: second card slides over the first while the title stays ===== */
 const mdl=$('#models'),cards=$$('#models .card'),pills=$$('#models .pill');
-pills.forEach((p,i)=>p.addEventListener('click',e=>{if(VW<760)return;e.preventDefault();const y=M.mTop+(i?.62:0)*(M.mH-VH)+2;if(lenis)lenis.scrollTo(y);else scrollTo(0,y)}));
+const CARDAT=[0,.46,.92];/* scroll position (0–1 of the section) where each card is fully in place */
+pills.forEach((p,i)=>p.addEventListener('click',e=>{if(VW<760)return;e.preventDefault();e.stopPropagation();const y=M.mTop+CARDAT[i]*(M.mH-VH)+2;if(lenis)lenis.scrollTo(y,{duration:1});else scrollTo(0,y)}));
 
 /* ===== 6 · sectors split ===== */
-const split=$('#split'),hB=$('#hdlB');let cut=50,dragged=false;
+const split=$('#split'),hB=$('#hdlB');let cut=50,dragged=true;
 function setCut(v){cut=clamp(v,4,96);split.style.setProperty('--cut',cut+'%');hB.setAttribute('aria-valuenow',Math.round(cut))}
 let drag=false;hB.addEventListener('pointerdown',e=>{drag=true;dragged=true;hB.setPointerCapture(e.pointerId)});
 hB.addEventListener('pointermove',e=>{if(!drag)return;const r=split.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)});hB.addEventListener('pointerup',()=>drag=false);
@@ -116,9 +117,6 @@ function svGo(i){svI=i;svT=performance.now();tabs.forEach((t,k)=>{t.classList.to
 tabs.forEach((t,i)=>t.addEventListener('click',()=>{svAuto=false;svGo(i)}));
 function svTick(now){const sv=$('#services'),r=sv.getBoundingClientRect(),vis=r.top<VH*.6&&r.bottom>VH*.4;if(!vis){svT=now;return}
   const k=svAuto?clamp((now-svT)/SVD):1;tabs.forEach((t,i)=>{const b=t.querySelector('.pb b');if(b)b.style.width=(i===svI?k*100:0)+'%'});if(svAuto&&k>=1)svGo((svI+1)%tabs.length)}
-
-/* ===== 9 · people: photos cross-fade ===== */
-const phs=$$('#show .pho'),pdots=$$('#show .dots i');let phI=0;if(phs.length>1&&!RM)setInterval(()=>{phs[phI].classList.remove('on');pdots[phI]?.classList.remove('on');phI=(phI+1)%phs.length;phs[phI].classList.add('on');pdots[phI]?.classList.add('on')},5200);
 
 /* magnetic buttons */
 if(matchMedia('(hover:hover)').matches&&!RM)$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
@@ -210,16 +208,21 @@ hint.classList.remove('on');void hint.offsetWidth;hint.classList.add('on');hintO
 /* scroll-driven UI */
 function onScroll(){SY=scrollY;
 /* 2 */const tp=VW<900?1:clamp((SY-M.tTop+VH*.3)/(M.tH-VH*.7));const lit=Math.floor(tp*tws.length*1.15);tws.forEach((w,i)=>w.classList.toggle('lit',i<lit));placeLogos(ease(clamp((tp-.05)/.75)));
-/* 3 */const pin=clamp((SY-M.lTop)/(M.lH-VH));LAP=clamp((pin-.36)/.5);drawLines();
-/* 4 */if(VW>760){const pm=clamp((SY-M.mTop)/(M.mH-VH)),k=ease(clamp((pm-.36)/.28));if(cards[1])cards[1].style.transform=`translateY(${(1-k)*110}%)`;if(cards[0]){cards[0].style.transform=`scale(${1-k*.05}) translateY(${-k*12}px)`;cards[0].style.filter=`brightness(${1-k*.1})`}pills.forEach((p,i)=>p.classList.toggle('on',i===(k>.5?1:0)))}
-/* 6 */if(!dragged){const r=split.getBoundingClientRect();const v=clamp(1-(r.top+r.height*.5)/VH);setCut(100-ease(clamp(v*1.8))*50)}
+/* 3 */PIN=clamp((SY-M.lTop)/(M.lH-VH));SLAP=clamp((PIN-.36)/.5);if(PIN<=0)ALAP=0;LAP=Math.max(SLAP,ALAP);drawLines();LASTS=performance.now();
+/* 4 */if(VW>760){const pm=clamp((SY-M.mTop)/(M.mH-VH)),k1=ease(clamp((pm-.16)/.3)),k2=ease(clamp((pm-.62)/.3));
+  if(cards[1])cards[1].style.transform=`translateY(${(1-k1)*105}vh) scale(${1-k2*.05}) translateY(${-k2*12}px)`;if(cards[2])cards[2].style.transform=`translateY(${(1-k2)*105}vh)`;
+  if(cards[0]){cards[0].style.transform=`scale(${1-k1*.05-k2*.04}) translateY(${-k1*12-k2*10}px)`;cards[0].style.filter=`brightness(${1-k1*.1-k2*.06})`}if(cards[1])cards[1].style.filter=`brightness(${1-k2*.12})`;
+  const act=k2>.5?2:k1>.5?1:0;pills.forEach((p,i)=>p.classList.toggle('on',i===act))}
 /* 7 */if(VW>760){const pp=clamp((SY-M.pTop)/(M.pH-VH));trk.style.transform=`translateX(${-pp*(M.trW-VW+VW*.08)}px)`;$('#pg').style.width=pp*100+'%'}
 let cur=0;M.rails.forEach((y,i)=>{if(SY+VH*.4>=y)cur=i});ra.forEach((a,i)=>a.classList.toggle('on',i===cur))}
 
-function raf(time){if(lenis)lenis.raf(time);HA.frame(time);fxFrame(time);svTick(time);requestAnimationFrame(raf)}
+/* loop: if the visitor stops scrolling inside the loop for 3 s, the light keeps travelling and the cards appear one by one */
+let PIN=0,SLAP=0,ALAP=0,LASTS=0,LT=0;
+function loopIdle(now){const dt=Math.min(.05,(now-LT)/1000||0);LT=now;if(PIN>.3&&PIN<.99&&now-LASTS>3000&&LAP<1){ALAP=Math.min(1,Math.max(ALAP,SLAP)+dt*.11);LAP=Math.max(SLAP,ALAP);drawLines()}}
+function raf(time){if(lenis)lenis.raf(time);loopIdle(time);HA.frame(time);fxFrame(time);svTick(time);requestAnimationFrame(raf)}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{measure();onScroll()});
-initFx();planOrder();measure();onScroll();svGo(0);
+initFx();planOrder();setCut(50);measure();onScroll();svGo(0);
 if(RM){cv.style.opacity=.9;addEventListener('scroll',()=>{SY=scrollY;fxFrame(0)},{passive:true});SY=scrollY;fxFrame(0)}else requestAnimationFrame(raf);
 document.fonts&&document.fonts.ready.then(()=>{measure();onScroll()});
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>{measure();window.scrollTo(0,t.getBoundingClientRect().top+scrollY+jumpOff(location.hash))},300)}

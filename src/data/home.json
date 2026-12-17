@@ -4,13 +4,13 @@
     "hero",
     "message",
     "loop",
-    "models",
+    "problem",
+    "services",
     "why",
     "sectors",
+    "models",
     "proof",
-    "services",
     "people",
-    "corner",
     "insights"
   ],
   "hero": {
@@ -57,7 +57,7 @@
   },
   "models": {
     "title": "Two ways to *work with us*.",
-    "support": "Bring our experts into your team, or hand us the outcome.",
+    "support": "Both follow the same loop: assess, co-build, run, improve.",
     "items": [
       {
         "id": "expert-augmentation",
@@ -80,6 +80,30 @@
           "To production",
           "Run or hand over"
         ]
+      },
+      {
+        "id": "our-method",
+        "name": "One method",
+        "line": "Both follow the same loop.",
+        "text": "Whichever way you work with us, every engagement moves through the same four steps, then goes round again as your needs grow.",
+        "steps": [
+          [
+            "Assess",
+            "Find where data and AI create the most value."
+          ],
+          [
+            "Co-build",
+            "Build with the people who will use it."
+          ],
+          [
+            "Run",
+            "Take it to production; run it or hand it over."
+          ],
+          [
+            "Improve",
+            "Measure use and outcomes, then go again."
+          ]
+        ]
       }
     ]
   },
@@ -101,8 +125,8 @@
     ]
   },
   "sectors": {
-    "title": "Banks, plants, retailers and *public programmes*.",
-    "support": "Enterprises and public programmes share one problem: the data people need sits with many owners. We build for both.",
+    "title": "Two worlds, *one problem*.",
+    "support": "*Enterprises* and _Public Programmes_ both depend on data held by many different owners. We build for both.",
     "enterprise": {
       "label": "Enterprise",
       "title": "Banking, manufacturing and retail",
@@ -136,9 +160,9 @@
           "icon": "public"
         },
         {
-          "label": "How we hand over to government",
-          "href": "/solutions/public-programmes/",
-          "icon": "handover"
+          "label": "Education data platform",
+          "href": "/case-studies/shikshalokam-education-data-platform/",
+          "icon": "pipes"
         }
       ]
     }
@@ -149,30 +173,26 @@
     "featured": [
       {
         "slug": "automated-settlement-engine-for-b2b-payment-facilitators",
-        "client": "Boost Payment Solutions",
-        "metric": "8+ years",
-        "metricLabel": "as Boost's data and payments engineering partner",
-        "text": "It began with a data lake. Today we build and run its settlement-to-funding system."
+        "category": "Settlement and reconciliation",
+        "title": "Settlement to funding, fully automated",
+        "text": "A settlement engine that takes B2B payments from processor files to merchant funding, without manual work."
       },
       {
         "slug": "optimizing-cast-house-operations",
-        "client": "Hindalco, Aditya Birla Group",
-        "metric": "3.16 L/ton",
-        "metricLabel": "less fuel oil to cast each ton of aluminium",
+        "category": "Production planning",
+        "title": "Less fuel and steadier shifts in the cast house",
         "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork."
       },
       {
         "slug": "shikshalokam-education-data-platform",
-        "client": "ShikshaLokam",
-        "metric": "Seconds",
-        "metricLabel": "for partners to see their programme data",
+        "category": "Education data platform",
+        "title": "School data, reported in near real time",
         "text": "Real-time and batch pipelines turned school activity into self-service reports."
       },
       {
         "slug": "banking-device-lifecycle-management-system",
-        "client": "Banking operations",
-        "metric": "100%",
-        "metricLabel": "of payment devices visible, from onboarding to service",
+        "category": "Device lifecycle management",
+        "title": "Every payment device tracked, end to end",
         "text": "One cloud platform to onboard, allocate, monitor and service device fleets."
       }
     ],
@@ -184,14 +204,8 @@
   },
   "people": {
     "title": "The people who *make it happen*.",
-    "support": "Engineers, data scientists, designers and analysts. Each goes deep in one craft, and our teams bring the crafts together around your problem.",
-    "facts": [
-      {
-        "value": "~100",
-        "label": "specialists across six crafts"
-      }
-    ],
-    "crafts": [
+    "support": "Engineers, data scientists, designers and analysts who build with your people, not just for them. Different skills, one team around your problem.",
+    "skills": [
       {
         "name": "Data engineering",
         "icon": "pipes"
@@ -217,17 +231,114 @@
         "icon": "analyst"
       }
     ],
-    "stack": [
-      "Azure",
-      "AWS",
-      "Databricks",
-      "Spark",
-      "Kafka",
-      "Airflow",
-      "Power BI",
-      "React"
+    "tools": [
+      {
+        "name": "Microsoft Azure",
+        "logo": "/img/tools/azure.svg"
+      },
+      {
+        "name": "AWS",
+        "logo": "/img/tools/aws.svg"
+      },
+      {
+        "name": "Databricks",
+        "logo": "/img/tools/databricks.svg"
+      },
+      {
+        "name": "Apache Spark",
+        "logo": "/img/tools/spark.svg"
+      },
+      {
+        "name": "Apache Kafka",
+        "logo": "/img/tools/kafka.svg"
+      },
+      {
+        "name": "Apache Airflow",
+        "logo": "/img/tools/airflow.svg"
+      },
+      {
+        "name": "Power BI",
+        "logo": "/img/tools/powerbi.svg"
+      },
+      {
+        "name": "Python",
+        "logo": "/img/tools/python.svg"
+      },
+      {
+        "name": "PostgreSQL",
+        "logo": "/img/tools/postgresql.svg"
+      },
+      {
+        "name": "React",
+        "logo": "/img/tools/react.svg"
+      }
     ],
-    "photos": [],
+    "photos": [
+      {
+        "src": "/img/team/team-1.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-2.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-3.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-4.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-5.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-6.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-7.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-8.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-9.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-10.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-11.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-12.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-13.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-14.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-15.webp",
+        "alt": "The Tibil team"
+      },
+      {
+        "src": "/img/team/team-16.webp",
+        "alt": "The Tibil team"
+      }
+    ],
     "link": {
       "label": "Meet the team",
       "href": "/about-us/"
@@ -242,11 +353,7 @@
     }
   },
   "insights": {
-    "title": "What we're *thinking about*.",
-    "link": {
-      "label": "All insights",
-      "href": "/insights/"
-    }
+    "title": "Fresh thinking on *data and AI*."
   },
   "closing": {
     "title": "Tell us what you need to *decide*.",
@@ -355,15 +462,33 @@
         "2025",
         "We deepened our commitment to AI as system-level change, not hype."
       ]
+    ],
+    "facts": [
+      {
+        "value": "2009",
+        "label": "Building since"
+      },
+      {
+        "value": "~100",
+        "label": "Specialists"
+      },
+      {
+        "value": "3",
+        "label": "Countries"
+      },
+      {
+        "value": "4",
+        "label": "Sectors"
+      }
     ]
   },
   "message": {
-    "statement": "When your people, our engineers, your data and AI *work as one*, ideas stop being projects and become *the way your business runs*.",
+    "statement": "Your people & data.\nOur experts & AI.\nWhen they *work as one*, ideas stop being projects and become *the way your business runs*.",
     "trusted": "Trusted by"
   },
   "services": {
-    "title": "Data, AI and apps, *built as one*.",
-    "support": "Four services, delivered by one team, so nothing is lost between them.",
+    "title": "Data, AI and application *engineering*.",
+    "support": "From a first look at your data to apps in everyday use.",
     "items": [
       {
         "name": "Data maturity assessment",
@@ -414,5 +539,50 @@
       "label": "More on our services",
       "href": "/services/"
     }
+  },
+  "problem": {
+    "title": "Decisions are made by people. *The data they need sits in systems no single owner controls.*",
+    "people": [
+      {
+        "role": "The risk analyst",
+        "icon": "analyst",
+        "owners": [
+          "bank",
+          "connect",
+          "app"
+        ],
+        "text": "Clearing a payment needs data from processors, card networks and banks."
+      },
+      {
+        "role": "The plant head",
+        "icon": "factory",
+        "owners": [
+          "chart",
+          "pipes",
+          "factory"
+        ],
+        "text": "Choosing which line to fix means KPIs spread across facilities and platforms."
+      },
+      {
+        "role": "The merchandiser",
+        "icon": "retail",
+        "owners": [
+          "chart",
+          "insight",
+          "retail"
+        ],
+        "text": "Picking next season's designs needs sales data and outside trend signals together."
+      },
+      {
+        "role": "The coach",
+        "icon": "public",
+        "owners": [
+          "bank",
+          "handover",
+          "public"
+        ],
+        "text": "Helping a woman entrepreneur grow means brokering schemes, lenders and buyers by hand."
+      }
+    ]
   }
 }

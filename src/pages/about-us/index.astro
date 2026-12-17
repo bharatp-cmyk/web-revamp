@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/ui/PageHead.astro';
 import home from '../../data/home.json';
 import site from '../../data/site.json';
-const a = home.about; const p = home.people;
+const a = home.about as any;
 ---
 <Base title="About" description="Tibil means good. Built in Bengaluru since 2009: data, AI and application engineering, accountable in India, the USA and Australia.">
   <PageHead title="Built in Bengaluru since 2009. Accountable where you are." support="Data, AI and application engineering for banks, plants, retailers and public programmes." crumb="About Tibil" />
@@ -13,7 +13,7 @@ const a = home.about; const p = home.people;
     <div><h2 class="rv">The name Tibil reflects our belief that</h2><ol class="bel">{a.meaning.beliefs.map((b, i) => <li class="fade" style={`transition-delay:${i * 120}ms`}>{b}</li>)}</ol></div>
   </div></section>
   <section class="s white"><div class="w"><h2 class="rv" style="margin-bottom:clamp(28px,5vh,44px)">Tibil at a glance</h2>
-    <div class="facts">{p.facts.map((f) => <div class="fade"><b>{f.value}</b><span>{f.label}</span></div>)}</div>
+    <div class="facts">{a.facts.map((f: any) => <div class="fade"><b>{f.value}</b><span>{f.label}</span></div>)}</div>
     <p class="sup fade" style="margin-top:28px">Registered and paying taxes in India, the USA and Australia, with local contracts. About 100 engineers, data scientists and designers, delivering from Bengaluru.</p></div></section>
   <section class="s blue"><div class="w"><h2 class="rv" style="margin-bottom:clamp(28px,5vh,44px)">Our story</h2>
     <ol class="tl">{a.timeline.map(([y, t]) => <li class="fade"><b>{y}</b><p>{t}</p></li>)}</ol></div></section>

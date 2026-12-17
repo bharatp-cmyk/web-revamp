@@ -26,11 +26,16 @@ const s = home.services;
           <div class={`demo d${i}`} aria-hidden="true">
             {i === 0 && (
               <svg viewBox="0 0 320 240">
-                {[1, 2, 3, 4, 5].map((r) => <polygon class="ring" points={Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${160 + Math.cos(a) * r * 20},${120 + Math.sin(a) * r * 20}`; }).join(' ')} />)}
-                {Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <line class="spk" x1="160" y1="120" x2={160 + Math.cos(a) * 100} y2={120 + Math.sin(a) * 100} />; })}
-                <polygon class="now" points={[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${160 + Math.cos(a) * v * 20},${120 + Math.sin(a) * v * 20}`; }).join(' ')} />
-                <polygon class="tgt" points={[4, 4, 5, 3, 4, 3, 4, 4].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${160 + Math.cos(a) * v * 20},${120 + Math.sin(a) * v * 20}`; }).join(' ')} />
-                {[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <circle class="pt" style={`animation-delay:${k * .15}s`} cx={160 + Math.cos(a) * v * 20} cy={120 + Math.sin(a) * v * 20} r="4" />; })}
+                {[1, 2, 3, 4, 5].map((r) => <polygon class="ring" points={Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${108 + Math.cos(a) * r * 18},${120 + Math.sin(a) * r * 18}`; }).join(' ')} />)}
+                {Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <line class="spk" x1="108" y1="120" x2={108 + Math.cos(a) * 90} y2={120 + Math.sin(a) * 90} />; })}
+                <polygon class="now" points={[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${108 + Math.cos(a) * v * 18},${120 + Math.sin(a) * v * 18}`; }).join(' ')} />
+                <polygon class="tgt" points={[4, 4, 5, 3, 4, 3, 4, 4].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${108 + Math.cos(a) * v * 18},${120 + Math.sin(a) * v * 18}`; }).join(' ')} />
+                {[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <circle class="pt" style={`animation-delay:${k * .15}s`} cx={108 + Math.cos(a) * v * 18} cy={120 + Math.sin(a) * v * 18} r="4" />; })}
+                <g class="gauge" transform="translate(256 140)">
+                  {[0, 1, 2, 3, 4].map((k) => { const a0 = Math.PI + k * Math.PI / 5 + .04, a1 = Math.PI + (k + 1) * Math.PI / 5 - .04, r = 46; return <path class={`seg s${k}`} d={`M${Math.cos(a0) * r} ${Math.sin(a0) * r} A${r} ${r} 0 0 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r}`} />; })}
+                  <g class="ndl"><path d="M-3 0 L0 -40 L3 0 Z" /><circle r="6" /></g>
+                  <text y="30" class="lvl">Level 3</text>
+                </g>
               </svg>
             )}
             {i === 1 && (
@@ -71,7 +76,7 @@ const s = home.services;
                 </div>
               </div>
             )}
-            <span class="ill">Illustrative</span>
+            
           </div>
           <div class="info">
             <h3>{it.name}</h3><p>{it.text}</p>
@@ -104,9 +109,9 @@ const s = home.services;
 .info li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg);flex:none}
 /* d0 scorecard */
 .ring{fill:none;stroke:#E3E8F2}.spk{stroke:#E3E8F2}
-.now{fill:rgba(7,81,255,.16);stroke:#0751FF;stroke-width:2;transform-origin:160px 120px;animation:sv-grow 5s var(--ease) infinite}
-.tgt{fill:none;stroke:#8A5CF6;stroke-width:2;stroke-dasharray:5 5;opacity:0;animation:sv-tgt 5s infinite}
-.pt{fill:#0751FF;transform-box:fill-box;transform-origin:center;animation:sv-pop 5s infinite}
+.now{fill:rgba(7,81,255,.16);stroke:#0751FF;stroke-width:2;transform-origin:108px 120px;animation:sv-grow 6s var(--ease) infinite}
+.tgt{fill:none;stroke:#8A5CF6;stroke-width:2;stroke-dasharray:5 5;opacity:0;animation:sv-tgt 6s infinite}
+.pt{fill:#0751FF;transform-box:fill-box;transform-origin:center;animation:sv-pop 6s infinite}
 @keyframes sv-grow{0%{transform:scale(.1)}30%,100%{transform:scale(1)}}@keyframes sv-tgt{0%,40%{opacity:0}55%,100%{opacity:1}}@keyframes sv-pop{0%,25%{transform:scale(0)}35%,100%{transform:scale(1)}}
 /* d1 pipeline */
 .src{fill:#EEF4FF;stroke:#C9D8F8}.lb{font:500 11.5px var(--font);fill:#33406A;text-anchor:middle}.lb.w{fill:#fff;font-size:13px}.lb.s{font-size:11px;fill:#8A93A8}
@@ -156,4 +161,11 @@ const s = home.services;
 .q i{display:block;width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.6)}
 .ans i{display:block;height:8px;border-radius:4px;background:#9DB8FF;width:80%;margin-bottom:6px}.ans i.s{width:55%}.ans svg{width:100%;height:34px}.ans path{fill:none;stroke:#0751FF;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .a:has(.ans){min-height:86px}
+
+.seg{fill:none;stroke-width:12;stroke-linecap:butt}.s0{stroke:#FFD0D9}.s1{stroke:#FFE3B3}.s2{stroke:#BFE9FF}.s3{stroke:#9DB8FF}.s4{stroke:#B597FF}
+.ndl{transform:rotate(-90deg);animation:sv-ndl 6s cubic-bezier(.3,1.4,.5,1) infinite}.ndl path{fill:#0B1533}.ndl circle{fill:#0B1533}
+@keyframes sv-ndl{0%,30%{transform:rotate(-90deg)}48%,92%{transform:rotate(0deg)}100%{transform:rotate(-90deg)}}
+.lvl{font:600 13px var(--font);fill:#0B1533;text-anchor:middle;opacity:0;animation:sv-lvl 6s infinite}@keyframes sv-lvl{0%,46%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+.phone{height:calc(100% - 4px)!important;width:auto!important;aspect-ratio:9/16}
+.ap{grid-template-columns:auto 1fr!important;height:100%;overflow:hidden}
 </style>

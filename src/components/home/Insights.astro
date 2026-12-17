@@ -1,5 +1,5 @@
 ---
-// 11 · INSIGHTS. Newest 3 posts from src/content/insights/, automatically. Text: home.json → "insights".
+// INSIGHTS. The newest 3 posts from src/content/insights/, automatically; a new post pushes the oldest one out. Text: home.json → "insights".
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
 import { getCollection } from 'astro:content';
@@ -8,7 +8,7 @@ const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort(
 ---
 <section class="sec fit bg-white" id="insights" data-rail="Insights">
   <div class="w">
-    <div class="top"><h2 class="rv" set:html={acc(s.title)} /><a class="tl fade" href={url(s.link.href)}>{s.link.label} <span class="arr">→</span></a></div>
+    <div class="top"><h2 class="rv" set:html={acc(s.title)} /></div>
     <div class="cards">
       {posts.map((p, i) => (
         <a class="pc fade" style={`transition-delay:${i * 80}ms`} href={url(`/insights/${p.id}/`)}>

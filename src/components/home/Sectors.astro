@@ -1,5 +1,5 @@
 ---
-// 6 · SECTORS. Enterprise and public programmes side by side; the divider moves as you scroll (and can be dragged).
+// SECTORS. Enterprise and public programmes side by side; the divider starts in the middle and can be dragged.
 // Text: home.json → "sectors".
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
@@ -8,7 +8,7 @@ const s = home.sectors;
 ---
 <section class="sec fit" id="solutions" data-rail="Sectors">
   <div class="w">
-    <div class="hrow"><h2 class="rv" set:html={acc(s.title)} /><p class="sup fade">{s.support}</p></div>
+    <div class="hrow"><h2 class="rv" set:html={acc(s.title)} /><p class="sup fade" set:html={acc(s.support)} /></div>
     <div class="split fade" id="split">
       <div class="side ent"><svg id="entSvg" viewBox="0 0 1040 560" preserveAspectRatio="xMidYMid slice"></svg>
         <div class="tx"><span class="hd"><Icon name="bank" size={40} /><span class="tag">{s.enterprise.label}</span></span><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p>

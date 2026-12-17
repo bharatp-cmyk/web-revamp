@@ -31,6 +31,7 @@ const formHere = !/\/(contact-us|thank-you)\/?$/.test(Astro.url.pathname); // th
 <style>
 .ft{position:relative;z-index:1;background:var(--ink);color:#C9D0DE;padding:clamp(72px,11vh,120px) 0 0;overflow:hidden;border-radius:32px 32px 0 0}
 .fg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;min-height:min(440px,calc(100svh - 240px))}
+.fg>:global(:last-child){margin-top:clamp(24px,4.5vh,44px)}
 .ft h2{color:#fff;font-size:clamp(34px,4.2vw,64px);line-height:1;max-width:12ch}
 .ft h2 :global(em),.ft h2 :global(.ac>span){color:var(--cyan)}
 .lead{font-size:clamp(17px,1.3vw,20px);margin-top:20px;color:#C9D0DE;max-width:40ch}

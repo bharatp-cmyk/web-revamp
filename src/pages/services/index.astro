@@ -7,7 +7,7 @@ import { url } from '../../scripts/url';
 ---
 <Base title="Services" description="Expert augmentation or custom solutions. Two ways to work with us, one method: assess, co-build, run, improve.">
   <PageHead title="Two ways to work with us. One method." support="Bring our experts into your team, or hand us the outcome." crumb="Services" />
-  {home.models.items.map((m, i) => (
+  {(home.models.items as any[]).filter((m) => m.chips).map((m, i) => (
     <section class:list={['sec', { alt: i === 1 }]} id={m.id}><div class="w two">
       <div><span class="tag">{m.line}</span><h2 class="rv">{m.name}</h2></div>
       <div class="fade"><p class="sup">{m.text}</p><ul class="get">{m.chips.map((c) => <li>{c}</li>)}</ul><a class="btn" href={url('#contact')}>Talk about {m.name.toLowerCase()} <span class="arr">→</span></a></div>

@@ -1,8 +1,7 @@
 ---
-// 9 · PEOPLE. Who does the work: crafts, tools and team photos.
-// Photos: put the files in public/img/team/ and list them in home.json → "people.photos", e.g.
-//   { "src": "/img/team/offsite.jpg", "alt": "The team at the 2026 offsite" }
-// They play one after another with a soft zoom and cross-fade. Until photos are added, an illustration plays instead.
+// PEOPLE. Left: title, one paragraph, the skills orbit and the tools we use. Right: team photos that spin round
+// like a carousel, stop, float for a few seconds, then spin to the next.
+// Photos: files in public/img/team/, listed in home.json → "people.photos". Tool logos: public/img/tools/, listed in "people.tools".
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
 import Icon from '../ui/Icon.astro';
@@ -10,50 +9,84 @@ const p = home.people as any;
 ---
 <section class="sec fit bg-violet card-m" id="people" data-rail="People">
   <div class="w grid">
-    <div>
+    <div class="lft">
       <h2 class="rv" set:html={acc(p.title)} />
       <p class="sup fade">{p.support}</p>
-      {p.facts.map((f: any) => <div class="big fade"><b>{f.value}</b><span>{f.label}</span></div>)}
-      <ul class="crafts fade">{p.crafts.map((c: any) => <li><Icon name={c.icon} size={36} /><span>{c.name}</span></li>)}</ul>
-      <div class="stack fade"><span>Tools we use every day</span><div>{p.stack.map((t: string) => <i>{t}</i>)}</div></div>
+      <div class="orbit fade" id="orbit" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 100 56" preserveAspectRatio="none"><ellipse cx="50" cy="28" rx="41" ry="21" /></svg>
+        <div class="core"><Icon name="people" size={56} /><b>One team</b></div>
+        {p.skills.map((c: any) => <span class="sat"><Icon name={c.icon} size={40} /><em>{c.name}</em></span>)}
+      </div>
+      <div class="tools fade">
+        <span>Tools we use every day</span>
+        <ul>{p.tools.map((t: any) => <li title={t.name}><img src={url(t.logo)} alt={t.name} loading="lazy" /></li>)}</ul>
+      </div>
       <a class="tl fade" href={url(p.link.href)}>{p.link.label} <span class="arr">→</span></a>
     </div>
-    <div class="show fade" id="show">
-      {p.photos.length > 0 ? p.photos.map((ph: any, i: number) => <figure class:list={['pho', { on: i === 0 }]}><img src={url(ph.src)} alt={ph.alt} loading="lazy" /></figure>) : (
-        <div class="orbit" aria-hidden="true">
-          <div class="core"><Icon name="people" size={84} /><b>One team</b></div>
-          <div class="rg r1"></div><div class="rg r2"></div>
-          <div class="sat">{p.crafts.map((c: any, i: number) => <span class="s" style={`--a:${i * 60}deg`}><span class="si"><Icon name={c.icon} size={54} /><em>{c.name}</em></span></span>)}</div>
-        </div>
-      )}
-      {p.photos.length > 1 && <div class="dots">{p.photos.map((_: any, i: number) => <i class:list={{ on: i === 0 }}></i>)}</div>}
+    <div class="show fade" id="show" aria-roledescription="carousel" aria-label="Team photos">
+      <div class="ring3" id="ring3">
+        {p.photos.map((ph: any, i: number) => <figure class="pho" data-i={i}><img src={url(ph.src)} alt={ph.alt} loading={i < 3 ? 'eager' : 'lazy'} /></figure>)}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.sup{margin:14px 0 0;max-width:52ch}
-.big{display:flex;align-items:baseline;gap:12px;margin:clamp(16px,3vh,26px) 0 clamp(10px,2vh,16px)}
-.big b{font-size:clamp(44px,4.4vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#7A45F0}.big span{font-size:16px;color:var(--ink2)}
-.crafts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
-.crafts li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;background:#fff;border-radius:14px;padding:6px 12px 6px 6px;box-shadow:0 0 0 1px #E3DAFB}
-.stack{margin:clamp(14px,2.6vh,22px) 0}.stack span{font:500 12px var(--mono);color:var(--ink3)}
-.stack div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.stack i{font-style:normal;font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px #DCD0FA}
-.show{position:relative;aspect-ratio:4/5;width:min(100%,calc((100svh - 180px)*.8));justify-self:center;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#fff,#EEE7FF);box-shadow:0 30px 60px -40px rgba(122,69,240,.5)}
-.pho{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
-.pho img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 7s linear}
-.pho.on{opacity:1}.pho.on img{transform:scale(1)}
-.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.dots i.on{background:#fff;width:20px;border-radius:4px}
-.orbit{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
-.core{position:relative;z-index:2;display:grid;justify-items:center;gap:4px;background:#fff;border-radius:50%;width:34cqmin;aspect-ratio:1;align-content:center;box-shadow:0 20px 50px -24px rgba(122,69,240,.6)}
-.core b{font-weight:500;font-size:15px}
-.rg{position:absolute;border-radius:50%;border:1.5px dashed #CDBDF7}.r1{width:74cqmin;aspect-ratio:1}.r2{width:96cqmin;aspect-ratio:1;border-style:solid;border-color:#E6DCFB}
-.sat{position:absolute;inset:0;animation:pp-spin 60s linear infinite}
-.s{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(-37cqmin)}
-.si{position:absolute;translate:-50% -50%;display:grid;justify-items:center;gap:2px;transform:rotate(calc(-1 * var(--a)));animation:pp-spin 60s linear infinite reverse}
-.si em{font-style:normal;font-size:12px;font-weight:500;background:#fff;padding:3px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 0 0 1px #E3DAFB}
-@keyframes pp-spin{to{rotate:360deg}}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.show{aspect-ratio:1;max-height:none;max-width:460px}}
-@media(max-width:520px){.crafts{grid-template-columns:1fr}.si :global(.ico){--s:40px!important}.si em{font-size:10.5px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.sup{margin:12px 0 0;max-width:54ch}
+/* skills orbit: landscape oval so every label has room */
+.orbit{position:relative;width:100%;height:clamp(180px,27vh,250px);margin:clamp(10px,2vh,18px) 0}
+.ring{position:absolute;inset:0;width:100%;height:100%}
+.ring ellipse{fill:none;stroke:#CDBDF7;stroke-width:.35;stroke-dasharray:1.2 1.2}
+.core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:104px;height:104px;border-radius:50%;background:#fff;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:0 20px 40px -22px rgba(122,69,240,.6);z-index:2}
+.core b{font-weight:500;font-size:13px}
+.sat{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 0 0 1px #E3DAFB,0 10px 20px -16px rgba(11,21,51,.5);white-space:nowrap;will-change:transform;z-index:1}
+.sat em{font-style:normal;font-size:13px;font-weight:500}
+.tools span{font:500 12px var(--mono);color:var(--ink3)}
+.tools ul{list-style:none;margin:8px 0 clamp(12px,2.4vh,20px);padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tools li{width:58px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #E3DAFB;display:grid;place-items:center;padding:8px;transition:transform .3s var(--ease)}
+.tools li:hover{transform:translateY(-3px)}
+.tools img{max-width:100%;max-height:100%;object-fit:contain}
+/* photo carousel: same card size as before */
+.show{position:relative;aspect-ratio:4/5;width:min(100%,calc((100svh - 180px)*.8));justify-self:center;perspective:1600px;overflow:hidden;border-radius:28px}
+.ring3{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.7,0,.15,1)}
+.pho{position:absolute;inset:0;margin:0;backface-visibility:hidden;border-radius:28px;overflow:hidden;transition:filter .6s,opacity .6s}
+.pho img{width:100%;height:100%;object-fit:cover;display:block}
+.pho.side{filter:brightness(.55) saturate(.7);opacity:.75}
+.pho.on img{animation:pp-float 4s ease-in-out infinite alternate}
+@keyframes pp-float{from{transform:translateY(-6px) scale(1.03)}to{transform:translateY(6px) scale(1.03)}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.show{width:min(100%,420px)}}
+@media(max-width:520px){.orbit{height:220px}.sat em{font-size:11px}.sat :global(.ico){--s:30px!important}.core{width:86px;height:86px}}
 </style>
+
+<script>
+  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Skills travel slowly round the oval
+  const orbit = document.getElementById('orbit')!, sats = [...orbit.querySelectorAll<HTMLElement>('.sat')];
+  const t0 = performance.now();
+  const place = (now: number) => {
+    const W = orbit.clientWidth, H = orbit.clientHeight, t = RM ? 0 : (now - t0) / 1000 * .06;
+    sats.forEach((s, i) => {
+      const a = t + i / sats.length * Math.PI * 2, x = Math.max(0, Math.min(W - s.offsetWidth, W / 2 + Math.cos(a) * W * .41 - s.offsetWidth / 2)), y = H / 2 + Math.sin(a) * H * .38 - s.offsetHeight / 2;
+      s.style.transform = `translate(${x}px,${y}px)`; s.style.zIndex = Math.sin(a) > 0 ? '3' : '1';
+    });
+    if (!RM) requestAnimationFrame(place);
+  };
+  requestAnimationFrame(place);
+  // Photos: spin fast round an imaginary vertical axis, stop, float, repeat
+  const show = document.getElementById('show')!, ring = document.getElementById('ring3')!, ph = [...ring.querySelectorAll<HTMLElement>('.pho')];
+  const n = ph.length, step = 360 / n; let idx = 0, turn = 0, R = 0;
+  const layout = () => {
+    R = (show.clientWidth / 2) / Math.tan(Math.PI / n) + 24;
+    ph.forEach((p, i) => p.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`);
+    ring.style.transition = 'none'; ring.style.transform = `translateZ(${-R}px) rotateY(${-turn}deg)`;
+    requestAnimationFrame(() => ring.style.transition = '');
+  };
+  const mark = () => ph.forEach((p, i) => { p.classList.toggle('on', i === idx); p.classList.toggle('side', i !== idx); });
+  layout(); mark(); addEventListener('resize', layout);
+  if (!RM && n > 1) setInterval(() => {
+    idx = (idx + 1) % n; turn += 360 + step;   // one fast full spin, landing on the next photo
+    ring.style.transform = `translateZ(${-R}px) rotateY(${-turn}deg)`; ph.forEach((p) => p.classList.remove('on'));
+    setTimeout(mark, 1000);
+  }, 4800);
+</script>
