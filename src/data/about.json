@@ -1,0 +1,107 @@
+{
+  "hero": {
+    "title": "Built in Bengaluru Since 2009. *Accountable Where You Are.*",
+    "support": "Data, AI and application engineering for banks, plants, retailers and public programmes."
+  },
+  "name": {
+    "title": "The Name Tibil Reflects Our *Belief* That",
+    "icons": [
+      "rigour",
+      "people",
+      "connect"
+    ]
+  },
+  "change": {
+    "title": "What We Set Out to *Change*.",
+    "from": "What we see too often",
+    "to": "What we build instead",
+    "pairs": [
+      [
+        "Analytics that do not influence decisions",
+        "Intelligence embedded in everyday operations"
+      ],
+      [
+        "AI initiatives that fail to scale beyond pilots",
+        "Decisions designed, governed and improved systematically"
+      ],
+      [
+        "Operational workflows disconnected from intelligence",
+        "Continuous learning from outcomes, not assumptions"
+      ]
+    ]
+  },
+  "journey": {
+    "title": "Our *Journey*.",
+    "icons": {
+      "2009": "idea",
+      "2013": "pipes",
+      "2017": "connect",
+      "2019": "rigour",
+      "2022": "app",
+      "2023": "public",
+      "2025": "ai"
+    }
+  },
+  "leaders": {
+    "title": "Our *Leadership*.",
+    "support": "The people who lead our teams, our delivery and our client partnerships.",
+    "people": [
+      {
+        "name": "Srihari Allamsetti",
+        "role": "Founder",
+        "photo": "/img/leaders/srihari.webp",
+        "linkedin": "https://www.linkedin.com/in/srihari-allamsetti/"
+      },
+      {
+        "name": "Kavitha Sanjeevalu",
+        "role": "Head – Finance & BU",
+        "photo": "/img/leaders/kavitha.webp",
+        "linkedin": "https://www.linkedin.com/in/ca-kavitha-sanjeevalu/"
+      },
+      {
+        "name": "Rajashekhar Savanur",
+        "role": "Head of BU",
+        "photo": "/img/leaders/rajashekhar.webp",
+        "linkedin": "https://www.linkedin.com/in/rajashekharsavanur/"
+      },
+      {
+        "name": "Arvind Gopalakrishnan",
+        "role": "Head of Business – Overseas",
+        "photo": "/img/leaders/arvind.webp",
+        "linkedin": "https://www.linkedin.com/in/adoor666/"
+      },
+      {
+        "name": "Vijay P",
+        "role": "Head of Solutions",
+        "photo": "/img/leaders/vijay.webp",
+        "linkedin": "https://www.linkedin.com/in/vijayputtaraju/"
+      },
+      {
+        "name": "Pradeep Sreenivasan",
+        "role": "Head of Delivery",
+        "photo": "/img/leaders/pradeep.webp",
+        "linkedin": "https://www.linkedin.com/in/pradeepsreenivasan/"
+      },
+      {
+        "name": "Seshagiri Gudipudi",
+        "role": "Consulting Partner",
+        "photo": "/img/leaders/seshagiri.webp",
+        "linkedin": "https://www.linkedin.com/in/seshagirigudipudi/"
+      },
+      {
+        "name": "Ajit Rao",
+        "role": "Consulting Partner",
+        "photo": "/img/leaders/ajit.webp",
+        "linkedin": "https://www.linkedin.com/in/ajitrao2/"
+      }
+    ]
+  },
+  "join": {
+    "title": "Build *With Us*.",
+    "support": "Engineers, data scientists, designers and analysts who like building things people use every day.",
+    "cta": {
+      "label": "See open roles",
+      "href": "/careers/"
+    }
+  }
+}

@@ -9,6 +9,7 @@ import maps from '../../data/maps.json';
 const M = maps as any;
 const [bx, by] = M.city.ind, [ux, uy] = M.city.usa, [ax, ay] = M.city.aus;
 const g = home.glance as any;
+const { more = true, name = true } = Astro.props;
 const m = (home.about as any).meaning;
 const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 ---
@@ -16,16 +17,16 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
   <div class="w">
     <div class="hd">
       <h2 class="rv" set:html={acc(g.title)} />
-      <p class="sup fade">{g.support}</p>
+      <div class="hr"><p class="sup fade">{g.support}</p>{more && <a class="more fade" href={url(g.link.href)}>{g.link.label} <span class="arr">→</span></a>}</div>
     </div>
-    <div class="bento">
-      <article class="b name fade">
+    <div class:list={['bento', { noname: !name }]}>
+      {name && <article class="b name fade">
         <span class="k">The name</span>
         <b>{m.word}</b>
         <span class="say">{m.say} · {m.pos}</span>
         <p>{m.def}</p>
         <div class="glow" aria-hidden="true"></div>
-      </article>
+      </article>}
       <article class="b year fade">
         <span class="k">Founded</span>
         <b class="num"><span class="cnt" data-to={st.insight.value}>{st.insight.value}</span></b>
@@ -59,7 +60,6 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
         <div class="ics">{['bank', 'factory', 'retail', 'public'].map((n) => <span><Icon name={n} size={28} /></span>)}</div>
       </article>
     </div>
-    <a class="more fade" href={url(g.link.href)}>{g.link.label} <span class="arr">→</span></a>
   </div>
 </section>
 
@@ -110,7 +110,10 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .ics{margin-top:auto;display:flex;gap:8px;padding-top:10px}
 .ics span{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .4s var(--ease)}
 .ics span:hover{transform:translateY(-4px)}
-.more{display:inline-flex;gap:8px;margin-top:clamp(12px,2vh,20px);color:var(--cyan);font-weight:500;text-decoration:none}
+.hr{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+.more{display:inline-flex;align-items:center;gap:8px;color:#0B1533;background:var(--cyan);font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:99px;transition:transform .3s var(--ease)}
+.more:hover{transform:translateY(-2px)}
+@media(min-width:1101px){.noname{grid-template-columns:1fr 1fr 1.2fr}.noname .year{grid-column:1}.noname .team{grid-column:2}.noname .sec4{grid-column:3}.noname .map{grid-column:1 / span 3}}
 @media(max-height:800px) and (min-width:761px){.tl{display:none}.b p{font-size:14px}.arcs{min-height:150px;max-height:36vh}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
 @media(max-width:1100px){.bento{grid-template-columns:1fr 1fr}.name,.year,.team,.sec4,.map{grid-column:auto;grid-row:auto}.name,.map{grid-column:span 2}}
 @media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}}
