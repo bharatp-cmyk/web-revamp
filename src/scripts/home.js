@@ -51,7 +51,7 @@ const HA=(()=>{const c=$('#heroArt');if(!c)return{frame(){}};const g=c.getContex
     g.strokeStyle=`rgba(36,216,255,${.6-pulse*.3})`;g.lineWidth=2;g.beginPath();g.arc(CX(),CY(),r*1.9+pulse*S*.04,0,7);g.stroke()}
   size();addEventListener('resize',size);
   if(RM){for(let k=0;k<300;k++)step(.05,k*.05);draw(0)}
-  return{frame(time){if(RM||SY>VH*1.1||c.closest('[data-v="2"]'))return;if(!S)size();const t=time/1000,dt=Math.min(.05,t-last||0);last=t;step(dt,t);draw(t)}}})();
+  return{frame(time){if(RM||SY>VH*1.1||c.closest('[data-v="2"],[data-v="3"]'))return;if(!S)size();const t=time/1000,dt=Math.min(.05,t-last||0);last=t;step(dt,t);draw(t)}}})();
 
 /* ===== 2 · message: words light up, client tiles appear ===== */
 const tw=$('#tw');{let h='';tw.childNodes.forEach(n=>{if(n.nodeName==='BR'){h+='<br>';return}const em=n.nodeType!==3;(n.textContent||'').split(/(\s+)/).forEach(w=>{if(!w)return;h+=/^\s+$/.test(w)?w:`<span${em?' class="k"':''}>${w.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`})});tw.innerHTML=h}

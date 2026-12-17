@@ -88,16 +88,15 @@ const photos = [3, 8, 13, 4, 15, 10];
 
   <!-- 7 · LEADERSHIP -->
   <section class="sec fit ld" id="leadership">
-    <div class="w">
+    <div class="w lw">
       <div class="stk"><h2 class="rv" set:html={acc(A.leaders.title)} /><p class="sup fade">{A.leaders.support}</p></div>
       <div class="grid">
         {A.leaders.people.map((p: any, i: number) => (
           <article class="pp fade" style={`transition-delay:${(i % 4) * 80}ms`}>
-            <div class="ph"><img src={url(p.photo)} alt={p.name} loading="lazy" /></div>
-            <div class="pb">
-              <div><h3>{p.name}</h3><span>{p.role}</span></div>
+            <div class="ph"><img src={url(p.photo)} alt={p.name} loading="lazy" />
               <a class="li" href={p.linkedin} target="_blank" rel="noopener" aria-label={`${p.name} on LinkedIn`}><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z" /></svg></a>
             </div>
+            <div class="pb"><h3>{p.name}</h3><span>{p.role}</span></div>
           </article>
         ))}
       </div>
@@ -163,7 +162,7 @@ const photos = [3, 8, 13, 4, 15, 10];
 .ev{position:relative;display:flex;flex-direction:column;align-items:center}
 .dot{position:absolute;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #C9D2E6;transition:box-shadow .4s,background .4s;transition-delay:calc(var(--i)*.4s)}
 .jr.go .dot{background:var(--blue);box-shadow:0 0 0 2px var(--blue),0 0 0 6px rgba(7,81,255,.14)}
-.evc{position:absolute;width:calc(100% + 20px);border-radius:16px;padding:12px 14px 14px;background:#fff;box-shadow:0 1px 2px rgba(11,21,51,.06),0 10px 24px -14px rgba(11,21,51,.22);border-top:3px solid var(--blue);opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .35s;transition-delay:calc(.2s + var(--i)*.4s),calc(.2s + var(--i)*.4s),0s}
+.evc{position:absolute;width:calc(100% + 64px);border-radius:16px;padding:12px 14px 14px;background:#fff;box-shadow:0 1px 2px rgba(11,21,51,.06),0 10px 24px -14px rgba(11,21,51,.22);border-top:3px solid var(--blue);opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .35s;transition-delay:calc(.2s + var(--i)*.4s),calc(.2s + var(--i)*.4s),0s}
 .ev:nth-child(3n) .evc{border-top-color:var(--cyan)}.ev:nth-child(3n+1) .evc{border-top-color:var(--violet)}
 .up .evc{bottom:calc(50% + 20px);transform:translateY(12px)}.dn .evc{top:calc(50% + 20px);transform:translateY(-12px)}
 .jr.go .evc{opacity:1;transform:none}
@@ -173,15 +172,18 @@ const photos = [3, 8, 13, 4, 15, 10];
 .evc p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
 /* leadership */
 .ld{background:#F3EFFF}.ld .stk{margin-bottom:clamp(18px,3vh,36px)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
-.pp{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #E3DAFB;transition:transform .5s var(--ease),box-shadow .5s}
+/* each card is exactly the photo's width, so the whole photo shows with its own background */
+.lw{--cw:clamp(150px,min(calc((100svh - 330px) / 2 * .9),calc((100vw - 600px) / 4)),260px);display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:clamp(28px,4vw,64px);align-items:center}
+.lw .stk{margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,var(--cw));gap:clamp(12px,1.4vw,18px)}
+.pp{position:relative;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #E3DAFB;transition:transform .5s var(--ease),box-shadow .5s}
 .pp:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(122,69,240,.6),0 0 0 1px #E3DAFB}
-.ph{aspect-ratio:auto;height:clamp(132px,calc((100svh - 440px)/2),300px);background:#9F86DC;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.02);transform-origin:50% 30%;transition:transform .8s var(--ease)}
-.pp:hover .ph img{transform:scale(1.07)}
-.pb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
-.pb h3{font-size:17px;margin:0 0 2px}.pb span{font-size:14px;color:var(--ink2)}
-.li{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EEF4FF;transition:background .3s}
-.li svg{width:18px;height:18px;fill:#0A66C2}.li:hover{background:#0A66C2}.li:hover svg{fill:#fff}
+.ph{position:relative;line-height:0}.ph img{width:100%;height:auto;aspect-ratio:200/218;object-fit:contain;object-position:50% 100%;transition:transform .8s var(--ease);transform-origin:50% 100%}
+.pp:hover .ph img{transform:scale(1.03)}
+.pb{padding:10px 12px 12px}
+.pb h3{font-size:15px;line-height:1.25;margin:0 0 2px}.pb span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.li{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 4px 12px -4px rgba(11,21,51,.3);transition:background .3s}
+.li svg{width:15px;height:15px;fill:#0A66C2}.li:hover{background:#0A66C2}.li:hover svg{fill:#fff}
 /* join */
 .join{background:#0B1533;color:#fff;overflow:hidden}
 .jg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -190,7 +192,7 @@ const photos = [3, 8, 13, 4, 15, 10];
 .sq{display:flex;gap:12px;width:max-content;animation:ab-mq 60s linear infinite}
 .sq img{width:150px;height:220px;object-fit:cover;border-radius:18px}
 @keyframes ab-mq{to{transform:translateX(-50%)}}
-@media(max-width:1000px){.inr,.mean,.jg{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.mosaic{height:420px}.badge{left:10px}}
+@media(max-width:1000px){.inr,.mean,.jg,.lw{grid-template-columns:1fr}.lw{--cw:minmax(0,1fr)}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mosaic{height:420px}.badge{left:10px}}
 @media(max-width:760px){
   .cols{grid-template-columns:1fr}.cols>span:nth-child(2),.arw{display:none}.lbl.to{display:none}.ct{margin-bottom:10px}
   .track{grid-template-columns:1fr;min-height:0;gap:14px;padding-left:28px}.line{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto}.line i{width:100%!important;height:0;transition:height 3s cubic-bezier(.4,.1,.2,1)}.jr.go .line i{height:100%}

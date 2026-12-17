@@ -12,14 +12,18 @@ const h = home.hero as any;
     <div class="txt">
       <h1 class="rv" set:html={acc(h.title)} />
       <p class="sub fade">{h.subtitle}</p>
-      <div class="act fade"><a class="btn mag" id="heroCta" href={url(h.primary.href)}>{h.primary.label} <span class="arr">→</span></a><a class="btn o mag" href={url(h.secondary.href)}>{h.secondary.label}</a></div>
+      <div class="bot">
+        <p class="para fade">{h.para}</p>
+        <div class="act fade"><a class="btn mag" id="heroCta" href={url(h.primary.href)}>{h.primary.label} <span class="arr">→</span></a><a class="btn o mag" href={url(h.secondary.href)}>{h.secondary.label}</a></div>
+      </div>
     </div>
     <div class="art fade" aria-hidden="true">
       <canvas id="heroArt"></canvas>
       <span class="cap c1">People</span><span class="cap c2">AI</span>
     </div>
   </div>
-  <div class="vsw" role="group" aria-label="Hero design (review only)"><span>Hero</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button></div>
+  <div class="vsw" role="group" aria-label="Hero design (review only)"><span>Hero</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div>
+  <div class="orb" aria-hidden="true"><i></i><i></i></div>
   <a class="cue" href="#message" aria-label="Scroll to the next section"><span></span></a>
 </section>
 
@@ -54,14 +58,32 @@ h1{font-size:clamp(44px,4.7vw,78px);line-height:1;letter-spacing:-.045em;max-wid
 .hero[data-v="2"] .btn.o{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
 .hero[data-v="2"] .btn.o:hover{background:rgba(255,255,255,.1)}
 .hero[data-v="2"] .cue{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}.hero[data-v="2"] .cue span{background:var(--cyan)}
-/* review switch: lets reviewers flip between the two hero designs */
+/* ---- DESIGN 3: big title top-left, line under it; paragraph and buttons bottom-right; all on one screen ---- */
+.para{display:none}
+.orb{display:none}
+.hero[data-v="3"]{overflow:hidden;background:linear-gradient(180deg,#fff 0%,#F3F6FF 100%)}
+.hero[data-v="3"] .art{display:none}
+.hero[data-v="3"] .inr{grid-template-columns:1fr;height:calc(100svh - 76px);padding-block:clamp(40px,9vh,96px) clamp(64px,11vh,110px);box-sizing:border-box;position:relative;z-index:1}
+.hero[data-v="3"] .txt{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,540px);grid-template-rows:auto auto 1fr}
+.hero[data-v="3"] h1{grid-column:1 / -1;font-size:clamp(56px,8.4vw,150px);line-height:.95;letter-spacing:-.055em}
+.hero[data-v="3"] .sub{grid-column:1;font-size:clamp(22px,2.4vw,38px)}
+.hero[data-v="3"] .bot{grid-column:2;grid-row:3;align-self:end}
+.hero[data-v="3"] .para{display:block;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--ink2);margin:0;padding-top:18px;border-top:2px solid;border-image:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet)) 1}
+.hero[data-v="3"] .act{margin-top:clamp(16px,3vh,26px);flex-wrap:nowrap}
+.hero[data-v="3"] .orb{display:block;position:absolute;inset:0;pointer-events:none}
+.orb i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:hr-orb 16s ease-in-out infinite alternate}
+.orb i:first-child{width:46vw;height:46vw;right:-12vw;top:-18vw;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 65%)}
+.orb i:last-child{width:38vw;height:38vw;left:-10vw;bottom:-22vw;background:radial-gradient(circle,rgba(153,102,255,.45),transparent 65%);animation-delay:-8s}
+@keyframes hr-orb{to{transform:translate(-6vw,6vw) scale(1.1)}}
+@media(max-width:760px){.hero[data-v="3"] .act{flex-wrap:wrap}.hero[data-v="3"] .inr{height:auto;min-height:calc(100svh - 76px)}.hero[data-v="3"] .txt{grid-template-columns:1fr;gap:0}.hero[data-v="3"] .bot{grid-column:1;margin-top:40px}.hero[data-v="3"] h1{font-size:clamp(48px,14vw,72px)}}
+/* review switch: lets reviewers flip between the hero designs */
 .vsw{position:absolute;left:var(--gutter);bottom:18px;z-index:3;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(11,21,51,.4);font:500 12px var(--mono);color:var(--ink2)}
 .vsw button{width:30px;height:30px;border-radius:50%;border:0;background:transparent;font:600 13px var(--font);color:var(--ink2);cursor:pointer}
 .vsw button[aria-pressed="true"]{background:var(--blue);color:#fff}
 </style>
 
 <script>
-  // Hero design switch (review only). Remembers the choice; ?hero=2 in the address also opens design 2.
+  // Hero design switch (review only). Remembers the choice; ?hero=2 or ?hero=3 in the address opens that design.
   const hero = document.getElementById('top')!, vid = document.getElementById('heroVid') as HTMLVideoElement;
   const set = (v: string) => {
     hero.dataset.v = v;
@@ -72,5 +94,5 @@ h1{font-size:clamp(44px,4.7vw,78px);line-height:1;letter-spacing:-.045em;max-wid
   hero.querySelectorAll<HTMLButtonElement>('.vsw button').forEach((b) => b.addEventListener('click', () => set(b.dataset.v!)));
   let start = new URLSearchParams(location.search).get('hero');
   if (!start) { try { start = localStorage.getItem('heroV'); } catch {} }
-  if (start === '2') set('2');
+  if (start === '2' || start === '3') set(start);
 </script>

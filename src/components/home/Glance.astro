@@ -31,7 +31,7 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
         <span class="k">Founded</span>
         <b class="num"><span class="cnt" data-to={st.insight.value}>{st.insight.value}</span></b>
         <p>{st.insight.label}</p>
-        <div class="tl" aria-hidden="true">{[2009, 2013, 2017, 2019, 2022, 2023, 2025].map((y) => <i><em>{y}</em></i>)}</div>
+        <div class="tl" aria-hidden="true">{['2009', '2013', '2017', '2019', '2022', '2023', 'Present'].map((y, k) => <i style={`--k:${k}`}><em>{y}</em></i>)}</div>
       </article>
       <article class="b team fade">
         <span class="k">The team</span>
@@ -79,10 +79,11 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .name .say{font:13px var(--mono);color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}
 .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 65%);animation:gl-pulse 5s ease-in-out infinite alternate}
 @keyframes gl-pulse{to{transform:scale(1.25) translate(-20px,20px)}}
-.tl{display:none;margin-top:auto;gap:4px;align-items:flex-end;padding-top:12px}
+.tl{display:flex;margin-top:auto;gap:4px;align-items:flex-end;padding-top:20px}
 .tl i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);position:relative}
-.tl i:first-child{background:var(--cyan)}.tl i:last-child{background:#9966FF}
-.tl em{position:absolute;top:-16px;left:0;font:10px var(--mono);font-style:normal;color:#8FA0C8;opacity:0}
+.tl i::after{content:'';position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,var(--cyan),#9966FF);background-size:700% 100%;background-position:calc(var(--k)*16.6%) 0;transform:scaleX(0);transform-origin:left;transition:transform .35s ease;transition-delay:calc(.4s + var(--k)*.18s)}
+.year.in .tl i::after{transform:scaleX(1)}
+.tl em{position:absolute;top:-17px;left:0;font:11px var(--mono);font-style:normal;color:#8FA0C8;opacity:0}
 .tl i:first-child em,.tl i:last-child em{opacity:1}.tl i:last-child em{left:auto;right:0}
 .faces{margin-top:auto;display:flex;align-items:center;padding-top:10px}
 .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0B1533;margin-left:-10px}.faces img:first-child{margin-left:0}
@@ -90,7 +91,7 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .map{grid-column:span 3;display:grid;grid-template-columns:minmax(230px,.3fr) 1fr;grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px)}
 .map>.k{grid-column:1;grid-row:1}.map>.row{grid-column:1;grid-row:2;align-self:start;flex-direction:column;align-items:flex-start;gap:8px}.map>.arcs{grid-column:2;grid-row:1 / span 2;align-self:stretch;max-height:none;min-height:0;height:clamp(190px,calc(100svh - 520px),400px)}
 .row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.row p{max-width:40ch}
-.ctry{font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:-.02em}
+.ctry{font-size:clamp(18px,1.6vw,26px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 .arcs{width:100%;flex:1;min-height:200px;margin-top:2px}
 @keyframes gl-dash{to{stroke-dashoffset:-20}}
 
@@ -115,7 +116,7 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .more{display:inline-flex;align-items:center;gap:8px;color:#0B1533;background:var(--cyan);font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:99px;transition:transform .3s var(--ease)}
 .more:hover{transform:translateY(-2px)}
 @media(min-width:1101px){.noname{grid-template-columns:1fr 1fr 1.2fr}.noname .year{grid-column:1}.noname .team{grid-column:2}.noname .sec4{grid-column:3}.noname .map{grid-column:1 / span 3}}
-@media(max-height:800px) and (min-width:761px){.tl{display:none}.b p{font-size:14px}.map>.arcs{height:clamp(170px,calc(100svh - 470px),300px)}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
+@media(max-height:800px) and (min-width:761px){.tl{padding-top:16px}.b p{font-size:14px}.map>.arcs{height:clamp(170px,calc(100svh - 470px),300px)}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
 @media(max-width:1100px){.bento{grid-template-columns:1fr 1fr}.name,.year,.team,.sec4,.map{grid-column:auto;grid-row:auto}.name,.map{grid-column:span 2}}
 @media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}.map{grid-template-columns:1fr}.map>.arcs{grid-column:1;grid-row:3;height:auto}}
 </style>

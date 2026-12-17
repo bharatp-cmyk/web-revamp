@@ -17,6 +17,7 @@
   "hero": {
     "title": "Convergence, by Design.",
     "subtitle": "Where People and AI Meet.",
+  "para": "Data, AI and application engineering for banks, plants, retailers and public programmes, built with the people who decide.",
     "primary": {
       "label": "Start with a working session",
       "href": "#contact"
@@ -124,7 +125,7 @@
         "text": "We build with the people who will use it, two to four rounds per workflow, before anything scales. Adoption is designed in, not hoped for."
       },
       {
-        "name": "Enterprise and Public, Same Rigour",
+        "name": "Enterprise and Public,\nSame Rigour",
         "text": "Bank-grade engineering for payments and plants; field-tested design for public programmes. Each side makes us better at the other."
       }
     ]

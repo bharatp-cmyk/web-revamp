@@ -50,7 +50,7 @@ const icons = ['connect', 'cobuild', 'rigour'];
               </div>
             )}
           </div>
-          <div class="bd"><span class="hn"><Icon name={icons[i]} size={34} /><b>0{i + 1}</b></span><h3>{it.name}</h3><p>{it.text}</p></div>
+          <div class="bd"><span class="hn"><Icon name={icons[i]} size={34} /><b>0{i + 1}</b></span><h3 set:html={acc(it.name)} /><p>{it.text}</p></div>
         </article>
       ))}
     </div>
