@@ -66,7 +66,7 @@ const icons = ['team', 'outcome', 'cobuild'];
                   <g class={`st st${k}`} transform={`translate(${x} ${y})`}><circle r="30" class="nb" /><circle r="30" class="nr" /><text y="6" class="num">{k + 1}</text></g>
                 ); })}
                 <circle cx="180" cy="150" r="46" class="hubc" />
-                <g class="rnd"><text x="180" y="146" class="rl">Round</text><text x="180" y="170" class="rn r1">1</text><text x="180" y="170" class="rn r2">2</text><text x="180" y="170" class="rn r3">3</text></g>
+                <g class="hubi" transform="translate(152 122)"><circle cx="28" cy="28" r="26" fill="#fff" /><path d="M16 30a12 12 0 1 1 4 9" fill="none" stroke="#5B2FD6" stroke-width="3.5" stroke-linecap="round" /><path d="M14 36l6 4 2-7" fill="none" stroke="#5B2FD6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></g>
               </svg>
               {it.steps.map((st: string[], k: number) => <span class={`lb l${k}`}>{st[0]}</span>)}
             </div>
@@ -96,7 +96,8 @@ const icons = ['team', 'outcome', 'cobuild'];
 .chips li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
 .chips svg{width:20px;height:20px;flex:none;border-radius:50%;background:#EDE5FF;padding:2px}.k1 .chips svg{background:rgba(36,216,255,.16)}
 .chips path,.done path{fill:none;stroke:#7A45F0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.k1 .chips path{stroke:var(--cyan)}
-.k1 .tl{color:#fff}
+.k1 .tl{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#4A25C4;font-weight:600;padding:11px 20px;border-radius:99px;text-decoration:none;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+.k1 .tl:hover{background:#F3EFFF}
 /* scenes */
 .scene{position:relative;height:100%;max-height:440px;min-height:260px;border-radius:20px;padding:clamp(14px,2vw,22px);overflow:hidden;display:flex;flex-direction:column;gap:12px}
 .ill{position:absolute;right:14px;bottom:10px;font:11px var(--mono);color:var(--ink3)}

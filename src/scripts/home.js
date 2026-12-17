@@ -118,6 +118,13 @@ tabs.forEach((t,i)=>t.addEventListener('click',()=>{svAuto=false;svGo(i)}));
 function svTick(now){const sv=$('#services'),r=sv.getBoundingClientRect(),vis=r.top<VH*.6&&r.bottom>VH*.4;if(!vis){svT=now;return}
   const k=svAuto?clamp((now-svT)/SVD):1;tabs.forEach((t,i)=>{const b=t.querySelector('.pb b');if(b)b.style.width=(i===svI?k*100:0)+'%'});if(svAuto&&k>=1)svGo((svI+1)%tabs.length)}
 
+/* ===== problem: cards appear one by one as you scroll, or by themselves after 2.5 s without scrolling ===== */
+document.documentElement.classList.add('js');
+const prb=$('#problem'),pcs=$$('#problem .pc');let PSHOWN=0,PLAST=0,PSTEP=0;
+function prbShow(n){PSHOWN=Math.max(PSHOWN,Math.min(n,pcs.length));pcs.forEach((c,i)=>c.classList.toggle('on',i<PSHOWN))}
+function prbScroll(){if(!prb)return;const r=prb.getBoundingClientRect();if(VW<760){prbShow(r.top<VH*.85?pcs.length:0);return}const p=clamp((VH*.95-r.top)/(VH*.75));prbShow(Math.floor(p*(pcs.length+.999)));PLAST=performance.now()}
+function prbIdle(now){if(!prb||PSHOWN>=pcs.length)return;const r=prb.getBoundingClientRect();if(r.top<VH*.6&&r.bottom>VH*.4&&now-PLAST>2500&&now-PSTEP>650){PSTEP=now;prbShow(PSHOWN+1)}}
+
 /* magnetic buttons */
 if(matchMedia('(hover:hover)').matches&&!RM)$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
 
@@ -214,12 +221,12 @@ function onScroll(){SY=scrollY;
   if(cards[0]){cards[0].style.transform=`scale(${1-k1*.05-k2*.04}) translateY(${-k1*12-k2*10}px)`;cards[0].style.filter=`brightness(${1-k1*.1-k2*.06})`}if(cards[1])cards[1].style.filter=`brightness(${1-k2*.12})`;
   const act=k2>.5?2:k1>.5?1:0;pills.forEach((p,i)=>p.classList.toggle('on',i===act))}
 /* 7 */if(VW>760){const pp=clamp((SY-M.pTop)/(M.pH-VH));trk.style.transform=`translateX(${-pp*(M.trW-VW+VW*.08)}px)`;$('#pg').style.width=pp*100+'%'}
-let cur=0;M.rails.forEach((y,i)=>{if(SY+VH*.4>=y)cur=i});ra.forEach((a,i)=>a.classList.toggle('on',i===cur))}
+prbScroll();let cur=0;M.rails.forEach((y,i)=>{if(SY+VH*.4>=y)cur=i});ra.forEach((a,i)=>a.classList.toggle('on',i===cur))}
 
 /* loop: if the visitor stops scrolling inside the loop for 3 s, the light keeps travelling and the cards appear one by one */
 let PIN=0,SLAP=0,ALAP=0,LASTS=0,LT=0;
 function loopIdle(now){const dt=Math.min(.05,(now-LT)/1000||0);LT=now;if(PIN>.3&&PIN<.99&&now-LASTS>3000&&LAP<1){ALAP=Math.min(1,Math.max(ALAP,SLAP)+dt*.11);LAP=Math.max(SLAP,ALAP);drawLines()}}
-function raf(time){if(lenis)lenis.raf(time);loopIdle(time);HA.frame(time);fxFrame(time);svTick(time);requestAnimationFrame(raf)}
+function raf(time){if(lenis)lenis.raf(time);loopIdle(time);prbIdle(time);HA.frame(time);fxFrame(time);svTick(time);requestAnimationFrame(raf)}
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',()=>{measure();onScroll()});
 initFx();planOrder();setCut(50);measure();onScroll();svGo(0);

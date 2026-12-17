@@ -1,46 +1,103 @@
 ---
-// TIBIL AT A GLANCE (from the deck). Key figures count up when the section comes into view. Text: home.json → "glance".
+// TIBIL AT A GLANCE (from the deck). A dark "bento" grid: the name, the founding year, the team, where we are
+// (three offices linked by moving arcs) and the sectors. Figures count up when they come into view.
+// Text: home.json → "glance"; the name card uses home.json → "about.meaning".
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
 import Icon from '../ui/Icon.astro';
 const g = home.glance as any;
 const m = (home.about as any).meaning;
+const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 ---
-<section class="sec fit bg-white" id="glance" data-rail="At a glance">
+<section class="gl" id="glance" data-rail="At a glance">
   <div class="w">
-    <div class="top">
-      <div><h2 class="rv" set:html={acc(g.title)} /><p class="sup fade">{g.support}</p></div>
-      <div class="word fade"><b>{m.word}</b><span>{m.say} · {m.pos}</span><em>{m.def}</em></div>
+    <div class="hd">
+      <h2 class="rv" set:html={acc(g.title)} />
+      <p class="sup fade">{g.support}</p>
     </div>
-    <div class="stats">
-      {g.stats.map((s: any, i: number) => (
-        <div class="st fade" style={`transition-delay:${i * 90}ms`}>
-          <Icon name={s.icon} size={44} />
-          <b><span>{s.prefix || ''}</span><span class="cnt" data-to={s.value}>{s.value}</span></b>
-          <small>{s.label}</small>
-        </div>
-      ))}
+    <div class="bento">
+      <article class="b name fade">
+        <span class="k">The name</span>
+        <b>{m.word}</b>
+        <span class="say">{m.say} · {m.pos}</span>
+        <p>{m.def}</p>
+        <div class="glow" aria-hidden="true"></div>
+      </article>
+      <article class="b year fade">
+        <span class="k">Founded</span>
+        <b class="num"><span class="cnt" data-to={st.insight.value}>{st.insight.value}</span></b>
+        <p>{st.insight.label}</p>
+        <div class="tl" aria-hidden="true">{[2009, 2013, 2017, 2019, 2022, 2023, 2025].map((y) => <i><em>{y}</em></i>)}</div>
+      </article>
+      <article class="b team fade">
+        <span class="k">The team</span>
+        <b class="num">{st.people.prefix}<span class="cnt" data-to={st.people.value}>{st.people.value}</span></b>
+        <p>{st.people.label}</p>
+        <div class="faces" aria-hidden="true">{[1, 4, 6, 9, 12].map((n) => <img src={url(`/img/team/team-${n}.webp`)} alt="" loading="lazy" />)}<span>+</span></div>
+      </article>
+      <article class="b map fade">
+        <span class="k">Where we are</span>
+        <div class="row"><b class="num"><span class="cnt" data-to={st.public.value}>{st.public.value}</span></b><p>{st.public.label}</p></div>
+        <svg class="arcs" viewBox="60 30 520 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path id="a1" d="M380 120 Q260 20 120 90" /><path id="a2" d="M380 120 Q470 120 520 170" />
+          <circle r="4" class="mv"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#a1" /></animateMotion></circle>
+          <circle r="4" class="mv"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1s"><mpath href="#a2" /></animateMotion></circle>
+          {[[120, 90, 'Aurora, USA'], [380, 120, 'Bengaluru, India'], [520, 170, 'Epping, Australia']].map(([x, y, t]) => <g transform={`translate(${x} ${y})`}><circle r="18" class="pl" /><circle r="8" class="pin" /><text y="-22" class="ct">{t}</text></g>)}
+        </svg>
+        
+      </article>
+      <article class="b sec4 fade">
+        <span class="k">We build for</span>
+        <div class="row"><b class="num"><span class="cnt" data-to={st.connect.value}>{st.connect.value}</span></b><p>{st.connect.label}</p></div>
+        <div class="ics">{['bank', 'factory', 'retail', 'public'].map((n) => <span><Icon name={n} size={40} /></span>)}</div>
+      </article>
     </div>
-    <div class="places fade">
-      {g.places.map((p: string) => <span><i></i>{p}</span>)}
-      <a class="tl" href={url(g.link.href)}>{g.link.label} <span class="arr">→</span></a>
-    </div>
+    <a class="more fade" href={url(g.link.href)}>{g.link.label} <span class="arr">→</span></a>
   </div>
 </section>
 
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(24px,5vh,44px)}
-.top .sup{margin:12px 0 0}
-.word{justify-self:end;display:grid;gap:4px;padding:18px 22px;border-radius:20px;background:#EEF4FF;min-width:260px}
-.word b{font-size:30px;letter-spacing:.06em;font-weight:600;color:var(--blue)}.word span{font:12px var(--mono);color:var(--ink3)}.word em{font-style:normal;font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
-.st{border-radius:22px;padding:clamp(18px,2.6vh,26px) 22px;background:linear-gradient(160deg,#F6F9FF,#EEF4FF);box-shadow:0 0 0 1px #DCE6FA;display:grid;gap:10px}
-.st b{font-size:clamp(40px,4.4vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st small{font-size:15px;color:var(--ink2)}
-.places{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:clamp(18px,3.5vh,30px);font-weight:500}
-.places span{display:inline-flex;align-items:center;gap:8px}.places i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(36,216,255,.18)}
-.places .tl{margin-left:auto}
-@media(max-width:900px){.top{grid-template-columns:1fr}.word{justify-self:start}.stats{grid-template-columns:1fr 1fr}.places .tl{margin-left:0}}
+.gl{position:relative;z-index:1;background:radial-gradient(120% 80% at 85% 0%,#1B2A6B 0%,#0B1533 55%);color:#fff;padding:clamp(72px,11vh,110px) 0 clamp(48px,8vh,80px)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(22px,4vh,36px)}
+.gl h2{color:#fff}.gl h2 :global(em),.gl h2 :global(.ac>span){color:var(--cyan)}
+.gl .sup{color:#B9C3DD;margin:0}
+.bento{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr;grid-template-rows:auto auto;gap:14px}
+.b{position:relative;overflow:hidden;border-radius:24px;padding:22px 24px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;min-height:clamp(170px,24vh,220px)}
+.k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8FA0C8}
+.b p{margin:0;color:#C9D0DE;font-size:15px}
+.num{font-size:clamp(44px,4.6vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#fff,#9FE9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name{grid-row:span 2;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end}
+.name b{font-size:clamp(44px,4.6vw,72px);letter-spacing:.06em;font-weight:600}
+.name .say{font:13px var(--mono);color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}
+.glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 65%);animation:gl-pulse 5s ease-in-out infinite alternate}
+@keyframes gl-pulse{to{transform:scale(1.25) translate(-20px,20px)}}
+.tl{margin-top:auto;display:flex;gap:4px;align-items:flex-end;padding-top:12px}
+.tl i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);position:relative}
+.tl i:first-child{background:var(--cyan)}.tl i:last-child{background:#9966FF}
+.tl em{position:absolute;top:-16px;left:0;font:10px var(--mono);font-style:normal;color:#8FA0C8;opacity:0}
+.tl i:first-child em,.tl i:last-child em{opacity:1}.tl i:last-child em{left:auto;right:0}
+.faces{margin-top:auto;display:flex;align-items:center;padding-top:10px}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0B1533;margin-left:-10px}.faces img:first-child{margin-left:0}
+.faces span{width:40px;height:40px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;background:#24D8FF;color:#0B1533;font-weight:700;border:2px solid #0B1533}
+.map{grid-column:span 3}
+.row{display:flex;align-items:baseline;gap:14px}.row p{max-width:22ch}
+.arcs{width:100%;flex:1;min-height:110px;max-height:170px;margin-top:4px}
+.arcs path{fill:none;stroke:rgba(36,216,255,.6);stroke-width:2.5;stroke-dasharray:4 6;animation:gl-dash 1.4s linear infinite}
+@keyframes gl-dash{to{stroke-dashoffset:-20}}
+.ct{fill:#C9D0DE;font:500 15px var(--font);text-anchor:middle}
+.mv{fill:#fff;filter:drop-shadow(0 0 6px #24D8FF)}
+.pl{fill:rgba(36,216,255,.15);animation:gl-ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.pin{fill:#24D8FF}
+@keyframes gl-ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.cities{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#C9D0DE}
+.cities li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px;vertical-align:middle}
+.sec4{grid-column:4;grid-row:1}
+.name{grid-column:1;grid-row:1 / span 2}.year{grid-column:2;grid-row:1}.team{grid-column:3;grid-row:1}.map{grid-column:2 / span 3;grid-row:2}
+.ics{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:10px}
+.ics span{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.ics span:hover{transform:translateY(-4px)}
+.more{display:inline-flex;gap:8px;margin-top:clamp(18px,3vh,28px);color:var(--cyan);font-weight:500;text-decoration:none}
+@media(max-width:1100px){.bento{grid-template-columns:1fr 1fr}.name,.year,.team,.sec4,.map{grid-column:auto;grid-row:auto}.name,.map{grid-column:span 2}}
+@media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}}
 </style>
 
 <script>
