@@ -1,9 +1,165 @@
 ---
+// CONTACT: form first (with what happens next), then the three registered offices with live local time, then other ways to reach us.
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/ui/PageHead.astro';
 import ContactForm from '../../components/ui/ContactForm.astro';
+import site from '../../data/site.json';
+import home from '../../data/home.json';
+import maps from '../../data/maps.json';
+import { url, acc } from '../../scripts/url';
+const M = maps as any;
+const c = home.closing;
+
+// Crop each country's outline to the part around its office city (drops Alaska, islands far away).
+const frame = (d: string, [cx, cy]: number[]) => {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const sub of d.split('M').filter(Boolean)) {
+    const n = (sub.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+    const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+    const mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+    if (Math.hypot(mx - cx, my - cy) > 70) continue;
+    x0 = Math.min(x0, ...xs); x1 = Math.max(x1, ...xs); y0 = Math.min(y0, ...ys); y1 = Math.max(y1, ...ys);
+  }
+  const p = 6, w = x1 - x0 + p * 2, h = y1 - y0 + p * 2, s = Math.max(w, h);
+  return `${x0 - p - (s - w) / 2} ${y0 - p - (s - h) / 2} ${s} ${s}`;
+};
+const key: Record<string, string> = { in: 'ind', us: 'usa', au: 'aus' };
+const offices = site.offices.map((o) => {
+  const k = key[o.region];
+  return { ...o, d: M[k], vb: frame(M[k], M.city[k]), pt: M.city[k], country: (site.regions as any)[o.region].label,
+    maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}` };
+});
+const steps = [
+  { n: '01', t: 'Tell us the decision', d: 'A line is enough: the decision, and who needs to make it.' },
+  { n: '02', t: 'We bring the right detail', d: 'People who have built for your kind of problem join the conversation.' },
+  { n: '03', t: 'A two-hour working session', d: 'With your team, on your data and systems, to agree what to build first.' },
+];
+const li = site.social.find((s) => s.label === 'LinkedIn')!;
 ---
-<Base title="Contact" description="Tell us what you need to decide. Start with a two-hour working session with your team.">
-  <PageHead title="Tell us what you need to decide." support="We'll bring the right detail. Most conversations start with a two-hour working session with your team." crumb="Contact" />
-  <section class="w" style="padding-bottom:clamp(80px,12vh,140px);max-width:900px;margin-left:0"><ContactForm dark={false} /></section>
+<Base title="Contact" description="Tell us what you need to decide. Most conversations start with a two-hour working session with your team.">
+  <section class="w ct-hero">
+    <div class="lft">
+      <span class="tag">Contact</span>
+      <h1 class="rv" set:html={acc(c.title)} />
+      <p class="sub fade">{c.support}</p>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li style={`--i:${i}`}>
+            <span class="dot"><span>{s.n}</span></span>
+            <div><b>{s.t}</b><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="live"></span>Start a conversation</div>
+      <ContactForm dark={false} topics />
+      <p class="alt">Prefer email? <a href="mailto:enquiries@tibilsolutions.com">enquiries@tibilsolutions.com</a></p>
+    </div>
+  </section>
+
+  <section class="offices">
+    <div class="w">
+      <div class="hrow">
+        <h2 class="rv">Accountable <em>Where You Are</em>.</h2>
+        <p class="sup fade">Registered and paying taxes in India, the USA and Australia, with local contracts.</p>
+      </div>
+      <div class="og">
+        {offices.map((o, i) => (
+          <article class="oc fade" style={`--i:${i}`} data-tz={o.tz}>
+            <div class="mp">
+              <svg viewBox={o.vb} aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+                <path class="cty" d={o.d} pathLength="1" />
+                <circle class="pl" cx={o.pt[0]} cy={o.pt[1]} r="2" />
+                <circle class="pt" cx={o.pt[0]} cy={o.pt[1]} r="1.6" />
+              </svg>
+              <span class="clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b class="tm">--:--</b></span>
+            </div>
+            <span class="cn">{o.country}{i === 0 && <i>Head office</i>}</span>
+            <h3>{o.city}</h3>
+            <p>{o.address}</p>
+            <a class="dir" href={o.maps} target="_blank" rel="noopener">Get directions <span class="arr">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="w more">
+    <a class="mc fade" href="mailto:enquiries@tibilsolutions.com">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+      <span><small>Email</small><b>enquiries@tibilsolutions.com</b></span><span class="arr">→</span>
+    </a>
+    <a class="mc fade" href={li.href} target="_blank" rel="noopener">
+      <span class="ic li"><svg viewBox="0 0 24 24"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-8M10.5 13c0-2 1.3-3.5 3.2-3.5s2.8 1.3 2.8 3.5v4.5" /></svg></span>
+      <span><small>LinkedIn</small><b>Follow Tibil Solutions</b></span><span class="arr">→</span>
+    </a>
+    <a class="mc fade" href={url('/careers/')}>
+      <span class="ic cr"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg></span>
+      <span><small>Careers</small><b>Looking to join us? See open roles</b></span><span class="arr">→</span>
+    </a>
+  </section>
 </Base>
+
+<style>
+.ct-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100svh - 72px);padding-top:clamp(96px,13vh,130px);padding-bottom:clamp(40px,6vh,64px)}
+.tag{display:block;margin-bottom:16px}
+.ct-hero h1{font-size:clamp(40px,4.6vw,72px);line-height:1.02;max-width:11ch}
+.ct-hero h1 :global(em){color:var(--blue);font-style:normal}
+.sub{font-size:clamp(17px,1.3vw,20px);color:var(--ink2);margin-top:18px;max-width:40ch}
+.steps{list-style:none;padding:0;margin:clamp(24px,4vh,40px) 0 0;display:grid;gap:4px;position:relative}
+.steps::before{content:'';position:absolute;left:19px;top:22px;bottom:22px;width:2px;background:linear-gradient(var(--blue),var(--cyan),var(--violet));transform-origin:top;transform:scaleY(0);animation:ct-line 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:8px 0;opacity:0;transform:translateY(10px);animation:ct-in .6s calc(.6s + var(--i)*.35s) forwards}
+.steps .dot{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;position:relative;z-index:1;font:600 12px var(--mono);color:var(--blue)}
+.steps li:nth-child(2) .dot{border-color:var(--cyan);color:#0796B3}.steps li:nth-child(3) .dot{border-color:var(--violet);color:var(--violet)}
+.steps b{display:block;font-weight:600;font-size:17px;color:var(--ink);margin-top:2px}
+.steps p{font-size:15px;color:var(--ink2);margin-top:2px;max-width:40ch}
+@keyframes ct-line{to{transform:scaleY(1)}}
+@keyframes ct-in{to{opacity:1;transform:none}}
+.card{position:relative;background:#fff;border-radius:28px;padding:clamp(22px,2.6vw,36px);box-shadow:0 30px 80px -30px rgba(11,21,51,.25),0 0 0 1px rgba(11,21,51,.06);opacity:0;transform:translateY(16px);animation:ct-in .8s .3s forwards}
+.card::before{content:'';position:absolute;inset:-1px;border-radius:29px;padding:1px;background:linear-gradient(135deg,var(--blue),var(--cyan) 40%,transparent 60%,var(--violet));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+.ch{display:flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--ink2);margin-bottom:18px;text-transform:uppercase;letter-spacing:.04em}
+.live{width:8px;height:8px;border-radius:50%;background:#1BC47D;box-shadow:0 0 0 0 rgba(27,196,125,.5);animation:ct-pulse 2s infinite}
+@keyframes ct-pulse{70%{box-shadow:0 0 0 8px rgba(27,196,125,0)}100%{box-shadow:0 0 0 0 rgba(27,196,125,0)}}
+.alt{font-size:14px;color:var(--ink2);margin-top:4px;border-top:1px solid var(--line);padding-top:14px}.alt a{color:var(--blue)}
+
+.offices{background:var(--ink);color:#C9D0DE;padding:clamp(72px,11vh,120px) 0;border-radius:32px}
+.offices h2{color:#fff}.offices h2 :global(em),.offices h2 :global(.ac>span){color:var(--cyan);font-style:normal}.offices .sup{color:#C9D0DE}
+.og{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vh,44px)}
+.oc{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:20px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.oc:hover{transform:translateY(-4px);border-color:rgba(36,216,255,.45)}
+.mp{position:relative;height:clamp(150px,22vh,210px);border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(7,81,255,.28),transparent 70%),rgba(255,255,255,.03);display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
+.mp svg{width:78%;height:86%}
+.cty{fill:rgba(36,216,255,.12);stroke:var(--cyan);stroke-width:.6;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.oc.in .cty{animation:ct-draw 2.2s calc(var(--i)*.25s) ease forwards}
+@keyframes ct-draw{to{stroke-dashoffset:0}}
+.pt{fill:#fff}.pl{fill:none;stroke:var(--cyan);stroke-width:1;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:ct-ring 2.2s infinite}
+@keyframes ct-ring{0%{transform:scale(1);opacity:1}100%{transform:scale(5);opacity:0}}
+.clk{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(11,21,51,.7);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:5px 11px 5px 8px;font:500 13px var(--mono);color:#fff}
+.clk svg{width:15px;height:15px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round}
+.cn{font:500 12px var(--mono);color:#7F8AA3;text-transform:uppercase;letter-spacing:.05em;display:flex;gap:10px;align-items:center}
+.cn i{font-style:normal;color:var(--cyan);background:rgba(36,216,255,.1);padding:2px 8px;border-radius:99px;text-transform:none;letter-spacing:0}
+.oc h3{color:#fff;font-size:clamp(20px,1.6vw,24px);font-weight:500;margin-top:8px}
+.oc p{font-size:15px;margin-top:6px;flex:1}
+.dir{margin-top:16px;color:var(--cyan);text-decoration:none;font-size:15px}.dir:hover .arr{transform:translateX(4px)}
+.arr{display:inline-block;transition:transform .25s}
+
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:clamp(48px,8vh,80px);padding-bottom:clamp(72px,11vh,120px)}
+.mc{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .3s,transform .3s}
+.mc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--blue),0 18px 40px -20px rgba(7,81,255,.4)}
+.mc:hover .arr{transform:translateX(4px)}
+.mc>span:nth-child(2){flex:1;min-width:0}
+.mc small{display:block;font:500 12px var(--mono);color:var(--ink2);text-transform:uppercase}.mc b{font-weight:500;font-size:15px;display:block;overflow-wrap:anywhere}
+.ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(7,81,255,.1)}
+.ic svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.li{background:rgba(36,216,255,.14)}.ic.li svg{stroke:#0796B3;stroke-width:2.2}
+.ic.cr{background:rgba(153,102,255,.12)}.ic.cr svg{stroke:var(--violet)}
+@media(max-width:1000px){.ct-hero{grid-template-columns:1fr;min-height:0}.og,.more{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.steps li,.card{animation:none;opacity:1;transform:none}.steps::before{animation:none;transform:none}.cty{stroke-dashoffset:0}}
+</style>
+
+<script>
+  const tick = () => document.querySelectorAll<HTMLElement>('.oc[data-tz]').forEach((o) => {
+    o.querySelector('.tm')!.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: o.dataset.tz }).format(new Date());
+  });
+  tick(); setInterval(tick, 20000);
+</script>

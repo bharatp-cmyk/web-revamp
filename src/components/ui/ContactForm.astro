@@ -3,9 +3,11 @@
 // which saves them to the Google Sheet and emails the right person. See apps-script/README.md.
 import site from '../../data/site.json';
 import { url } from '../../scripts/url';
-const { dark = true } = Astro.props;
+const { dark = true, topics = false } = Astro.props;
 ---
 <form class:list={['cf', { dark }]} data-endpoint={site.formEndpoint} data-thanks={url('/thank-you/')} novalidate>
+  {topics && <p class="lbl">What is this about?</p>}
+  {topics && <div class="tp">{site.contactTopics.map((t) => <button type="button" aria-pressed="false">{t}</button>)}</div>}
   <div class="fields">
     <input name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
     <input name="email" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required />
@@ -39,13 +41,14 @@ const { dark = true } = Astro.props;
   document.querySelectorAll<HTMLFormElement>('form.cf').forEach((f) => {
     const started = Date.now();
     const msg = f.querySelector<HTMLElement>('.msg')!;
+    f.querySelectorAll<HTMLButtonElement>('.tp button').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f) as any) as Record<string, string>;
       if (!d.name?.trim()) { msg.textContent = 'Please add your name.'; return; }
       if (!/.+@.+\..+/.test(d.email || '')) { msg.textContent = 'Please add a valid work email.'; return; }
       if (d.website || Date.now() - started < 2500) return; // spam trap
-      const topics: string[] = [];
+      const topics = [...f.querySelectorAll<HTMLButtonElement>('.tp button[aria-pressed=true]')].map((b) => b.textContent!.trim());
       const endpoint = f.dataset.endpoint;
       if (!endpoint) { msg.textContent = 'The form is not connected yet (add formEndpoint in site.json).'; return; }
       msg.textContent = 'Sending…';
