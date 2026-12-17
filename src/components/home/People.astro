@@ -34,10 +34,10 @@ const p = home.people as any;
 /* skills (outer ring) and tools (inner ring) orbit the team */
 .orbit{position:relative;width:100%;height:clamp(280px,calc(100svh - 360px),420px);margin:clamp(10px,2vh,18px) 0 clamp(8px,1.6vh,14px)}
 .rg{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1.5px dashed #CDBDF7}
-.r1{width:50%;height:56%}.r2{width:84%;height:86%;border-style:solid;border-color:#E6DCFB}
+.r1{width:var(--tr,52%);aspect-ratio:1;height:auto}.r2{width:84%;height:86%;border-style:solid;border-color:#E6DCFB}
 .core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:96px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:0 20px 40px -22px rgba(122,69,240,.6);z-index:4}
 .core b{font-weight:500;font-size:13px}
-.tool{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #E3DAFB,0 8px 16px -12px rgba(11,21,51,.5);display:grid;place-items:center;padding:7px;will-change:transform;z-index:2}
+.tool{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #E3DAFB,0 8px 16px -12px rgba(11,21,51,.5);display:grid;place-items:center;padding:6px;will-change:transform;z-index:2}
 .tool img{max-width:100%;max-height:100%;object-fit:contain}
 .sat{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 0 0 1px #E3DAFB,0 10px 20px -16px rgba(11,21,51,.5);white-space:nowrap;will-change:transform;z-index:3}
 .sat em{font-style:normal;font-size:12.5px;font-weight:500}
@@ -70,7 +70,7 @@ const p = home.people as any;
       const x = Math.max(0, Math.min(W - w, cx + Math.cos(a) * (W / 2 - w / 2) - w / 2)), y = Math.max(0, Math.min(H - h, cy + Math.sin(a) * (H / 2 - h / 2) - h / 2));
       s.style.transform = `translate(${x}px,${y}px)`;
     });
-    tools.forEach((s, i) => { const a = -t * .09 + i / tools.length * Math.PI * 2; s.style.transform = `translate(${cx + Math.cos(a) * W * .25 - s.offsetWidth / 2}px,${cy + Math.sin(a) * H * .28 - s.offsetHeight / 2}px)`; });
+    const r = Math.min(H * .27, W * .17); orbit.style.setProperty('--tr', (r * 2) + 'px'); tools.forEach((s, i) => { const a = -t * .09 + i / tools.length * Math.PI * 2; s.style.transform = `translate(${cx + Math.cos(a) * r - s.offsetWidth / 2}px,${cy + Math.sin(a) * r - s.offsetHeight / 2}px)`; });
     if (!RM) requestAnimationFrame(place);
   };
   requestAnimationFrame(place);

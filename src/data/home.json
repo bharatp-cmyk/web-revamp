@@ -596,13 +596,13 @@
     "stats": [
       {
         "value": 2009,
-        "label": "Founded in Bengaluru",
+        "label": "From a first look at your data to apps in everyday use.",
         "icon": "insight"
       },
       {
         "value": 100,
         "prefix": "~",
-        "label": "Specialists",
+        "label": "Engineers, data scientists and designers, delivering from Bengaluru.",
         "icon": "people"
       },
       {
@@ -612,7 +612,7 @@
       },
       {
         "value": 4,
-        "label": "Sectors we build for",
+        "label": "Banking, Manufacturing, Retail and Public Programmes.",
         "icon": "connect"
       }
     ],

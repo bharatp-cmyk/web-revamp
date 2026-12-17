@@ -5,6 +5,9 @@
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
 import Icon from '../ui/Icon.astro';
+import maps from '../../data/maps.json';
+const M = maps as any;
+const [bx, by] = M.ind.city, [ux, uy] = M.usa.city, [ax, ay] = M.aus.city;
 const g = home.glance as any;
 const m = (home.about as any).meaning;
 const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
@@ -38,18 +41,21 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
       <article class="b map fade">
         <span class="k">Where we are</span>
         <div class="row"><b class="num"><span class="cnt" data-to={st.public.value}>{st.public.value}</span></b><p>{st.public.label}</p></div>
-        <svg class="arcs" viewBox="60 30 520 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <path id="a1" d="M380 120 Q260 20 120 90" /><path id="a2" d="M380 120 Q470 120 520 170" />
-          <circle r="4" class="mv"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#a1" /></animateMotion></circle>
-          <circle r="4" class="mv"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1s"><mpath href="#a2" /></animateMotion></circle>
-          {[[120, 90, 'Aurora, USA'], [380, 120, 'Bengaluru, India'], [520, 170, 'Epping, Australia']].map(([x, y, t]) => <g transform={`translate(${x} ${y})`}><circle r="18" class="pl" /><circle r="8" class="pin" /><text y="-22" class="ct">{t}</text></g>)}
+        <svg class="arcs" viewBox="0 10 600 195" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="land usa" d={M.usa.d} /><path class="land ind" d={M.ind.d} /><path class="land aus" d={M.aus.d} />
+          <path id="a1" class="rt" d={`M${bx} ${by} Q${(bx + ux) / 2} ${Math.min(by, uy) - 70} ${ux} ${uy}`} />
+          <path id="a2" class="rt" d={`M${bx} ${by} Q${(bx + ax) / 2} ${Math.min(by, ay) - 60} ${ax} ${ay}`} />
+          <circle r="5" class="mv"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#a1" /></animateMotion></circle>
+          <circle r="5" class="mv"><animateMotion dur="3s" repeatCount="indefinite" begin="1.5s"><mpath href="#a2" /></animateMotion></circle>
+          {[[ux, uy, 'Aurora, USA'], [bx, by, 'Bengaluru, India'], [ax, ay, 'Epping, Australia']].map(([x, y, t]) => <g transform={`translate(${x} ${y})`}><circle r="12" class="pl" /><circle r="5" class="pin" /><text y="24" class="ct">{t}</text></g>)}
         </svg>
         
       </article>
       <article class="b sec4 fade">
-        <span class="k">We build for</span>
-        <div class="row"><b class="num"><span class="cnt" data-to={st.connect.value}>{st.connect.value}</span></b><p>{st.connect.label}</p></div>
-        <div class="ics">{['bank', 'factory', 'retail', 'public'].map((n) => <span><Icon name={n} size={40} /></span>)}</div>
+        <span class="k">Sectors</span>
+        <b class="num"><span class="cnt" data-to={st.connect.value}>{st.connect.value}</span></b>
+        <p>{st.connect.label}</p>
+        <div class="ics">{['bank', 'factory', 'retail', 'public'].map((n) => <span><Icon name={n} size={28} /></span>)}</div>
       </article>
     </div>
     <a class="more fade" href={url(g.link.href)}>{g.link.label} <span class="arr">→</span></a>
@@ -57,17 +63,18 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 </section>
 
 <style>
-.gl{position:relative;z-index:1;background:radial-gradient(120% 80% at 85% 0%,#1B2A6B 0%,#0B1533 55%);color:#fff;padding:clamp(72px,11vh,110px) 0 clamp(48px,8vh,80px)}
-.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(22px,4vh,36px)}
+.gl{position:relative;z-index:1;background:radial-gradient(120% 80% at 85% 0%,#1B2A6B 0%,#0B1533 55%);color:#fff;min-height:100svh;display:flex;align-items:center;padding:clamp(80px,10vh,96px) 0 clamp(28px,4vh,44px)}
+.gl>.w{width:100%}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(16px,3vh,28px)}
 .gl h2{color:#fff}.gl h2 :global(em),.gl h2 :global(.ac>span){color:var(--cyan)}
 .gl .sup{color:#B9C3DD;margin:0}
 .bento{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr;grid-template-rows:auto auto;gap:14px}
-.b{position:relative;overflow:hidden;border-radius:24px;padding:22px 24px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;min-height:clamp(170px,24vh,220px)}
+.b{position:relative;overflow:hidden;border-radius:22px;padding:clamp(14px,2.2vh,22px) 22px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;min-height:0}
 .k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8FA0C8}
 .b p{margin:0;color:#C9D0DE;font-size:15px}
-.num{font-size:clamp(44px,4.6vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#fff,#9FE9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-size:clamp(38px,min(4vw,7vh),64px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#fff,#9FE9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .name{grid-row:span 2;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end}
-.name b{font-size:clamp(44px,4.6vw,72px);letter-spacing:.06em;font-weight:600}
+.name b{font-size:clamp(40px,min(4.2vw,8vh),68px);letter-spacing:.06em;font-weight:600}
 .name .say{font:13px var(--mono);color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}
 .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 65%);animation:gl-pulse 5s ease-in-out infinite alternate}
 @keyframes gl-pulse{to{transform:scale(1.25) translate(-20px,20px)}}
@@ -81,10 +88,15 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .faces span{width:40px;height:40px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;background:#24D8FF;color:#0B1533;font-weight:700;border:2px solid #0B1533}
 .map{grid-column:span 3}
 .row{display:flex;align-items:baseline;gap:14px}.row p{max-width:22ch}
-.arcs{width:100%;flex:1;min-height:110px;max-height:170px;margin-top:4px}
-.arcs path{fill:none;stroke:rgba(36,216,255,.6);stroke-width:2.5;stroke-dasharray:4 6;animation:gl-dash 1.4s linear infinite}
+.arcs{width:100%;flex:1;min-height:120px;max-height:min(230px,26vh);margin-top:2px}
 @keyframes gl-dash{to{stroke-dashoffset:-20}}
-.ct{fill:#C9D0DE;font:500 15px var(--font);text-anchor:middle}
+
+.land{stroke:rgba(36,216,255,.55);stroke-width:1.2;fill:rgba(36,216,255,.08)}
+.usa{animation:gl-hit 3s infinite}.aus{animation:gl-hit 3s infinite 1.5s}.ind{animation:gl-send 1.5s infinite}
+@keyframes gl-hit{0%,86%{fill:rgba(36,216,255,.08);filter:none}94%{fill:rgba(36,216,255,.45);filter:drop-shadow(0 0 10px rgba(36,216,255,.9))}100%{fill:rgba(36,216,255,.08)}}
+@keyframes gl-send{0%{fill:rgba(153,102,255,.4);filter:drop-shadow(0 0 8px rgba(153,102,255,.8))}40%,100%{fill:rgba(36,216,255,.1);filter:none}}
+.rt{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-dasharray:3 6}
+.ct{fill:#E3E9F7;font:500 13px var(--font);text-anchor:middle;paint-order:stroke;stroke:#0E1A45;stroke-width:4px}
 .mv{fill:#fff;filter:drop-shadow(0 0 6px #24D8FF)}
 .pl{fill:rgba(36,216,255,.15);animation:gl-ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.pin{fill:#24D8FF}
 @keyframes gl-ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
@@ -92,10 +104,11 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .cities li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px;vertical-align:middle}
 .sec4{grid-column:4;grid-row:1}
 .name{grid-column:1;grid-row:1 / span 2}.year{grid-column:2;grid-row:1}.team{grid-column:3;grid-row:1}.map{grid-column:2 / span 3;grid-row:2}
-.ics{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:10px}
-.ics span{aspect-ratio:1;border-radius:14px;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.ics{margin-top:auto;display:flex;gap:8px;padding-top:10px}
+.ics span{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .4s var(--ease)}
 .ics span:hover{transform:translateY(-4px)}
-.more{display:inline-flex;gap:8px;margin-top:clamp(18px,3vh,28px);color:var(--cyan);font-weight:500;text-decoration:none}
+.more{display:inline-flex;gap:8px;margin-top:clamp(12px,2vh,20px);color:var(--cyan);font-weight:500;text-decoration:none}
+@media(max-height:800px) and (min-width:761px){.tl{display:none}.b p{font-size:14px}.arcs{min-height:100px;max-height:20vh}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
 @media(max-width:1100px){.bento{grid-template-columns:1fr 1fr}.name,.year,.team,.sec4,.map{grid-column:auto;grid-row:auto}.name,.map{grid-column:span 2}}
 @media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}}
 </style>
