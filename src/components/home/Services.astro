@@ -18,20 +18,20 @@ const s = home.services;
           </button>
         ))}
       </div>
-      <div class="cta fade"><a class="btn mag" href={url(s.cta.href)}>{s.cta.label} <span class="arr">→</span></a><a class="tl" href={url(s.link.href)}>{s.link.label} <span class="arr">→</span></a></div>
+      <div class="cta fade"><a class="btn mag" href={url(s.cta.href)}>{s.cta.label} <span class="arr">→</span></a></div>
     </div>
     <div class="stage">
       {s.items.map((it, i) => (
         <div class:list={['pane', { on: i === 0 }]} role="tabpanel" data-i={i}>
           <div class={`demo d${i}`} aria-hidden="true">
             {i === 0 && (
-              <svg viewBox="0 0 320 240">
-                {[1, 2, 3, 4, 5].map((r) => <polygon class="ring" points={Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${108 + Math.cos(a) * r * 18},${120 + Math.sin(a) * r * 18}`; }).join(' ')} />)}
-                {Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <line class="spk" x1="108" y1="120" x2={108 + Math.cos(a) * 90} y2={120 + Math.sin(a) * 90} />; })}
-                <polygon class="now" points={[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${108 + Math.cos(a) * v * 18},${120 + Math.sin(a) * v * 18}`; }).join(' ')} />
-                <polygon class="tgt" points={[4, 4, 5, 3, 4, 3, 4, 4].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${108 + Math.cos(a) * v * 18},${120 + Math.sin(a) * v * 18}`; }).join(' ')} />
-                {[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <circle class="pt" style={`animation-delay:${k * .15}s`} cx={108 + Math.cos(a) * v * 18} cy={120 + Math.sin(a) * v * 18} r="4" />; })}
-                <g class="gauge" transform="translate(256 140)">
+              <svg viewBox="0 0 420 240">
+                {[1, 2, 3, 4, 5].map((r) => <polygon class="ring" points={Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${122 + Math.cos(a) * r * 18},${120 + Math.sin(a) * r * 18}`; }).join(' ')} />)}
+                {Array.from({ length: 8 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <line class="spk" x1="122" y1="120" x2={122 + Math.cos(a) * 90} y2={120 + Math.sin(a) * 90} />; })}
+                <polygon class="now" points={[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${122 + Math.cos(a) * v * 18},${120 + Math.sin(a) * v * 18}`; }).join(' ')} />
+                <polygon class="tgt" points={[4, 4, 5, 3, 4, 3, 4, 4].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return `${122 + Math.cos(a) * v * 18},${120 + Math.sin(a) * v * 18}`; }).join(' ')} />
+                {[3, 2, 4, 2, 3, 1, 2, 3].map((v, k) => { const a = -Math.PI / 2 + k * Math.PI / 4; return <circle class="pt" style={`animation-delay:${k * .15}s`} cx={122 + Math.cos(a) * v * 18} cy={120 + Math.sin(a) * v * 18} r="4" />; })}
+                <g class="gauge" transform="translate(318 140)">
                   {[0, 1, 2, 3, 4].map((k) => { const a0 = Math.PI + k * Math.PI / 5 + .04, a1 = Math.PI + (k + 1) * Math.PI / 5 - .04, r = 46; return <path class={`seg s${k}`} d={`M${Math.cos(a0) * r} ${Math.sin(a0) * r} A${r} ${r} 0 0 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r}`} />; })}
                   <g class="ndl"><path d="M-3 0 L0 -40 L3 0 Z" /><circle r="6" /></g>
                   <text y="30" class="lvl">Level 3</text>
@@ -81,6 +81,7 @@ const s = home.services;
           <div class="info">
             <h3>{it.name}</h3><p>{it.text}</p>
             <ul>{it.points.map((pt) => <li>{pt}</li>)}</ul>
+            <a class="tl more" href={url(it.more)}>More on {it.name} <span class="arr">→</span></a>
           </div>
         </div>
       ))}
@@ -100,7 +101,7 @@ const s = home.services;
 .stage{position:relative;display:grid}
 .pane{grid-area:1/1;display:grid;gap:16px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s}
 .pane.on{opacity:1;visibility:visible;transform:none}
-.demo{position:relative;height:clamp(240px,40vh,340px);border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(7,81,255,.45);overflow:hidden;padding:14px}
+.demo{position:relative;height:clamp(270px,46vh,390px);border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(7,81,255,.45);overflow:hidden;padding:14px}
 .demo>svg{width:100%;height:100%}
 .ill{position:absolute;right:14px;bottom:10px;font:11px var(--mono);color:var(--ink3)}
 .info{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -109,7 +110,7 @@ const s = home.services;
 .info li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg);flex:none}
 /* d0 scorecard */
 .ring{fill:none;stroke:#E3E8F2}.spk{stroke:#E3E8F2}
-.now{fill:rgba(7,81,255,.16);stroke:#0751FF;stroke-width:2;transform-origin:108px 120px;animation:sv-grow 6s var(--ease) infinite}
+.now{fill:rgba(7,81,255,.16);stroke:#0751FF;stroke-width:2;transform-origin:122px 120px;animation:sv-grow 6s var(--ease) infinite}
 .tgt{fill:none;stroke:#8A5CF6;stroke-width:2;stroke-dasharray:5 5;opacity:0;animation:sv-tgt 6s infinite}
 .pt{fill:#0751FF;transform-box:fill-box;transform-origin:center;animation:sv-pop 6s infinite}
 @keyframes sv-grow{0%{transform:scale(.1)}30%,100%{transform:scale(1)}}@keyframes sv-tgt{0%,40%{opacity:0}55%,100%{opacity:1}}@keyframes sv-pop{0%,25%{transform:scale(0)}35%,100%{transform:scale(1)}}
@@ -168,4 +169,6 @@ const s = home.services;
 .lvl{font:600 13px var(--font);fill:#0B1533;text-anchor:middle;opacity:0;animation:sv-lvl 6s infinite}@keyframes sv-lvl{0%,46%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
 .phone{height:calc(100% - 4px)!important;width:auto!important;aspect-ratio:9/16}
 .ap{grid-template-columns:auto 1fr!important;height:100%;overflow:hidden}
+.info .more{grid-column:1/-1;margin-top:2px}
+.ai{padding-bottom:6px}
 </style>

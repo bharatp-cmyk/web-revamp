@@ -8,7 +8,7 @@ const s = home.sectors;
 ---
 <section class="sec fit" id="solutions" data-rail="Sectors">
   <div class="w">
-    <div class="hrow"><h2 class="rv" set:html={acc(s.title)} /><p class="sup fade" set:html={acc(s.support)} /></div>
+    <div class="hrow mid"><h2 class="rv" set:html={acc(s.title)} /><p class="sup fade" set:html={acc(s.support)} /></div>
     <div class="split fade" id="split">
       <div class="side ent"><svg id="entSvg" viewBox="0 0 1040 560" preserveAspectRatio="xMidYMid slice"></svg>
         <div class="tx"><span class="hd"><Icon name="bank" size={40} /><span class="tag">{s.enterprise.label}</span></span><h3>{s.enterprise.title}</h3><p>{s.enterprise.text}</p>
@@ -23,6 +23,8 @@ const s = home.sectors;
 
 <style>
 #solutions{background:#fff}
+.hrow.mid{align-items:center}
+.hrow.mid :global(.sup){margin:0}
 .split{position:relative;height:clamp(380px,calc(100svh - 300px),600px);border-radius:24px;overflow:hidden;user-select:none;touch-action:pan-y}
 .side{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(18px,2.6vw,32px)}
 .side svg{position:absolute;inset:0;width:100%;height:100%}

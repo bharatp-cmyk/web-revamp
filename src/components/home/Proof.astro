@@ -22,7 +22,7 @@ const cards = p.featured.map((f: any) => ({ ...f, c: all.find((x) => x.id === f.
       {cards.map((f: any) => (
         <a class="card big" href={url(`/case-studies/${f.c.id}/`)}>
           <div class="vis">{f.c.data.cover ? <img src={url(f.c.data.cover)} alt="" loading="lazy" /> : <CaseVisual type={f.c.data.visual} />}</div>
-          <div class="bd"><span class="tag">{f.category}</span><h3>{f.title}</h3><p>{f.text}</p></div>
+          <div class="bd"><span class="tag">{f.category}</span><h3>{f.title}</h3><p>{f.text}</p><span class="rm">Read the case study <span class="arr">→</span></span></div>
         </a>
       ))}
       <a class="card more" href={url(p.more.href)}>
@@ -52,6 +52,7 @@ const cards = p.featured.map((f: any) => ({ ...f, c: all.find((x) => x.id === f.
 .mt span{font-size:13.5px;line-height:1.3;color:var(--ink);font-weight:500;flex:1 1 140px}
 .bd h3{font-size:clamp(19px,1.5vw,22px);line-height:1.22;letter-spacing:-.02em;margin:8px 0 8px}
 .bd p{font-size:14px;line-height:1.5;color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rm{margin-top:auto;padding-top:12px;font-weight:500;font-size:15px;color:var(--blue)}
 .more{background:#0B1533;color:#fff;box-shadow:none}
 .more .mi{flex:0 0 46%;display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:24px;background:radial-gradient(circle at 30% 30%,rgba(36,216,255,.3),transparent 60%),#13235A}
 .more .bd{justify-content:flex-end;gap:6px}.more h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.03em}.more p{color:#C9D0DE}

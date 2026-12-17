@@ -22,7 +22,7 @@ const icons = ['team', 'outcome', 'cobuild'];
             <p>{it.text}</p>
             {it.chips && <ul class="chips">{it.chips.map((c: string) => <li><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" /></svg>{c}</li>)}</ul>}
             {it.steps && <ol class="stp">{it.steps.map((st: string[]) => <li><b>{st[0]}</b><span>{st[1]}</span></li>)}</ol>}
-            <a class="tl" href={url(`/services/#${it.id === 'our-method' ? 'method' : it.id}`)}>{it.id === 'our-method' ? 'How we work' : `More on ${it.name.toLowerCase()}`} <span class="arr">→</span></a>
+            {it.id !== 'our-method' && <a class="tl" href={url(`/services/#${it.id}`)}>More on {it.name} <span class="arr">→</span></a>}
           </div>
           {i === 0 && (
             <div class="scene s0" aria-hidden="true">
@@ -58,9 +58,17 @@ const icons = ['team', 'outcome', 'cobuild'];
           )}
           {i === 2 && (
             <div class="scene s2" aria-hidden="true">
-              <svg class="lp" viewBox="0 0 300 220"><ellipse cx="150" cy="110" rx="118" ry="82" class="lpr" /><ellipse cx="150" cy="110" rx="118" ry="82" class="lpd" /></svg>
-              {it.steps.map((st: string[], k: number) => <div class={`nd n${k}`}><b>{k + 1}</b><span>{st[0]}</span></div>)}
-              <div class="ctr"><Icon name="cobuild" size={58} /></div>
+              <svg class="cyc" viewBox="0 0 360 300">
+                <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#24D8FF" /><stop offset="1" stop-color="#9966FF" /></linearGradient></defs>
+                <circle cx="180" cy="150" r="104" class="trk" />
+                <g class="spin"><circle cx="180" cy="150" r="104" class="arc" /><circle cx="180" cy="46" r="7" class="dot" /></g>
+                {[0, 1, 2, 3].map((k) => { const a = -Math.PI / 2 + k * Math.PI / 2, x = 180 + Math.cos(a) * 104, y = 150 + Math.sin(a) * 104; return (
+                  <g class={`st st${k}`} transform={`translate(${x} ${y})`}><circle r="30" class="nb" /><circle r="30" class="nr" /><text y="6" class="num">{k + 1}</text></g>
+                ); })}
+                <circle cx="180" cy="150" r="46" class="hubc" />
+                <g class="rnd"><text x="180" y="146" class="rl">Round</text><text x="180" y="170" class="rn r1">1</text><text x="180" y="170" class="rn r2">2</text><text x="180" y="170" class="rn r3">3</text></g>
+              </svg>
+              {it.steps.map((st: string[], k: number) => <span class={`lb l${k}`}>{st[0]}</span>)}
             </div>
           )}
         </article>
@@ -79,16 +87,16 @@ const icons = ['team', 'outcome', 'cobuild'];
 .stage{position:relative;flex:1;width:100%;min-height:0}
 .card{position:absolute;inset:0 var(--gutter);bottom:auto;height:min(100%,600px);border-radius:26px;padding:clamp(22px,3vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;transform-origin:50% 0;will-change:transform}
 .k0{background:#fff;box-shadow:0 0 0 1px #E3DAFB,0 30px 60px -40px rgba(11,21,51,.4)}
-.k1{background:#0B1533;color:#fff;transform:translateY(105vh)}
+.k1{background:linear-gradient(150deg,#5B2FD6,#3A1FA0);color:#fff;transform:translateY(105vh)}
 .nm{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);letter-spacing:.03em;text-transform:uppercase;color:#7A45F0}
-.k1 .nm{color:var(--cyan)}
+.k1 .nm{color:#D9CCFF}
 .card h3{font-size:clamp(28px,3.1vw,48px);letter-spacing:-.035em;line-height:1.02;margin:12px 0 clamp(10px,2vh,16px)}
-.card p{font-size:clamp(15px,1.15vw,17px);color:var(--ink2);margin:0}.k1 p{color:#C9D0DE}
+.card p{font-size:clamp(15px,1.15vw,17px);color:var(--ink2);margin:0}.k1 p{color:#E4DCFF}
 .chips{list-style:none;padding:0;margin:clamp(14px,2.4vh,22px) 0;display:grid;gap:8px}
 .chips li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
 .chips svg{width:20px;height:20px;flex:none;border-radius:50%;background:#EDE5FF;padding:2px}.k1 .chips svg{background:rgba(36,216,255,.16)}
 .chips path,.done path{fill:none;stroke:#7A45F0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.k1 .chips path{stroke:var(--cyan)}
-.k1 .tl{color:var(--cyan)}
+.k1 .tl{color:#fff}
 /* scenes */
 .scene{position:relative;height:100%;max-height:440px;min-height:260px;border-radius:20px;padding:clamp(14px,2vw,22px);overflow:hidden;display:flex;flex-direction:column;gap:12px}
 .ill{position:absolute;right:14px;bottom:10px;font:11px var(--mono);color:var(--ink3)}
@@ -111,7 +119,7 @@ const icons = ['team', 'outcome', 'cobuild'];
 @keyframes md-mv1{0%,25%{transform:translateX(0)}35%,55%{transform:translateX(calc(100% + 14px))}65%,100%{transform:translateX(calc(200% + 28px))}}
 @keyframes md-mv2{0%,45%{transform:translateX(calc(100% + 14px))}58%,100%{transform:translateX(calc(200% + 28px))}}
 @keyframes md-mv3{0%,55%{transform:translateX(0)}68%,100%{transform:translateX(calc(100% + 14px))}}
-.s1{background:linear-gradient(160deg,#13235A,#0B1533);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.s1{background:rgba(11,21,51,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .s1 .ill{color:#6F7FA8}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;font-weight:500;color:#8FA0C8}
 .steps li{display:flex;align-items:center;gap:8px}.steps li::before{content:"";width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor;flex:none}
@@ -145,20 +153,32 @@ const icons = ['team', 'outcome', 'cobuild'];
 .kpi.q2{display:grid;place-items:center}.kpi.q2 em{width:36px;height:36px;border-radius:50%;background:conic-gradient(#8A5CF6 0 72%,#E3DAFB 0)}
 .lv{width:10px;height:10px;padding:0!important;border-radius:50%}
 
-.k2{background:linear-gradient(150deg,#5B2FD6,#3A1FA0);color:#fff;transform:translateY(105vh)}
-.k2 .nm{color:#D9CCFF}.k2 p{color:#E4DCFF}.k2 .tl{color:#fff}
+.k2{background:#0B1533;color:#fff;transform:translateY(105vh)}
+.k2 .nm{color:var(--cyan)}.k2 p{color:#C9D0DE}
 .stp{list-style:none;margin:clamp(12px,2vh,20px) 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;counter-reset:s}
-.stp li{counter-increment:s;display:grid;gap:2px;padding-left:30px;position:relative;font-size:14px;color:#E4DCFF}
+.stp li{counter-increment:s;display:grid;gap:2px;padding-left:30px;position:relative;font-size:14px;color:#C9D0DE}
 .stp li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font:600 12px var(--font);color:#fff}
 .stp b{font-weight:600;color:#fff;font-size:15px}
-.s2{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:block}
-.lp{position:absolute;inset:8%;width:84%;height:84%}
-.lpr{fill:none;stroke:rgba(255,255,255,.18);stroke-width:10}
-.lpd{fill:none;stroke:#24D8FF;stroke-width:4;stroke-linecap:round;stroke-dasharray:60 560;animation:md-run 6s linear infinite}
-@keyframes md-run{to{stroke-dashoffset:-620}}
-.nd{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:#0B1533;border-radius:99px;padding:6px 14px 6px 6px;font-weight:600;font-size:14px;box-shadow:0 12px 26px -14px rgba(0,0,0,.5);animation:md-hl 6s infinite}
-.nd b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#EDE5FF;color:#5B2FD6;font-size:13px}
-.n0{left:50%;top:6%;translate:-50% 0}.n1{right:3%;top:50%;translate:0 -50%;animation-delay:1.5s}.n2{left:50%;bottom:6%;translate:-50% 0;animation-delay:3s}.n3{left:3%;top:50%;translate:0 -50%;animation-delay:4.5s}
-@keyframes md-hl{0%,22%{box-shadow:0 0 0 3px #24D8FF,0 12px 26px -14px rgba(0,0,0,.5)}26%,100%{box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}}
-.ctr{position:absolute;left:50%;top:50%;translate:-50% -50%;width:96px;height:96px;border-radius:50%;background:#fff;display:grid;place-items:center}
+
+.s2{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:block;padding:0}
+.cyc{position:absolute;inset:6% 12%;width:76%;height:88%}
+.trk{fill:none;stroke:rgba(255,255,255,.1);stroke-width:14}
+.spin{transform-origin:180px 150px;animation:md-spin 8s linear infinite}
+.arc{fill:none;stroke:url(#cg);stroke-width:14;stroke-linecap:round;stroke-dasharray:120 534;stroke-dashoffset:120;transform:rotate(-90deg);transform-origin:180px 150px}
+.dot{fill:#fff;filter:drop-shadow(0 0 6px #24D8FF)}
+@keyframes md-spin{to{transform:rotate(360deg)}}
+.nb{fill:#13235A;stroke:rgba(255,255,255,.2);stroke-width:2}
+.nr{fill:none;stroke:#24D8FF;stroke-width:3;opacity:0;animation:md-lit 8s infinite}
+.num{fill:#fff;font:600 18px var(--font);text-anchor:middle}
+.st1 .nr{animation-delay:2s}.st2 .nr{animation-delay:4s}.st3 .nr{animation-delay:6s}
+.st0 .nb,.st1 .nb,.st2 .nb,.st3 .nb{animation:md-fill 8s infinite}.st1 .nb{animation-delay:2s}.st2 .nb{animation-delay:4s}.st3 .nb{animation-delay:6s}
+@keyframes md-lit{0%,2%{opacity:1}20%,100%{opacity:0}}
+@keyframes md-fill{0%,2%{fill:#0751FF}20%,100%{fill:#13235A}}
+.hubc{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.14)}
+.rl{fill:#8FA0C8;font:500 11px var(--mono);text-anchor:middle;letter-spacing:.08em;text-transform:uppercase}
+.rn{fill:#fff;font:600 26px var(--font);text-anchor:middle;opacity:0}
+.r1{animation:md-r1 24s infinite}.r2{animation:md-r2 24s infinite}.r3{animation:md-r3 24s infinite}
+@keyframes md-r1{0%,32%{opacity:1}34%,100%{opacity:0}}@keyframes md-r2{0%,32%{opacity:0}34%,66%{opacity:1}68%,100%{opacity:0}}@keyframes md-r3{0%,66%{opacity:0}68%,98%{opacity:1}100%{opacity:0}}
+.lb{position:absolute;font:600 13px var(--font);color:#fff;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.l0{left:50%;top:1%;translate:-50% 0}.l1{right:3%;top:50%;translate:0 -50%}.l2{left:50%;bottom:1%;translate:-50% 0}.l3{left:3%;top:50%;translate:0 -50%}
 </style>

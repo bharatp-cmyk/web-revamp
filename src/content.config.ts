@@ -36,7 +36,7 @@ export const collections = {
   insights: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
     schema: z.object({
-      title: z.string(), category: z.enum(['AI', 'Public programmes', 'Corporate and people']),
+      title: z.string(), category: z.enum(['AI', 'Data', 'Payments', 'Public programmes', 'Corporate and people']),
       author: z.string(), date: z.coerce.date(), summary: z.string(), readMinutes: z.number().default(5), draft: z.boolean().default(false),
       image: z.string().default(''), takeaways: z.array(z.string()).default([]),
     }),

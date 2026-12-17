@@ -12,14 +12,11 @@ const p = home.people as any;
     <div class="lft">
       <h2 class="rv" set:html={acc(p.title)} />
       <p class="sup fade">{p.support}</p>
-      <div class="orbit fade" id="orbit" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 100 56" preserveAspectRatio="none"><ellipse cx="50" cy="28" rx="41" ry="21" /></svg>
-        <div class="core"><Icon name="people" size={56} /><b>One team</b></div>
-        {p.skills.map((c: any) => <span class="sat"><Icon name={c.icon} size={40} /><em>{c.name}</em></span>)}
-      </div>
-      <div class="tools fade">
-        <span>Tools we use every day</span>
-        <ul>{p.tools.map((t: any) => <li title={t.name}><img src={url(t.logo)} alt={t.name} loading="lazy" /></li>)}</ul>
+      <div class="orbit fade" id="orbit" aria-label={`Skills and tools: ${p.skills.map((c: any) => c.name).join(', ')}; ${p.tools.map((t: any) => t.name).join(', ')}`}>
+        <i class="rg r1"></i><i class="rg r2"></i>
+        <div class="core"><Icon name="people" size={54} /><b>One Team</b></div>
+        {p.tools.map((t: any) => <span class="tool" title={t.name}><img src={url(t.logo)} alt="" loading="lazy" /></span>)}
+        {p.skills.map((c: any) => <span class="sat"><Icon name={c.icon} size={36} /><em>{c.name}</em></span>)}
       </div>
       <a class="tl fade" href={url(p.link.href)}>{p.link.label} <span class="arr">→</span></a>
     </div>
@@ -32,44 +29,47 @@ const p = home.people as any;
 </section>
 
 <style>
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center}
 .sup{margin:12px 0 0;max-width:54ch}
-/* skills orbit: landscape oval so every label has room */
-.orbit{position:relative;width:100%;height:clamp(180px,27vh,250px);margin:clamp(10px,2vh,18px) 0}
-.ring{position:absolute;inset:0;width:100%;height:100%}
-.ring ellipse{fill:none;stroke:#CDBDF7;stroke-width:.35;stroke-dasharray:1.2 1.2}
-.core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:104px;height:104px;border-radius:50%;background:#fff;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:0 20px 40px -22px rgba(122,69,240,.6);z-index:2}
+/* skills (outer ring) and tools (inner ring) orbit the team */
+.orbit{position:relative;width:min(100%,calc(100svh - 330px));aspect-ratio:1;margin:clamp(6px,1.6vh,14px) auto clamp(8px,1.6vh,14px);min-width:300px}
+.rg{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1.5px dashed #CDBDF7}
+.r1{width:56%;height:56%}.r2{width:92%;height:92%;border-style:solid;border-color:#E6DCFB}
+.core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:27%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:0 20px 40px -22px rgba(122,69,240,.6);z-index:4}
 .core b{font-weight:500;font-size:13px}
-.sat{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 0 0 1px #E3DAFB,0 10px 20px -16px rgba(11,21,51,.5);white-space:nowrap;will-change:transform;z-index:1}
+.tool{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #E3DAFB,0 8px 16px -12px rgba(11,21,51,.5);display:grid;place-items:center;padding:7px;will-change:transform;z-index:2}
+.tool img{max-width:100%;max-height:100%;object-fit:contain}
+.sat{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 0 0 1px #E3DAFB,0 10px 20px -16px rgba(11,21,51,.5);white-space:nowrap;will-change:transform;z-index:3}
 .sat em{font-style:normal;font-size:13px;font-weight:500}
-.tools span{font:500 12px var(--mono);color:var(--ink3)}
-.tools ul{list-style:none;margin:8px 0 clamp(12px,2.4vh,20px);padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.tools li{width:58px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #E3DAFB;display:grid;place-items:center;padding:8px;transition:transform .3s var(--ease)}
-.tools li:hover{transform:translateY(-3px)}
-.tools img{max-width:100%;max-height:100%;object-fit:contain}
-/* photo carousel: same card size as before */
-.show{position:relative;aspect-ratio:4/5;width:min(100%,calc((100svh - 180px)*.8));justify-self:center;perspective:1600px;overflow:hidden;border-radius:28px}
+/* photos: tall card matching the photo shape, so faces are not cropped */
+.show{position:relative;height:min(calc(100svh - 150px),760px);aspect-ratio:.58;perspective:1800px;overflow:hidden;border-radius:28px;justify-self:end}
 .ring3{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.7,0,.15,1)}
-.pho{position:absolute;inset:0;margin:0;backface-visibility:hidden;border-radius:28px;overflow:hidden;transition:filter .6s,opacity .6s}
-.pho img{width:100%;height:100%;object-fit:cover;display:block}
+.pho{position:absolute;inset:0;margin:0;backface-visibility:hidden;border-radius:28px;overflow:hidden;transition:filter .6s,opacity .6s;background:#1a1440}
+.pho img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.pho.land img{object-fit:contain}
+.pho.land::before{content:"";position:absolute;inset:-20px;background:var(--bg-img) center/cover;filter:blur(18px) brightness(.7)}
+.pho.land img{position:relative}
 .pho.side{filter:brightness(.55) saturate(.7);opacity:.75}
-.pho.on img{animation:pp-float 4s ease-in-out infinite alternate}
-@keyframes pp-float{from{transform:translateY(-6px) scale(1.03)}to{transform:translateY(6px) scale(1.03)}}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.show{width:min(100%,420px)}}
-@media(max-width:520px){.orbit{height:220px}.sat em{font-size:11px}.sat :global(.ico){--s:30px!important}.core{width:86px;height:86px}}
+.pho.on img{animation:pp-v 4s ease-in-out infinite alternate}
+.pho.on.land img{animation-name:pp-h}
+@keyframes pp-v{from{transform:translateY(-1.5%)}to{transform:translateY(1.5%)}}
+@keyframes pp-h{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.show{height:auto;width:min(100%,400px);justify-self:center}.orbit{width:100%;min-width:0}}
+@media(max-width:520px){.sat em{font-size:11px}.sat :global(.ico){--s:28px!important}.tool{width:32px;height:32px;padding:5px}}
 </style>
 
 <script>
   const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // Skills travel slowly round the oval
-  const orbit = document.getElementById('orbit')!, sats = [...orbit.querySelectorAll<HTMLElement>('.sat')];
+  // Skills travel round the outer ring, tools round the inner ring in the other direction
+  const orbit = document.getElementById('orbit')!, sats = [...orbit.querySelectorAll<HTMLElement>('.sat')], tools = [...orbit.querySelectorAll<HTMLElement>('.tool')];
   const t0 = performance.now();
   const place = (now: number) => {
-    const W = orbit.clientWidth, H = orbit.clientHeight, t = RM ? 0 : (now - t0) / 1000 * .06;
+    const D = orbit.clientWidth, c = D / 2, t = RM ? 0 : (now - t0) / 1000;
     sats.forEach((s, i) => {
-      const a = t + i / sats.length * Math.PI * 2, x = Math.max(0, Math.min(W - s.offsetWidth, W / 2 + Math.cos(a) * W * .41 - s.offsetWidth / 2)), y = H / 2 + Math.sin(a) * H * .38 - s.offsetHeight / 2;
-      s.style.transform = `translate(${x}px,${y}px)`; s.style.zIndex = Math.sin(a) > 0 ? '3' : '1';
+      const a = t * .05 + i / sats.length * Math.PI * 2, x = Math.max(-20, Math.min(D - s.offsetWidth + 20, c + Math.cos(a) * D * .46 - s.offsetWidth / 2)), y = c + Math.sin(a) * D * .46 - s.offsetHeight / 2;
+      s.style.transform = `translate(${x}px,${y}px)`;
     });
+    tools.forEach((s, i) => { const a = -t * .09 + i / tools.length * Math.PI * 2; s.style.transform = `translate(${c + Math.cos(a) * D * .28 - s.offsetWidth / 2}px,${c + Math.sin(a) * D * .28 - s.offsetHeight / 2}px)`; });
     if (!RM) requestAnimationFrame(place);
   };
   requestAnimationFrame(place);
@@ -82,6 +82,8 @@ const p = home.people as any;
     ring.style.transition = 'none'; ring.style.transform = `translateZ(${-R}px) rotateY(${-turn}deg)`;
     requestAnimationFrame(() => ring.style.transition = '');
   };
+  // landscape photos are shown whole on a blurred copy of themselves and drift sideways; portrait ones drift up and down
+  ph.forEach((p) => { const im = p.querySelector('img')!; const chk = () => { if (im.naturalWidth > im.naturalHeight) { p.classList.add('land'); p.style.setProperty('--bg-img', `url(${im.currentSrc || im.src})`); } }; im.complete ? chk() : im.addEventListener('load', chk); });
   const mark = () => ph.forEach((p, i) => { p.classList.toggle('on', i === idx); p.classList.toggle('side', i !== idx); });
   layout(); mark(); addEventListener('resize', layout);
   if (!RM && n > 1) setInterval(() => {

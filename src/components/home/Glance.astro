@@ -1,0 +1,56 @@
+---
+// TIBIL AT A GLANCE (from the deck). Key figures count up when the section comes into view. Text: home.json → "glance".
+import home from '../../data/home.json';
+import { url, acc } from '../../scripts/url';
+import Icon from '../ui/Icon.astro';
+const g = home.glance as any;
+const m = (home.about as any).meaning;
+---
+<section class="sec fit bg-white" id="glance" data-rail="At a glance">
+  <div class="w">
+    <div class="top">
+      <div><h2 class="rv" set:html={acc(g.title)} /><p class="sup fade">{g.support}</p></div>
+      <div class="word fade"><b>{m.word}</b><span>{m.say} · {m.pos}</span><em>{m.def}</em></div>
+    </div>
+    <div class="stats">
+      {g.stats.map((s: any, i: number) => (
+        <div class="st fade" style={`transition-delay:${i * 90}ms`}>
+          <Icon name={s.icon} size={44} />
+          <b><span>{s.prefix || ''}</span><span class="cnt" data-to={s.value}>{s.value}</span></b>
+          <small>{s.label}</small>
+        </div>
+      ))}
+    </div>
+    <div class="places fade">
+      {g.places.map((p: string) => <span><i></i>{p}</span>)}
+      <a class="tl" href={url(g.link.href)}>{g.link.label} <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(24px,5vh,44px)}
+.top .sup{margin:12px 0 0}
+.word{justify-self:end;display:grid;gap:4px;padding:18px 22px;border-radius:20px;background:#EEF4FF;min-width:260px}
+.word b{font-size:30px;letter-spacing:.06em;font-weight:600;color:var(--blue)}.word span{font:12px var(--mono);color:var(--ink3)}.word em{font-style:normal;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.st{border-radius:22px;padding:clamp(18px,2.6vh,26px) 22px;background:linear-gradient(160deg,#F6F9FF,#EEF4FF);box-shadow:0 0 0 1px #DCE6FA;display:grid;gap:10px}
+.st b{font-size:clamp(40px,4.4vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st small{font-size:15px;color:var(--ink2)}
+.places{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:clamp(18px,3.5vh,30px);font-weight:500}
+.places span{display:inline-flex;align-items:center;gap:8px}.places i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(36,216,255,.18)}
+.places .tl{margin-left:auto}
+@media(max-width:900px){.top{grid-template-columns:1fr}.word{justify-self:start}.stats{grid-template-columns:1fr 1fr}.places .tl{margin-left:0}}
+</style>
+
+<script>
+  // Count the figures up once, when they first come into view
+  const els = document.querySelectorAll<HTMLElement>('#glance .cnt');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target as HTMLElement, to = +el.dataset.to!, from = to > 1000 ? to - 40 : 0, t0 = performance.now(), d = 1400;
+    const tick = (now: number) => { const k = Math.min(1, (now - t0) / d), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = String(v); if (k < 1) requestAnimationFrame(tick); };
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) requestAnimationFrame(tick);
+  }), { threshold: .5 });
+  els.forEach((el) => io.observe(el));
+</script>
