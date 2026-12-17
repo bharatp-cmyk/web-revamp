@@ -40,6 +40,15 @@
       "2022": "app",
       "2023": "public",
       "2025": "ai"
+    },
+    "heads": {
+      "2009": "Where It Began",
+      "2013": "Big Data and IBM",
+      "2017": "End to End, and the USA",
+      "2019": "Open by Design",
+      "2022": "Joined by Appzui",
+      "2023": "Into Australia",
+      "2025": "AI as System Change"
     }
   },
   "leaders": {

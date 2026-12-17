@@ -6,8 +6,8 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let VH=innerHeight,VW=innerWidth,SY=scrollY,M={};
 let HB=200;/* loop: bottom of the loop title, measured; the mark sits in the space below it */
-const markW=()=>VW<760?Math.min(VW*.86,720):Math.min(VW*.42,720,Math.max(240,(VH-HB-60)/.479*.9));
-const markY=()=>VW<760?VH*.42:HB+(VH-HB)/2+6;
+const markW=()=>VW<760?Math.min(VW*.86,720):Math.min(VW*.42,720,Math.max(240,(VH-HB-110)/.479*.9));
+const markY=()=>VW<760?VH*.42:HB+(VH-HB-40)/2+6;
 
 /* smooth scroll + in-page menu links */
 let lenis=null;
@@ -81,7 +81,7 @@ function drawLines(){if(!ORDER)return;
   if(VW<760){nodes.forEach((n,i)=>{n.classList.toggle('on',i<=cur);n.classList.toggle('cur',i===cur)});return}
   const mw=markW(),u=mw/234,cx0=VW/2-117*u,cy0=markY()-56*u;let svg='';
   nodes.forEach((n,i)=>{const {d}=ORDER.slots[i],c=ringOf(d),ax=cx0+(c[0]+d[0]*57)*u,ay=cy0+(c[1]+d[1]*57)*u,ex=ax+d[0]*30,ey=ay+d[1]*30;
-    const w=n.offsetWidth,h=n.offsetHeight,left=d[0]<0;let x=left?ex-22-w:ex+22,y=ey-h/2;x=clamp(x,12,VW-w-12);y=clamp(y,HB+8,VH-h-12);
+    const w=n.offsetWidth,h=n.offsetHeight,left=d[0]<0;let x=left?ex-22-w:ex+22,y=ey-h/2;x=clamp(x,12,VW-w-12);y=clamp(y,HB+8,VH-h-40);
     const lx=left?x+w:x,ly=clamp(ey,y+14,y+h-14);const on=i<=cur;
     n.style.transform=`translate(${x}px,${y}px)`;n.classList.toggle('on',on);n.classList.toggle('cur',i===cur);
     svg+=`<path class="${on?'on':''}" d="M${ax} ${ay} L${ex} ${ey} L${lx} ${ly}"/><circle cx="${ax}" cy="${ay}" r="4.5" class="${on?'on':''}"/>`});

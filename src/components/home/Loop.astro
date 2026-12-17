@@ -3,7 +3,7 @@
 // service appears as the light reaches it: top-left, bottom-right, top-right, bottom-left (the loop's own direction).
 // Text: home.json → "loop". Positions: home.js → "loop".
 import home from '../../data/home.json';
-import { acc } from '../../scripts/url';
+import { acc, url } from '../../scripts/url';
 import Icon from '../ui/Icon.astro';
 const l = home.loop;
 ---
@@ -13,7 +13,7 @@ const l = home.loop;
     <div class="hdg w"><h2 class="rv" set:html={acc(l.title)} /></div>
     <div class="nodes">{l.steps.map((s, i) => (
       <div class={`node k${i}`}>
-        <div class="nh"><Icon name={s.icon} size={42} /><div><span class="no">0{i + 1}</span><b>{s.name}</b></div></div>
+        <div class="nh"><Icon name={s.icon} size={42} /><div><span class="no">0{i + 1}</span><b>{s.name}</b></div><a class="go" href={url(s.href)} aria-label={`${s.name}: details`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></div>
         <p>{s.text}</p>
       </div>
     ))}</div>
@@ -21,19 +21,21 @@ const l = home.loop;
 </section>
 
 <style>
-.loop{height:360vh;position:relative;z-index:1}
+.loop{height:360vh;position:relative;z-index:1;margin-bottom:clamp(40px,8vh,96px)}
 .st{position:sticky;top:0;height:100svh;overflow:hidden}
 .hdg{position:absolute;top:max(92px,12vh);left:0;right:0;text-align:center}
 .hdg h2{margin:0 auto;max-width:22ch}
 .node{position:absolute;left:0;top:0;width:250px;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),filter .6s;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:16px;padding:14px 16px;box-shadow:0 0 0 1px var(--line),0 18px 36px -26px rgba(11,21,51,.45)}
 .node.on{opacity:1}
 .node.cur{box-shadow:0 0 0 1.5px var(--blue),0 18px 36px -22px rgba(7,81,255,.55)}
-.nh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.nh{display:flex;align-items:center;gap:12px;margin-bottom:6px}.nh>div{flex:1;min-width:0}
+.go{flex:none;align-self:flex-start;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#EEF4FF;transition:background .3s,transform .3s}.go svg{width:16px;height:16px;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.go:hover{background:var(--blue);transform:translateX(3px)}.go:hover svg{stroke:#fff}.node:not(.on) .go{pointer-events:none}
 .no{display:block;font:500 11px var(--mono);color:var(--blue);letter-spacing:.04em}
 .node b{display:block;font-weight:500;font-size:17px;letter-spacing:-.01em;line-height:1.2}
 .node p{font-size:14px;line-height:1.45;color:var(--ink2);margin:0}
 #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #lines :global(path){fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:3 4;opacity:0;transition:opacity .6s}#lines :global(path.on){opacity:.75}
 #lines :global(circle){fill:#fff;stroke:var(--blue);stroke-width:2.5;opacity:0;transition:opacity .6s}#lines :global(circle.on){opacity:1}
-@media(max-width:760px){.loop{height:300vh}.hdg{top:84px;text-align:left}.hdg h2{margin:0}.nodes{position:absolute;left:14px;right:14px;bottom:3vh;display:grid;grid-template-columns:1fr 1fr;gap:8px}.node{position:static;width:auto;transform:none!important;padding:10px 12px}.nh{gap:8px}.nh :global(.ico){--s:30px!important}.node b{font-size:14px}.node p{font-size:12px}#lines{display:none}}
+@media(max-width:760px){.loop{height:300vh}.hdg{top:84px;text-align:left}.hdg h2{margin:0}.nodes{position:absolute;left:14px;right:14px;bottom:3vh;display:grid;grid-template-columns:1fr 1fr;gap:8px}.node{position:static;width:auto;transform:none!important;padding:10px 12px}.nh{gap:8px}.nh :global(.ico){--s:30px!important}.go{width:26px;height:26px}.go svg{width:13px;height:13px}.node b{font-size:14px}.node p{font-size:12px}#lines{display:none}}
 </style>

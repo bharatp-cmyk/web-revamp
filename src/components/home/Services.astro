@@ -121,12 +121,13 @@ const s = home.services;
 .ok{fill:#3ddc97;transform-box:fill-box;transform-origin:center;animation:sv-okp 1.5s ease-in-out infinite alternate}.tick{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
 @keyframes sv-okp{to{transform:scale(1.15)}}
 /* d2 AI */
-.ai{height:100%;display:grid;grid-template-rows:auto 1fr;gap:10px}
-.fc{background:#F6F8FC;border-radius:14px;padding:8px 12px}.fc small,.top span,.tiles small{font-size:11px;color:var(--ink3)}
+.ai{height:100%;display:grid;grid-template-rows:auto 1fr;gap:10px;padding:clamp(6px,1.2vw,14px);box-sizing:border-box}
+.fc{background:#F6F8FC;border-radius:14px;padding:12px 18px}.fc small,.top span,.tiles small{font-size:11px;color:var(--ink3)}
 .fc svg{width:100%;height:clamp(60px,10vh,90px);display:block}
 .band{fill:rgba(138,92,246,.14)}.hist{fill:none;stroke:#0B1533;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .fut{fill:none;stroke:#8A5CF6;stroke-width:2.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;animation:sv-fut 1.2s linear infinite}@keyframes sv-fut{to{stroke-dashoffset:-22}}
-.rows{display:grid;gap:6px;align-content:center}
+.rows{display:grid;gap:6px;align-content:center;min-height:0;padding:0 4px}
+@media(max-height:820px) and (min-width:761px){.rows .row:nth-child(n+5){display:none}}@media(max-height:700px) and (min-width:761px){.rows .row:nth-child(n+4){display:none}.fc svg{height:52px}}
 .row{display:grid;grid-template-columns:96px 1fr 28px auto;gap:10px;align-items:center;font-size:12.5px;padding:5px 8px;border-radius:10px}
 .row b{font:500 12px var(--mono);text-align:right}
 .tr{height:8px;border-radius:4px;background:#EEF2F9;overflow:hidden}.tr i{display:block;height:100%;width:var(--w);background:#0751FF;border-radius:4px;transform-origin:left;animation:sv-fill 5s var(--ease) infinite}

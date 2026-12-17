@@ -3,13 +3,22 @@
 import site from '../../data/site.json';
 import home from '../../data/home.json';
 import ContactForm from './ContactForm.astro';
+import Logo from './Logo.astro';
 import { url, acc } from '../../scripts/url';
 import { getCollection } from 'astro:content';
 const latest = (await getCollection('insights', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date)[0];
 const c = home.closing;
-const formHere = !/\/(contact-us|thank-you|about-us)\/?$/.test(Astro.url.pathname); // the contact page has its own form
+// Only the homepage carries the contact form and the big wordmark; every other page gets the compact footer.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isHome = Astro.url.pathname.replace(base, '').replace(/\/$/, '') === '';
+const formHere = isHome;
+const icons: Record<string, string> = {
+  LinkedIn: '<path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91z"/>',
+  X: '<path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.2h1.7L7.4 4.73H5.57z"/>',
+  Instagram: '<path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-7.9a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9.1 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9-.1-1-.1-1.3-.1-3.8s0-2.8.1-3.8c.1-2.6 1.3-3.8 3.9-3.9 1-.1 1.3-.1 3.8-.1zM12 2.5c-2.6 0-2.9 0-3.9.1-3.5.2-5.4 2.1-5.6 5.6-.1 1-.1 1.3-.1 3.9s0 2.9.1 3.9c.2 3.5 2.1 5.4 5.6 5.6 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.5-.2 5.4-2.1 5.6-5.6.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.2-3.5-2.1-5.4-5.6-5.6-1-.1-1.3-.1-3.9-.1z"/>',
+};
 ---
-<footer class:list={['ft', { nf: !formHere }]} id="contact">
+<footer class:list={['ft', { nf: !isHome }]} id="contact">
   <div class="w">
     {formHere && <div class="fg">
       <div class="ct">
@@ -19,35 +28,37 @@ const formHere = !/\/(contact-us|thank-you|about-us)\/?$/.test(Astro.url.pathnam
       <ContactForm />
     </div>}
     <div class="fmid">
-      <div><h4>Explore</h4><a href={url('#solutions')}>Solutions</a><a href={url('#how')}>Services</a><a href={url('#work')}>Our work</a><a href={url('#insights')}>Insights</a></div>
+      {!isHome && <div class="brand"><a href={url('/')} aria-label="Home"><Logo height={26} wordColor="#ffffff" /></a><div class="soc">{site.social.map((x) => <a href={x.href} target="_blank" rel="noopener" aria-label={x.label}><svg viewBox="0 0 24 24" set:html={icons[x.label]} /></a>)}</div></div>}
+      <div><h4>Explore</h4><a href={url('/#solutions')}>Solutions</a><a href={url('/#how')}>Services</a><a href={url('/#work')}>Our work</a><a href={url('/#insights')}>Insights</a></div>
       <div><h4>Company</h4><a href={url('/about-us/')}>About</a><a href={url('/team-corner/')}>Team's Corner</a><a href={url('/careers/')}>Careers</a><a href={url('/contact-us/')}>Contact</a></div>
       <div class="lt"><h4>Latest insight</h4>{latest && <a class="li" href={url(`/insights/${latest.id}/`)}><span>{latest.data.category}</span><b>{latest.data.title}</b></a>}</div>
     </div>
-    <div class="big" aria-hidden="true"><svg viewBox="0 0 578 112"><defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="578" y2="0"><stop offset="0" stop-color="#1A2A5C"/><stop id="sw1" offset=".4" stop-color="#1A2A5C"/><stop id="sw2" offset=".5" stop-color="#24D8FF"/><stop id="sw3" offset=".6" stop-color="#1A2A5C"/><stop offset="1" stop-color="#1A2A5C"/></linearGradient></defs><use href="#lm"/><use href="#lw" fill="url(#sweep)"/></svg></div>
+    {isHome && <div class="big" aria-hidden="true"><svg viewBox="0 0 578 112"><defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="578" y2="0"><stop offset="0" stop-color="#1A2A5C"/><stop id="sw1" offset=".4" stop-color="#1A2A5C"/><stop id="sw2" offset=".5" stop-color="#24D8FF"/><stop id="sw3" offset=".6" stop-color="#1A2A5C"/><stop offset="1" stop-color="#1A2A5C"/></linearGradient></defs><use href="#lm"/><use href="#lw" fill="url(#sweep)"/></svg></div>}
     <div class="legal"><span>© {new Date().getFullYear()} {site.name} · {site.tagline}</span><span class="lg"><a href={url('/privacy-policy/')}>Privacy policy</a><a href={url('/terms-of-use/')}>Terms of use</a><a href={url('/cookie-policy/')}>Cookie policy</a><a href={url('/accessibility/')}>Accessibility</a></span></div>
   </div>
 </footer>
 
 <style>
-.ft{position:relative;z-index:1;background:var(--ink);color:#C9D0DE;padding:clamp(72px,11vh,120px) 0 0;overflow:hidden;border-radius:32px 32px 0 0}
+.ft{position:relative;z-index:1;background:var(--ink);color:#C9D0DE;padding:clamp(72px,11vh,120px) 0 0;overflow:hidden}
 .fg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center;min-height:min(440px,calc(100svh - 240px))}
 .fg>:global(:last-child){margin-top:clamp(24px,4.5vh,44px)}
 .ft h2{color:#fff;font-size:clamp(34px,4.2vw,64px);line-height:1;max-width:12ch}
 .ft h2 :global(em),.ft h2 :global(.ac>span){color:var(--cyan)}
 .lead{font-size:clamp(17px,1.3vw,20px);margin-top:20px;color:#C9D0DE;max-width:40ch}
 .fmid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:28px;margin-top:clamp(56px,9vh,96px);padding-top:32px;border-top:1px solid rgba(255,255,255,.12)}
-.nf{padding-top:clamp(40px,6vh,64px)}.nf .fmid{margin-top:0;border-top:0;padding-top:0}
+.nf{padding-top:clamp(44px,7vh,72px);border-top:1px solid rgba(255,255,255,.08)}.nf .fmid{margin-top:0;border-top:0;padding-top:0;grid-template-columns:1.2fr 1fr 1fr 1.4fr}.nf .legal{margin-top:clamp(32px,5vh,56px);border-top:1px solid rgba(255,255,255,.12)}
+.brand{display:flex;flex-direction:column;gap:18px}.brand>a{line-height:0}.soc{display:flex;gap:10px}.soc a{display:grid!important;place-items:center;width:38px;height:38px;padding:0!important;border-radius:50%;background:rgba(255,255,255,.07);transition:background .3s}.soc a:hover{background:var(--blue)}.soc svg{width:17px;height:17px;fill:#C9D0DE}.soc a:hover svg{fill:#fff}
 .fmid h4{margin:0 0 12px;font:500 12px var(--mono);color:#7F8AA3}.fmid a{display:block;text-decoration:none;padding:4px 0;font-size:15px}.fmid a:hover{color:#fff}
 .li{background:rgba(255,255,255,.05);border-radius:14px;padding:16px!important}.li span{font:12px var(--mono);color:var(--cyan)}.li b{display:block;color:#fff;font-weight:500;margin-top:6px;line-height:1.3}
 .big{margin-top:clamp(48px,8vh,80px);line-height:0;user-select:none}.big svg{width:100%;height:auto;display:block}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#7F8AA3;padding:22px 0 26px}.lg{display:flex;gap:18px;flex-wrap:wrap}.legal a{text-decoration:none}.legal a:hover{color:#fff}
-@media(max-width:860px){.fg{grid-template-columns:1fr;min-height:0}.fmid{grid-template-columns:1fr 1fr}.lt{grid-column:1/-1}}
+@media(max-width:860px){.fg{grid-template-columns:1fr;min-height:0}.fmid,.nf .fmid{grid-template-columns:1fr 1fr}.lt,.brand{grid-column:1/-1}}
 @media(max-width:760px){.ft{padding-bottom:70px}}
 </style>
 
 <script>
   const sweep = () => {
-    const f = document.querySelector('.ft'); if (!f) return;
+    const f = document.querySelector('.ft'); if (!f || !document.getElementById('sw1')) return;
     const r = f.getBoundingClientRect(); const p = Math.max(0, Math.min(1, 1 - r.bottom / (innerHeight + r.height)));
     const o = -.3 + p * 1.6, c = (v: number) => String(Math.max(0, Math.min(1, v)));
     document.getElementById('sw1')!.setAttribute('offset', c(o - .1)); document.getElementById('sw2')!.setAttribute('offset', c(o)); document.getElementById('sw3')!.setAttribute('offset', c(o + .1));

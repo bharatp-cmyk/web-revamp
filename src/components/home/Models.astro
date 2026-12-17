@@ -21,7 +21,7 @@ const icons = ['team', 'outcome', 'cobuild'];
             <h3>{it.line}</h3>
             <p>{it.text}</p>
             {it.chips && <ul class="chips">{it.chips.map((c: string) => <li><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.5" /></svg>{c}</li>)}</ul>}
-            {it.steps && <ol class="stp">{it.steps.map((st: string[]) => <li><b>{st[0]}</b><span>{st[1]}</span></li>)}</ol>}
+            {it.steps && <a class="tl talk" href={url('/contact-us/')}>Talk to us <span class="arr">→</span></a>}
             {it.id !== 'our-method' && <a class="tl" href={url(`/services/#${it.id}`)}>More on {it.name} <span class="arr">→</span></a>}
           </div>
           {i === 0 && (
@@ -58,17 +58,11 @@ const icons = ['team', 'outcome', 'cobuild'];
           )}
           {i === 2 && (
             <div class="scene s2" aria-hidden="true">
-              <svg class="cyc" viewBox="0 0 360 300">
-                <defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#24D8FF" /><stop offset="1" stop-color="#9966FF" /></linearGradient></defs>
-                <circle cx="180" cy="150" r="104" class="trk" />
-                <g class="spin"><circle cx="180" cy="150" r="104" class="arc" /><circle cx="180" cy="46" r="7" class="dot" /></g>
-                {[0, 1, 2, 3].map((k) => { const a = -Math.PI / 2 + k * Math.PI / 2, x = 180 + Math.cos(a) * 104, y = 150 + Math.sin(a) * 104; return (
-                  <g class={`st st${k}`} transform={`translate(${x} ${y})`}><circle r="30" class="nb" /><circle r="30" class="nr" /><text y="6" class="num">{k + 1}</text></g>
-                ); })}
-                <circle cx="180" cy="150" r="46" class="hubc" />
-                <g class="hubi" transform="translate(152 122)"><circle cx="28" cy="28" r="26" fill="#fff" /><path d="M16 30a12 12 0 1 1 4 9" fill="none" stroke="#5B2FD6" stroke-width="3.5" stroke-linecap="round" /><path d="M14 36l6 4 2-7" fill="none" stroke="#5B2FD6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /></g>
-              </svg>
-              {it.steps.map((st: string[], k: number) => <span class={`lb l${k}`}>{st[0]}</span>)}
+              <ol class="mth">
+                {it.steps.map((st: string[], k: number) => (
+                  <li style={`--k:${k}`}><Icon name={['assess', 'cobuild', 'handover', 'insight'][k]} size={44} /><span class="n">0{k + 1}</span><b>{st[0]}</b><small>{st[1]}</small></li>
+                ))}
+              </ol>
             </div>
           )}
         </article>
@@ -154,14 +148,20 @@ const icons = ['team', 'outcome', 'cobuild'];
 .kpi.q2{display:grid;place-items:center}.kpi.q2 em{width:36px;height:36px;border-radius:50%;background:conic-gradient(#8A5CF6 0 72%,#E3DAFB 0)}
 .lv{width:10px;height:10px;padding:0!important;border-radius:50%}
 
-.k2{background:#0B1533;color:#fff;transform:translateY(105vh)}
-.k2 .nm{color:var(--cyan)}.k2 p{color:#C9D0DE}
+.k2{background:linear-gradient(135deg,#0A1E6E 0%,#0751FF 62%,#2E8BFF 100%);color:#fff;transform:translateY(105vh)}
+.k2 .nm{color:#BFF4FF}.k2 p{color:rgba(255,255,255,.86)}
 .stp{list-style:none;margin:clamp(12px,2vh,20px) 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;counter-reset:s}
 .stp li{counter-increment:s;display:grid;gap:2px;padding-left:30px;position:relative;font-size:14px;color:#C9D0DE}
 .stp li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font:600 12px var(--font);color:#fff}
 .stp b{font-weight:600;color:#fff;font-size:15px}
 
-.s2{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:block;padding:0}
+.s2{background:transparent;box-shadow:none;display:block;padding:0}
+.mth{list-style:none;margin:0;padding:0;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.mth li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:clamp(14px,1.6vw,22px);border-radius:20px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.mth li :global(.ico){position:absolute;top:clamp(14px,1.6vw,20px);left:clamp(14px,1.6vw,22px)}
+.mth .n{position:absolute;top:clamp(16px,1.6vw,22px);right:clamp(16px,1.6vw,22px);font:500 12px var(--mono);color:rgba(255,255,255,.6)}
+.mth b{font-size:clamp(18px,1.5vw,22px);font-weight:600;color:#fff}.mth small{font-size:14px;color:rgba(255,255,255,.82);line-height:1.4}
+.k2 .talk{margin-top:clamp(14px,2.4vh,24px);display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0751FF;font-weight:600;padding:10px 18px;border-radius:99px;text-decoration:none;font-size:15px;box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}.k2 .talk:hover .arr{transform:translateX(4px)}
 .cyc{position:absolute;inset:6% 12%;width:76%;height:88%}
 .trk{fill:none;stroke:rgba(255,255,255,.1);stroke-width:14}
 .spin{transform-origin:180px 150px;animation:md-spin 8s linear infinite}

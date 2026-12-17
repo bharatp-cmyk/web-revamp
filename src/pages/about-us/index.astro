@@ -24,7 +24,7 @@ const photos = [3, 8, 13, 4, 15, 10];
       </div>
       <div class="mosaic" aria-hidden="true">
         {photos.map((n, i) => <figure class={`m m${i}`}><img src={url(`/img/team/team-${n}.webp`)} alt="" loading={i < 3 ? 'eager' : 'lazy'} /></figure>)}
-        <span class="badge"><Icon name="people" size={34} /><b>One team</b></span>
+        <span class="badge"><Icon name="people" size={34} /><b>Our team</b></span>
       </div>
     </div>
   </section>
@@ -74,9 +74,9 @@ const photos = [3, 8, 13, 4, 15, 10];
       <div class="track" id="track">
         <div class="line"><i id="lineFill"></i></div>
         {[...a.timeline].map(([y, t]: string[], i: number) => (
-          <article class={`ev ${i % 2 ? 'dn' : 'up'}`}>
+          <article class={`ev ${i % 2 ? 'dn' : 'up'}`} style={`--i:${i}`}>
             <span class="dot"></span>
-            <div class="evc"><span class="yi"><Icon name={A.journey.icons[y] || 'idea'} size={34} /><b>{y}</b></span><p>{t}</p></div>
+            <div class="evc"><span class="yi"><Icon name={A.journey.icons[y] || 'idea'} size={30} /><b>{y}</b></span><h3>{A.journey.heads[y]}</h3><p>{t}</p></div>
           </article>
         ))}
       </div>
@@ -149,40 +149,39 @@ const photos = [3, 8, 13, 4, 15, 10];
 .lbl{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}.from{color:#D6335A}.to{color:#13875A}
 .cf,.ct{display:flex;align-items:center;gap:14px;border-radius:18px;padding:18px 20px;font-size:clamp(16px,1.25vw,18px);font-weight:500}
 .cf{background:#fff;color:var(--ink2);box-shadow:0 0 0 1px #E3E8F2}
-.ct{background:#0B1533;color:#fff;box-shadow:0 18px 36px -24px rgba(11,21,51,.6)}
+.ct{background:linear-gradient(120deg,#0751FF 0%,#3B6CFF 55%,#8A5CF6 100%);color:#fff;box-shadow:0 18px 36px -22px rgba(7,81,255,.55)}
 .x,.ok{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
-.x{background:#FFE5EA;color:#D6335A}.ok{background:#24D8FF;color:#0B1533}
+.x{background:#FFE5EA;color:#D6335A}.ok{background:#fff;color:var(--blue)}
 .arw svg{width:100%;height:20px}.arw path{fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6;animation:ab-dash 1s linear infinite}
 @keyframes ab-dash{to{stroke-dashoffset:-12}}
 /* journey */
 .jr{background:#fff;overflow:hidden}
 .track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:clamp(24px,5vh,48px);min-height:420px}
 .line{position:absolute;left:0;right:0;top:50%;height:3px;border-radius:2px;background:#E3E8F2}
-.line i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#0751FF,#24D8FF,#9966FF);transition:width .2s linear}
+.line i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#0751FF,#24D8FF,#9966FF);transition:width 3s cubic-bezier(.4,.1,.2,1)}
+.jr.go .line i{width:100%}
 .ev{position:relative;display:flex;flex-direction:column;align-items:center}
-.dot{position:absolute;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #C9D2E6;transition:box-shadow .4s}
-.ev.lit .dot{box-shadow:0 0 0 3px var(--blue),0 0 0 9px rgba(7,81,255,.15)}
-.evc{position:absolute;width:calc(100% + 24px);border-radius:18px;padding:14px 16px;background:#F6F8FC;box-shadow:0 0 0 1px #E3E8F2;opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.up .evc{bottom:calc(50% + 24px);transform:translateY(12px)}.dn .evc{top:calc(50% + 24px);transform:translateY(-12px)}
-.ev.lit .evc{opacity:1;transform:none}
-.yi{display:flex;align-items:center;gap:8px;margin-bottom:6px}.yi b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--blue)}
-.evc p{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.dot{position:absolute;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #C9D2E6;transition:box-shadow .4s,background .4s;transition-delay:calc(var(--i)*.4s)}
+.jr.go .dot{background:var(--blue);box-shadow:0 0 0 2px var(--blue),0 0 0 6px rgba(7,81,255,.14)}
+.evc{position:absolute;width:calc(100% + 20px);border-radius:16px;padding:12px 14px 14px;background:#fff;box-shadow:0 1px 2px rgba(11,21,51,.06),0 10px 24px -14px rgba(11,21,51,.22);border-top:3px solid var(--blue);opacity:0;transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .35s;transition-delay:calc(.2s + var(--i)*.4s),calc(.2s + var(--i)*.4s),0s}
+.ev:nth-child(3n) .evc{border-top-color:var(--cyan)}.ev:nth-child(3n+1) .evc{border-top-color:var(--violet)}
+.up .evc{bottom:calc(50% + 20px);transform:translateY(12px)}.dn .evc{top:calc(50% + 20px);transform:translateY(-12px)}
+.jr.go .evc{opacity:1;transform:none}
+.evc:hover{transform:translateY(-4px)!important;box-shadow:0 0 0 1.5px var(--blue),0 22px 40px -20px rgba(7,81,255,.45);z-index:2;transition-delay:0s!important}
+.yi{display:flex;align-items:center;gap:8px;margin-bottom:6px}.yi b{font:600 13px var(--mono);color:var(--blue);background:#EEF4FF;padding:3px 8px;border-radius:99px}
+.evc h3{font-size:15px;font-weight:600;line-height:1.25;margin:0 0 4px;color:var(--ink)}
+.evc p{margin:0;font-size:13px;line-height:1.45;color:var(--ink2)}
 /* leadership */
-.ld{background:#F3EFFF}
+.ld{background:#F3EFFF}.ld .stk{margin-bottom:clamp(18px,3vh,36px)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .pp{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #E3DAFB;transition:transform .5s var(--ease),box-shadow .5s}
 .pp:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(122,69,240,.6),0 0 0 1px #E3DAFB}
-.ph{aspect-ratio:auto;height:clamp(200px,calc((100svh - 470px)/2),260px);background:#B79DF0;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s var(--ease)}
-.pp:hover .ph img{transform:scale(1.05)}
-.pb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.ph{aspect-ratio:auto;height:clamp(132px,calc((100svh - 440px)/2),300px);background:#9F86DC;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.02);transform-origin:50% 30%;transition:transform .8s var(--ease)}
+.pp:hover .ph img{transform:scale(1.07)}
+.pb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
 .pb h3{font-size:17px;margin:0 0 2px}.pb span{font-size:14px;color:var(--ink2)}
 .li{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EEF4FF;transition:background .3s}
 .li svg{width:18px;height:18px;fill:#0A66C2}.li:hover{background:#0A66C2}.li:hover svg{fill:#fff}
-@media(max-height:860px) and (min-width:1001px){
-  .pp{display:grid;grid-template-columns:clamp(96px,9vw,128px) 1fr;align-items:stretch}
-  .ph{height:auto;min-height:clamp(120px,19vh,150px)}.ph img{object-position:50% 10%}
-  .pb{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:12px 14px}.pb h3{font-size:16px}.pb span{font-size:13px}
-}
 /* join */
 .join{background:#0B1533;color:#fff;overflow:hidden}
 .jg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -194,27 +193,14 @@ const photos = [3, 8, 13, 4, 15, 10];
 @media(max-width:1000px){.inr,.mean,.jg{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.mosaic{height:420px}.badge{left:10px}}
 @media(max-width:760px){
   .cols{grid-template-columns:1fr}.cols>span:nth-child(2),.arw{display:none}.lbl.to{display:none}.ct{margin-bottom:10px}
-  .track{grid-template-columns:1fr;min-height:0;gap:14px;padding-left:28px}.line{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto}.line i{width:100%!important;height:var(--h,0)}
-  .ev{align-items:flex-start}.dot{top:16px;left:-28px}.evc,.up .evc,.dn .evc{position:static;width:100%;transform:none}
+  .track{grid-template-columns:1fr;min-height:0;gap:14px;padding-left:28px}.line{left:8px;right:auto;top:0;bottom:0;width:3px;height:auto}.line i{width:100%!important;height:0;transition:height 3s cubic-bezier(.4,.1,.2,1)}.jr.go .line i{height:100%}
+  .ev{align-items:flex-start}.dot{top:18px;left:-25px}.evc,.up .evc,.dn .evc{position:static;width:100%;transform:none}
   .grid{grid-template-columns:1fr 1fr}.mosaic{height:340px}
 }
 </style>
 
 <script>
-  // Journey: the line fills as you scroll and each milestone lights up when the line reaches it
-  const track = document.getElementById('track')!, fill = document.getElementById('lineFill')!, evs = [...track.querySelectorAll<HTMLElement>('.ev')];
-  const upd = () => {
-    const r = track.getBoundingClientRect(), vh = innerHeight, mob = innerWidth < 760;
-    const p = Math.max(0, Math.min(1, (vh * .8 - r.top) / (r.height + vh * .2)));
-    if (mob) { fill.style.setProperty('--h', p * 100 + '%'); } else fill.style.width = p * 100 + '%';
-    evs.forEach((e, i) => e.classList.toggle('lit', p >= (mob ? i / evs.length : (i + .5) / evs.length) - .02));
-  };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-  // After 2.5 s without scrolling while the journey is on screen, light the rest one by one
-  let last = performance.now(); addEventListener('scroll', () => last = performance.now(), { passive: true });
-  setInterval(() => {
-    const r = track.getBoundingClientRect(); if (r.top > innerHeight * .7 || r.bottom < innerHeight * .3 || performance.now() - last < 2500) return;
-    const n = evs.findIndex((e) => !e.classList.contains('lit')); if (n < 0) return;
-    evs[n].classList.add('lit'); if (innerWidth >= 760) fill.style.width = ((n + 1) / evs.length * 100) + '%';
-  }, 700);
+  // Journey: plays once on its own when the section comes into view (not tied to scrolling)
+  const jr = document.querySelector('.jr');
+  if (jr) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { jr.classList.add('go'); o.disconnect(); } }, { threshold: .35 }).observe(jr);
 </script>

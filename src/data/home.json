@@ -36,21 +36,25 @@
     "steps": [
       {
         "name": "Data Maturity Assessment",
+        "href": "/services/data-maturity-assessment/",
         "icon": "assess",
         "text": "A scorecard across eight areas, and a clear view of what to fix first."
       },
       {
         "name": "Data Engineering",
+        "href": "/services/",
         "icon": "pipes",
         "text": "Pipelines and platforms that join data from many owners, so teams can trust it."
       },
       {
         "name": "Artificial Intelligence",
+        "href": "/services/",
         "icon": "ai",
         "text": "Models that forecast, score and read, built with the people who act on them."
       },
       {
         "name": "Intelligent Applications",
+        "href": "/services/",
         "icon": "app",
         "text": "Apps that put the answer where the work happens, then run and improve."
       }

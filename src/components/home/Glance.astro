@@ -42,7 +42,7 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
       <article class="b map fade">
         <span class="k">Where we are</span>
         <div class="row"><b class="ctry">India · USA · Australia</b><p>{st.public.label}</p></div>
-        <svg class="arcs" viewBox={`0 0 ${M.W} ${M.H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <svg class="arcs" viewBox={`0 ${Math.round(M.H * .1)} ${M.W} ${Math.round(M.H * .72)}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <path class="world" d={M.world} />
           <path class="land usa" d={M.usa} /><path class="land ind" d={M.ind} /><path class="land aus" d={M.aus} />
           <path id="a1" class="rt" d={`M${bx} ${by} Q${(bx + ux) / 2} ${Math.min(by, uy) - 80} ${ux} ${uy}`} />
@@ -74,7 +74,7 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8FA0C8}
 .b p{margin:0;color:#C9D0DE;font-size:15px}
 .num{font-size:clamp(34px,min(3.4vw,6vh),54px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#fff,#9FE9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.name{grid-row:span 2;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end}
+.name{grid-row:span 2;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end;padding-bottom:clamp(36px,16%,110px)!important}
 .name b{font-size:clamp(40px,min(4.2vw,8vh),68px);letter-spacing:.06em;font-weight:600}
 .name .say{font:13px var(--mono);color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}
 .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 65%);animation:gl-pulse 5s ease-in-out infinite alternate}
@@ -87,10 +87,11 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .faces{margin-top:auto;display:flex;align-items:center;padding-top:10px}
 .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0B1533;margin-left:-10px}.faces img:first-child{margin-left:0}
 .faces span{width:40px;height:40px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;background:#24D8FF;color:#0B1533;font-weight:700;border:2px solid #0B1533}
-.map{grid-column:span 3}
+.map{grid-column:span 3;display:grid;grid-template-columns:minmax(230px,.3fr) 1fr;grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px)}
+.map>.k{grid-column:1;grid-row:1}.map>.row{grid-column:1;grid-row:2;align-self:start;flex-direction:column;align-items:flex-start;gap:8px}.map>.arcs{grid-column:2;grid-row:1 / span 2;align-self:stretch;max-height:none;min-height:0;height:clamp(190px,calc(100svh - 520px),400px)}
 .row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.row p{max-width:40ch}
 .ctry{font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:-.02em}
-.arcs{width:100%;flex:1;min-height:180px;max-height:min(340px,36vh);margin-top:2px}
+.arcs{width:100%;flex:1;min-height:200px;margin-top:2px}
 @keyframes gl-dash{to{stroke-dashoffset:-20}}
 
 .world{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.12);stroke-width:.4}
@@ -114,9 +115,9 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .more{display:inline-flex;align-items:center;gap:8px;color:#0B1533;background:var(--cyan);font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:99px;transition:transform .3s var(--ease)}
 .more:hover{transform:translateY(-2px)}
 @media(min-width:1101px){.noname{grid-template-columns:1fr 1fr 1.2fr}.noname .year{grid-column:1}.noname .team{grid-column:2}.noname .sec4{grid-column:3}.noname .map{grid-column:1 / span 3}}
-@media(max-height:800px) and (min-width:761px){.tl{display:none}.b p{font-size:14px}.arcs{min-height:120px;max-height:32vh}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
+@media(max-height:800px) and (min-width:761px){.tl{display:none}.b p{font-size:14px}.map>.arcs{height:clamp(170px,calc(100svh - 470px),300px)}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
 @media(max-width:1100px){.bento{grid-template-columns:1fr 1fr}.name,.year,.team,.sec4,.map{grid-column:auto;grid-row:auto}.name,.map{grid-column:span 2}}
-@media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}}
+@media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}.map{grid-template-columns:1fr}.map>.arcs{grid-column:1;grid-row:3;height:auto}}
 </style>
 
 <script>
