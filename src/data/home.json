@@ -1,634 +1,635 @@
 {
-  "_help": "Homepage text. Each block matches a file in src/components/home/. Change words here; change layout in the component. In titles, wrap words in *stars* to colour them. 'regional' overrides text for au or us visitors.",
-  "order": [
-    "hero",
-    "message",
-    "loop",
-    "problem",
-    "services",
-    "why",
-    "sectors",
-    "models",
-    "proof",
-    "glance",
-    "people",
-    "insights"
-  ],
-  "hero": {
-    "title": "Convergence, by Design.",
-    "subtitle": "Where People and AI Meet.",
+ "_help": "Homepage text. Each block matches a file in src/components/home/. Change words here; change layout in the component. In titles, wrap words in *stars* to colour them. 'regional' overrides text for au or us visitors.",
+ "order": [
+  "hero",
+  "message",
+  "loop",
+  "problem",
+  "services",
+  "why",
+  "sectors",
+  "models",
+  "proof",
+  "glance",
+  "people",
+  "insights"
+ ],
+ "hero": {
+  "title": "Convergence, by Design.",
+  "subtitle": "Where People and AI Meet.",
   "para": "Data, AI and application engineering for banks, plants, retailers and public programmes, built with the people who decide.",
-    "primary": {
-      "label": "Start with a working session",
-      "href": "#contact"
-    },
-    "secondary": {
-      "label": "How we work",
-      "href": "#how"
-    },
-    "video": {
-      "src": "https://videos.pexels.com/video-files/34645139/14683900_1280_720_30fps.mp4",
-      "poster": "https://images.pexels.com/videos/34645139/abstract-analysis-artificial-background-34645139.jpeg?w=1280",
-      "credit": "Pexels (free licence): Futuristic Digital Grid with Dynamic Flow"
-    }
+  "primary": {
+   "label": "Start with a working session",
+   "href": "#contact"
   },
-  "loop": {
-    "title": "From Scattered Data to *Everyday Intelligence*.",
-    "steps": [
-      {
-        "name": "Data Maturity Assessment",
-        "href": "/services/data-maturity-assessment/",
-        "icon": "assess",
-        "text": "A scorecard across eight areas, and a clear view of what to fix first."
-      },
-      {
-        "name": "Data Engineering",
-        "href": "/services/",
-        "icon": "pipes",
-        "text": "Pipelines and platforms that join data from many owners, so teams can trust it."
-      },
-      {
-        "name": "Artificial Intelligence",
-        "href": "/services/",
-        "icon": "ai",
-        "text": "Models that forecast, score and read, built with the people who act on them."
-      },
-      {
-        "name": "Intelligent Applications",
-        "href": "/services/",
-        "icon": "app",
-        "text": "Apps that put the answer where the work happens, then run and improve."
-      }
-    ]
+  "secondary": {
+   "label": "How we work",
+   "href": "#how"
   },
-  "models": {
-    "title": "Two Ways to *Work with Us*.",
-    "support": "Both follow the same loop: assess, co-build, run, improve.",
-    "items": [
-      {
-        "id": "expert-augmentation",
-        "name": "Expert Augmentation",
-        "line": "Your Team, Our Experts.",
-        "text": "Certified data, AI and app engineers join your team, build alongside your people and bring our method with them. You lead; scale up or down as you need.",
-        "chips": [
-          "You lead",
-          "Scale up or down",
-          "Our method included"
-        ]
-      },
-      {
-        "id": "custom-solutions",
-        "name": "Custom Solutions",
-        "line": "Our Team, Your Outcome.",
-        "text": "We co-build the solution with your users, take it to production, then run it or hand it over. We own the outcome.",
-        "chips": [
-          "Co-built with users",
-          "To production",
-          "Run or hand over"
-        ]
-      },
-      {
-        "id": "our-method",
-        "name": "One Method",
-        "line": "Both Follow the Same Loop.",
-        "text": "Whichever way you work with us, every engagement moves through the same four steps, then goes round again as your needs grow.",
-        "steps": [
-          [
-            "Assess",
-            "Find where data and AI create the most value."
-          ],
-          [
-            "Co-build",
-            "Build with the people who will use it."
-          ],
-          [
-            "Run",
-            "Take it to production; run it or hand it over."
-          ],
-          [
-            "Improve",
-            "Measure use and outcomes, then go again."
-          ]
-        ]
-      }
-    ]
-  },
-  "why": {
-    "title": "Three Things That *Set Us Apart*.",
-    "items": [
-      {
-        "name": "We Connect Across Owners",
-        "text": "We join systems that belong to different organisations: banks and payment processors, group companies, 100+ programme partners. Open standards, consent built in."
-      },
-      {
-        "name": "We Co-Build Until It's Used",
-        "text": "We build with the people who will use it, two to four rounds per workflow, before anything scales. Adoption is designed in, not hoped for."
-      },
-      {
-        "name": "Enterprise and Public,\nSame Rigour",
-        "text": "Bank-grade engineering for payments and plants; field-tested design for public programmes. Each side makes us better at the other."
-      }
-    ]
-  },
-  "sectors": {
-    "title": "Two Worlds, *One Problem*.",
-    "support": "*Enterprises* and _Public Programmes_ both depend on data held by many different owners. We build for both.",
-    "enterprise": {
-      "label": "Enterprise",
-      "title": "Banking, Manufacturing and Retail",
-      "text": "Processor and bank files joined up, KPIs across plants and group companies, sales read alongside outside trend signals.",
-      "links": [
-        {
-          "label": "Banking and Payments",
-          "href": "/solutions/banking-payments/",
-          "icon": "bank"
-        },
-        {
-          "label": "Manufacturing",
-          "href": "/solutions/manufacturing/",
-          "icon": "factory"
-        },
-        {
-          "label": "Retail",
-          "href": "/solutions/retail/",
-          "icon": "retail"
-        }
-      ]
-    },
-    "public": {
-      "label": "Public Programmes",
-      "title": "Coaches, Officials and Field Teams",
-      "text": "Partner apps, government records and open networks, connected for the people doing the work on the ground.",
-      "links": [
-        {
-          "label": "Public Programmes",
-          "href": "/solutions/public-programmes/",
-          "icon": "public"
-        },
-        {
-          "label": "Education Data Platform",
-          "href": "/case-studies/shikshalokam-education-data-platform/",
-          "icon": "pipes"
-        }
-      ]
-    }
-  },
-  "proof": {
-    "title": "Results Our Clients *Keep Building On*.",
-    "support": "One Story from Each Part of Our Work.",
-    "featured": [
-      {
-        "slug": "automated-settlement-engine-for-b2b-payment-facilitators",
-        "category": "Settlement and Reconciliation",
-        "title": "Settlement to Funding, Fully Automated",
-        "text": "A settlement engine that takes B2B payments from processor files to merchant funding, without manual work."
-      },
-      {
-        "slug": "optimizing-cast-house-operations",
-        "category": "Production Planning",
-        "title": "Less Fuel and Steadier Shifts in the Cast House",
-        "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork."
-      },
-      {
-        "slug": "shikshalokam-education-data-platform",
-        "category": "Education Data Platform",
-        "title": "School Data, Reported in Near Real Time",
-        "text": "Real-time and batch pipelines turned school activity into self-service reports."
-      },
-      {
-        "slug": "banking-device-lifecycle-management-system",
-        "category": "Device Lifecycle Management",
-        "title": "Every Payment Device Tracked, End to End",
-        "text": "One cloud platform to onboard, allocate, monitor and service device fleets."
-      }
-    ],
-    "more": {
-      "title": "Explore All Case Studies",
-      "text": "Banking, manufacturing and public programmes.",
-      "href": "/case-studies/"
-    }
-  },
-  "people": {
-    "title": "The People Who *Make It Happen*.",
-    "support": "Engineers, data scientists, designers and analysts who build with your people, not just for them. Different skills, one team around your problem.",
-    "skills": [
-      {
-        "name": "Data Engineering",
-        "icon": "pipes"
-      },
-      {
-        "name": "Data Science and ML",
-        "icon": "chart"
-      },
-      {
-        "name": "AI and Language Models",
-        "icon": "ai"
-      },
-      {
-        "name": "App Development",
-        "icon": "app"
-      },
-      {
-        "name": "Design and Research",
-        "icon": "design"
-      },
-      {
-        "name": "Business Analysis",
-        "icon": "analyst"
-      }
-    ],
-    "tools": [
-      {
-        "name": "Microsoft Azure",
-        "logo": "/img/tools/azure.svg"
-      },
-      {
-        "name": "AWS",
-        "logo": "/img/tools/aws.svg"
-      },
-      {
-        "name": "Databricks",
-        "logo": "/img/tools/databricks.svg"
-      },
-      {
-        "name": "Apache Spark",
-        "logo": "/img/tools/spark.svg"
-      },
-      {
-        "name": "Apache Kafka",
-        "logo": "/img/tools/kafka.svg"
-      },
-      {
-        "name": "Apache Airflow",
-        "logo": "/img/tools/airflow.svg"
-      },
-      {
-        "name": "Power BI",
-        "logo": "/img/tools/powerbi.svg"
-      },
-      {
-        "name": "Python",
-        "logo": "/img/tools/python.svg"
-      },
-      {
-        "name": "PostgreSQL",
-        "logo": "/img/tools/postgresql.svg"
-      },
-      {
-        "name": "React",
-        "logo": "/img/tools/react.svg"
-      }
-    ],
-    "photos": [
-      {
-        "src": "/img/team/team-1.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-2.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-3.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-4.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-5.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-6.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-7.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-8.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-9.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-10.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-11.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-12.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-13.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-14.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-15.webp",
-        "alt": "The Tibil team"
-      },
-      {
-        "src": "/img/team/team-16.webp",
-        "alt": "The Tibil team"
-      }
-    ],
-    "link": {
-      "label": "Meet the team",
-      "href": "/about-us/"
-    }
-  },
-  "corner": {
-    "title": "From the floor.",
-    "support": "Team's Corner: what our people are learning, building and celebrating, posted by the team.",
-    "link": {
-      "label": "Open Team's Corner",
-      "href": "/team-corner/"
-    }
-  },
-  "insights": {
-    "title": "Fresh Thinking on *Data and AI*."
-  },
-  "closing": {
-    "title": "Tell Us What You Need to *Decide*.",
-    "support": "We'll bring the right detail. Most conversations start with a two-hour working session with your team."
-  },
-  "clients": [
-    {
-      "name": "UltraTech Cement",
-      "logo": "/img/clients/ultratech-cement.webp"
-    },
-    {
-      "name": "Aditya Birla Fashion and Retail",
-      "logo": "/img/clients/aditya-birla-fashion-retail.webp"
-    },
-    {
-      "name": "Deloitte",
-      "logo": "/img/clients/deloitte.webp"
-    },
-    {
-      "name": "Adactin",
-      "logo": "/img/clients/adactin.webp"
-    },
-    {
-      "name": "Passport",
-      "logo": "/img/clients/passport.webp"
-    },
-    {
-      "name": "HP",
-      "logo": "/img/clients/hp.webp"
-    },
-    {
-      "name": "Toyota",
-      "logo": "/img/clients/toyota.webp"
-    },
-    {
-      "name": "Boost Payment Solutions",
-      "logo": "/img/clients/boost-payment-solutions.webp"
-    },
-    {
-      "name": "IBM",
-      "logo": "/img/clients/ibm.webp"
-    },
-    {
-      "name": "Bosch",
-      "logo": "/img/clients/bosch.webp"
-    },
-    {
-      "name": "Caterpillar",
-      "logo": "/img/clients/caterpillar.webp"
-    },
-    {
-      "name": "Bharat Financial Inclusion",
-      "logo": "/img/clients/bharat-financial-inclusion.webp"
-    },
-    {
-      "name": "Hindalco",
-      "logo": "/img/clients/hindalco.webp"
-    },
-    {
-      "name": "Muthoot Fincorp",
-      "logo": "/img/clients/muthoot-fincorp.webp"
-    },
-    {
-      "name": "Birla Carbon",
-      "logo": "/img/clients/birla-carbon.webp"
-    }
-  ],
-  "about": {
-    "meaning": {
-      "word": "TIBIL",
-      "say": "/ˈtiː-bil/",
-      "pos": "Noun",
-      "def": "Good (from old Mayan script)",
-      "beliefs": [
-        "Our work should be good by design: reliable and aligned with the customer’s business goals.",
-        "Our culture has to inspire inherent goodness in people.",
-        "Our impact has to create positive spirals in our operating environment."
-      ]
-    },
-    "timeline": [
-      [
-        "2009",
-        "We started with belief before scale."
-      ],
-      [
-        "2013",
-        "We embraced Big Data early and were chosen as a strategic partner by IBM."
-      ],
-      [
-        "2017",
-        "We matured into an end-to-end data-centric solutions provider and incorporated in the USA."
-      ],
-      [
-        "2019",
-        "Our open-architecture approach was recognised, reinforcing our belief that intelligence should be interoperable, not siloed."
-      ],
-      [
-        "2022",
-        "We merged with Appzui to strengthen mobile and digital execution."
-      ],
-      [
-        "2023",
-        "We incorporated in Australia, serving enterprises across regions."
-      ],
-      [
-        "2025",
-        "We deepened our commitment to AI as system-level change, not hype."
-      ]
-    ],
-    "facts": [
-      {
-        "value": "2009",
-        "label": "Building since"
-      },
-      {
-        "value": "~100",
-        "label": "Specialists"
-      },
-      {
-        "value": "3",
-        "label": "Countries"
-      },
-      {
-        "value": "4",
-        "label": "Sectors"
-      }
-    ]
-  },
-  "message": {
-    "statement": "Your people & data.\nOur experts & AI.\nWhen they *work as one*, ideas stop being projects and become *the way your business runs*.",
-    "trusted": "Trusted by"
-  },
-  "services": {
-    "title": "Data, AI and Application *Engineering*.",
-    "support": "From a First Look at Your Data to Apps in Everyday Use.",
-    "items": [
-      {
-        "name": "Data Maturity Assessment",
-        "icon": "assess",
-        "text": "We score where your data and AI stand across eight functional areas on a five-level scale, then agree what to fix first.",
-        "points": [
-          "8 functional areas",
-          "5-level scorecard",
-          "A prioritised roadmap"
-        ],
-        "more": "/services/data-maturity-assessment/"
-      },
-      {
-        "name": "Data Engineering",
-        "icon": "pipes",
-        "text": "Real-time and batch pipelines that bring data from many systems and owners into one platform your teams can trust.",
-        "points": [
-          "Real-time and batch pipelines",
-          "Lakehouse platforms",
-          "Quality checks at every stage"
-        ],
-        "more": "/services/"
-      },
-      {
-        "name": "Artificial Intelligence",
-        "icon": "ai",
-        "text": "Models that score risk, spot anomalies, forecast and read documents and images, tested with the people who act on them.",
-        "points": [
-          "Scoring and anomaly detection",
-          "Forecasting and optimisation",
-          "Document and image understanding"
-        ],
-        "more": "/services/"
-      },
-      {
-        "name": "Intelligent Applications",
-        "icon": "app",
-        "text": "Web and mobile apps, and conversational analytics, that put the answer where the work happens. Then we run and improve them.",
-        "points": [
-          "Web and mobile apps",
-          "Conversational analytics",
-          "Run, monitor, improve"
-        ],
-        "more": "/services/"
-      }
-    ],
-    "cta": {
-      "label": "Book a data maturity assessment",
-      "href": "#contact"
-    },
-    "link": {
-      "label": "More on our services",
-      "href": "/services/"
-    }
-  },
-  "problem": {
-    "title": "Decisions Are Made by People.\n*The Data They Need Sits in Systems No Single Owner Controls.*",
-    "people": [
-      {
-        "role": "The Risk Analyst",
-        "icon": "analyst",
-        "owners": [
-          "bank",
-          "connect",
-          "app"
-        ],
-        "text": "Clearing a payment needs data from processors, card networks and banks."
-      },
-      {
-        "role": "The Plant Head",
-        "icon": "factory",
-        "owners": [
-          "chart",
-          "pipes",
-          "factory"
-        ],
-        "text": "Choosing which line to fix means KPIs spread across facilities and platforms."
-      },
-      {
-        "role": "The Merchandiser",
-        "icon": "retail",
-        "owners": [
-          "chart",
-          "insight",
-          "retail"
-        ],
-        "text": "Picking next season's designs needs sales data and outside trend signals together."
-      },
-      {
-        "role": "The Coach",
-        "icon": "public",
-        "owners": [
-          "bank",
-          "handover",
-          "public"
-        ],
-        "text": "Helping a woman entrepreneur grow means brokering schemes, lenders and buyers by hand."
-      }
-    ]
-  },
-  "glance": {
-    "title": "Tibil at a *Glance*.",
-    "support": "Built in Bengaluru Since 2009. Accountable Where You Are.",
-    "stats": [
-      {
-        "value": 2009,
-        "label": "Data, AI and application engineering.",
-        "icon": "insight"
-      },
-      {
-        "value": 100,
-        "prefix": "~",
-        "label": "Specialists: engineers, data scientists and designers.",
-        "icon": "people"
-      },
-      {
-        "value": 3,
-        "label": "Registered and paying taxes in all three, with local contracts.",
-        "icon": "public"
-      },
-      {
-        "value": 4,
-        "label": "Banking, manufacturing, retail and public programmes.",
-        "icon": "connect"
-      }
-    ],
-    "places": [
-      "Bengaluru, India",
-      "Aurora, Illinois, USA",
-      "Epping, NSW, Australia"
-    ],
-    "link": {
-      "label": "More about us",
-      "href": "/about-us/"
-    }
+  "video": {
+   "src": "https://videos.pexels.com/video-files/34645139/14683900_1280_720_30fps.mp4",
+   "poster": "https://images.pexels.com/videos/34645139/abstract-analysis-artificial-background-34645139.jpeg?w=1280",
+   "credit": "Pexels (free licence): Futuristic Digital Grid with Dynamic Flow"
   }
+ },
+ "loop": {
+  "title": "From Scattered Data to *Everyday Intelligence*.",
+  "steps": [
+   {
+    "name": "Data Maturity Assessment",
+    "href": "/services/data-maturity-assessment/",
+    "icon": "assess",
+    "text": "A scorecard across eight areas, and a clear view of what to fix first."
+   },
+   {
+    "name": "Data Engineering",
+    "href": "/services/",
+    "icon": "pipes",
+    "text": "Pipelines and platforms that join data from many owners, so teams can trust it."
+   },
+   {
+    "name": "Artificial Intelligence",
+    "href": "/services/",
+    "icon": "ai",
+    "text": "Models that forecast, score and read, built with the people who act on them."
+   },
+   {
+    "name": "Intelligent Applications",
+    "href": "/services/",
+    "icon": "app",
+    "text": "Apps that put the answer where the work happens, then run and improve."
+   }
+  ]
+ },
+ "models": {
+  "title": "Two Ways to *Work with Us*.",
+  "support": "Both follow the same loop: assess, co-build, run, improve.",
+  "items": [
+   {
+    "id": "expert-augmentation",
+    "name": "Expert Augmentation",
+    "line": "Your Team, Our Experts.",
+    "text": "Certified data, AI and app engineers join your team, build alongside your people and bring our method with them. You lead; scale up or down as you need.",
+    "chips": [
+     "You lead",
+     "Scale up or down",
+     "Our method included"
+    ]
+   },
+   {
+    "id": "custom-solutions",
+    "name": "Custom Solutions",
+    "line": "Our Team, Your Outcome.",
+    "text": "We co-build the solution with your users, take it to production, then run it or hand it over. We own the outcome.",
+    "chips": [
+     "Co-built with users",
+     "To production",
+     "Run or hand over"
+    ]
+   },
+   {
+    "id": "our-method",
+    "name": "One Method",
+    "line": "Both Follow the Same Loop.",
+    "text": "Whichever way you work with us, every engagement moves through the same four steps, then goes round again as your needs grow.",
+    "steps": [
+     [
+      "Assess",
+      "Find where data and AI create the most value."
+     ],
+     [
+      "Co-build",
+      "Build with the people who will use it."
+     ],
+     [
+      "Run",
+      "Take it to production; run it or hand it over."
+     ],
+     [
+      "Improve",
+      "Measure use and outcomes, then go again."
+     ]
+    ]
+   }
+  ]
+ },
+ "why": {
+  "title": "Three Things That *Set Us Apart*.",
+  "items": [
+   {
+    "name": "We Connect Across Owners",
+    "text": "We join systems that belong to different organisations: banks and payment processors, group companies, 100+ programme partners. Open standards, consent built in."
+   },
+   {
+    "name": "We Co-Build Until It's Used",
+    "text": "We build with the people who will use it, two to four rounds per workflow, before anything scales. Adoption is designed in, not hoped for."
+   },
+   {
+    "name": "Enterprise and Public,\nSame Rigour",
+    "text": "Bank-grade engineering for payments and plants; field-tested design for public programmes. Each side makes us better at the other."
+   }
+  ]
+ },
+ "sectors": {
+  "title": "Two Worlds, *One Problem*.",
+  "support": "*Enterprises* and _Public Programmes_ both depend on data held by many different owners. We build for both.",
+  "enterprise": {
+   "label": "Enterprise",
+   "title": "Banking, Manufacturing and Retail",
+   "text": "Processor and bank files joined up, KPIs across plants and group companies, sales read alongside outside trend signals.",
+   "links": [
+    {
+     "label": "Banking and Payments",
+     "href": "/solutions/banking-payments/",
+     "icon": "bank"
+    },
+    {
+     "label": "Manufacturing",
+     "href": "/solutions/manufacturing/",
+     "icon": "factory"
+    },
+    {
+     "label": "Retail",
+     "href": "/solutions/retail/",
+     "icon": "retail"
+    }
+   ]
+  },
+  "public": {
+   "label": "Public Programmes",
+   "title": "Coaches, Officials and Field Teams",
+   "text": "Partner apps, government records and open networks, connected for the people doing the work on the ground.",
+   "links": [
+    {
+     "label": "Public Programmes",
+     "href": "/solutions/public-programmes/",
+     "icon": "public"
+    },
+    {
+     "label": "Education Analytics",
+     "href": "/case-studies/analytics-that-track-every-education-initiative/",
+     "icon": "pipes"
+    }
+   ]
+  }
+ },
+ "proof": {
+  "title": "Results Our Clients *Keep Building On*.",
+  "support": "One Story from Each Part of Our Work.",
+  "featured": [
+   {
+    "slug": "automated-settlement-engine-for-b2b-payment-facilitators",
+    "title": "Settlement to Funding, Fully Automated",
+    "text": "One merchant identity across every processor, and every payment traceable to its settlement."
+   },
+   {
+    "slug": "optimizing-cast-house-operations",
+    "title": "Less Fuel and Steadier Shifts in the Cast House",
+    "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork. Fuel oil fell by 3.16 litres a ton."
+   },
+   {
+    "slug": "medical-device-tracking-analytics",
+    "title": "Every Medical Device Tracked, Hospital by Hospital",
+    "text": "2,823 devices across 34 hospitals in one application, with analytics on how they are used."
+   },
+   {
+    "slug": "ai-cataloging-for-e-commerce-teams",
+    "title": "Product Attributes Written by AI",
+    "text": "Images and text become marketplace-ready attributes, at about 10% of the earlier cost."
+   },
+   {
+    "slug": "analytics-that-track-every-education-initiative",
+    "title": "From the Nation to the School",
+    "text": "The data lake and analytics behind a national learning platform, used by 12+ state governments."
+   }
+  ],
+  "more": {
+   "title": "Explore All Case Studies",
+   "text": "Banking and payments, manufacturing, retail and public programmes.",
+   "href": "/case-studies/"
+  }
+ },
+ "people": {
+  "title": "The People Who *Make It Happen*.",
+  "support": "Engineers, data scientists, designers and analysts who build with your people, not just for them. Different skills, one team around your problem.",
+  "skills": [
+   {
+    "name": "Data Engineering",
+    "icon": "pipes"
+   },
+   {
+    "name": "Data Science and ML",
+    "icon": "chart"
+   },
+   {
+    "name": "AI and Language Models",
+    "icon": "ai"
+   },
+   {
+    "name": "App Development",
+    "icon": "app"
+   },
+   {
+    "name": "Design and Research",
+    "icon": "design"
+   },
+   {
+    "name": "Business Analysis",
+    "icon": "analyst"
+   }
+  ],
+  "tools": [
+   {
+    "name": "Microsoft Azure",
+    "logo": "/img/tools/azure.svg"
+   },
+   {
+    "name": "AWS",
+    "logo": "/img/tools/aws.svg"
+   },
+   {
+    "name": "Databricks",
+    "logo": "/img/tools/databricks.svg"
+   },
+   {
+    "name": "Apache Spark",
+    "logo": "/img/tools/spark.svg"
+   },
+   {
+    "name": "Apache Kafka",
+    "logo": "/img/tools/kafka.svg"
+   },
+   {
+    "name": "Apache Airflow",
+    "logo": "/img/tools/airflow.svg"
+   },
+   {
+    "name": "Power BI",
+    "logo": "/img/tools/powerbi.svg"
+   },
+   {
+    "name": "Python",
+    "logo": "/img/tools/python.svg"
+   },
+   {
+    "name": "PostgreSQL",
+    "logo": "/img/tools/postgresql.svg"
+   },
+   {
+    "name": "React",
+    "logo": "/img/tools/react.svg"
+   }
+  ],
+  "photos": [
+   {
+    "src": "/img/team/team-1.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-2.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-3.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-4.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-5.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-6.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-7.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-8.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-9.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-10.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-11.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-12.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-13.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-14.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-15.webp",
+    "alt": "The Tibil team"
+   },
+   {
+    "src": "/img/team/team-16.webp",
+    "alt": "The Tibil team"
+   }
+  ],
+  "link": {
+   "label": "Meet the team",
+   "href": "/about-us/"
+  }
+ },
+ "corner": {
+  "title": "From the floor.",
+  "support": "Team's Corner: what our people are learning, building and celebrating, posted by the team.",
+  "link": {
+   "label": "Open Team's Corner",
+   "href": "/team-corner/"
+  }
+ },
+ "insights": {
+  "title": "Fresh Thinking on *Data and AI*."
+ },
+ "closing": {
+  "title": "Tell Us What You Need to *Decide*.",
+  "support": "We'll bring the right detail. Most conversations start with a two-hour working session with your team."
+ },
+ "clients": [
+  {
+   "name": "UltraTech Cement",
+   "logo": "/img/clients/ultratech-cement.webp"
+  },
+  {
+   "name": "Aditya Birla Fashion and Retail",
+   "logo": "/img/clients/aditya-birla-fashion-retail.webp"
+  },
+  {
+   "name": "Deloitte",
+   "logo": "/img/clients/deloitte.webp"
+  },
+  {
+   "name": "Adactin",
+   "logo": "/img/clients/adactin.webp"
+  },
+  {
+   "name": "Passport",
+   "logo": "/img/clients/passport.webp"
+  },
+  {
+   "name": "HP",
+   "logo": "/img/clients/hp.webp"
+  },
+  {
+   "name": "Toyota",
+   "logo": "/img/clients/toyota.webp"
+  },
+  {
+   "name": "Boost Payment Solutions",
+   "logo": "/img/clients/boost-payment-solutions.webp"
+  },
+  {
+   "name": "IBM",
+   "logo": "/img/clients/ibm.webp"
+  },
+  {
+   "name": "Bosch",
+   "logo": "/img/clients/bosch.webp"
+  },
+  {
+   "name": "Caterpillar",
+   "logo": "/img/clients/caterpillar.webp"
+  },
+  {
+   "name": "Bharat Financial Inclusion",
+   "logo": "/img/clients/bharat-financial-inclusion.webp"
+  },
+  {
+   "name": "Hindalco",
+   "logo": "/img/clients/hindalco.webp"
+  },
+  {
+   "name": "Muthoot Fincorp",
+   "logo": "/img/clients/muthoot-fincorp.webp"
+  },
+  {
+   "name": "Birla Carbon",
+   "logo": "/img/clients/birla-carbon.webp"
+  }
+ ],
+ "about": {
+  "meaning": {
+   "word": "TIBIL",
+   "say": "/ˈtiː-bil/",
+   "pos": "Noun",
+   "def": "Good (from old Mayan script)",
+   "beliefs": [
+    "Our work should be good by design: reliable and aligned with the customer’s business goals.",
+    "Our culture has to inspire inherent goodness in people.",
+    "Our impact has to create positive spirals in our operating environment."
+   ]
+  },
+  "timeline": [
+   [
+    "2009",
+    "We started with belief before scale."
+   ],
+   [
+    "2013",
+    "We embraced Big Data early and were chosen as a strategic partner by IBM."
+   ],
+   [
+    "2017",
+    "We matured into an end-to-end data-centric solutions provider and incorporated in the USA."
+   ],
+   [
+    "2019",
+    "Our open-architecture approach was recognised, reinforcing our belief that intelligence should be interoperable, not siloed."
+   ],
+   [
+    "2022",
+    "We merged with Appzui to strengthen mobile and digital execution."
+   ],
+   [
+    "2023",
+    "We incorporated in Australia, serving enterprises across regions."
+   ],
+   [
+    "2025",
+    "We deepened our commitment to AI as system-level change, not hype."
+   ]
+  ],
+  "facts": [
+   {
+    "value": "2009",
+    "label": "Building since"
+   },
+   {
+    "value": "~100",
+    "label": "Specialists"
+   },
+   {
+    "value": "3",
+    "label": "Countries"
+   },
+   {
+    "value": "4",
+    "label": "Sectors"
+   }
+  ]
+ },
+ "message": {
+  "statement": "Your people & data.\nOur experts & AI.\nWhen they *work as one*, ideas stop being projects and become *the way your business runs*.",
+  "trusted": "Trusted by"
+ },
+ "services": {
+  "title": "Data, AI and Application *Engineering*.",
+  "support": "From a First Look at Your Data to Apps in Everyday Use.",
+  "items": [
+   {
+    "name": "Data Maturity Assessment",
+    "icon": "assess",
+    "text": "We score where your data and AI stand across eight functional areas on a five-level scale, then agree what to fix first.",
+    "points": [
+     "8 functional areas",
+     "5-level scorecard",
+     "A prioritised roadmap"
+    ],
+    "more": "/services/data-maturity-assessment/"
+   },
+   {
+    "name": "Data Engineering",
+    "icon": "pipes",
+    "text": "Real-time and batch pipelines that bring data from many systems and owners into one platform your teams can trust.",
+    "points": [
+     "Real-time and batch pipelines",
+     "Lakehouse platforms",
+     "Quality checks at every stage"
+    ],
+    "more": "/services/"
+   },
+   {
+    "name": "Artificial Intelligence",
+    "icon": "ai",
+    "text": "Models that score risk, spot anomalies, forecast and read documents and images, tested with the people who act on them.",
+    "points": [
+     "Scoring and anomaly detection",
+     "Forecasting and optimisation",
+     "Document and image understanding"
+    ],
+    "more": "/services/"
+   },
+   {
+    "name": "Intelligent Applications",
+    "icon": "app",
+    "text": "Web and mobile apps, and conversational analytics, that put the answer where the work happens. Then we run and improve them.",
+    "points": [
+     "Web and mobile apps",
+     "Conversational analytics",
+     "Run, monitor, improve"
+    ],
+    "more": "/services/"
+   }
+  ],
+  "cta": {
+   "label": "Book a data maturity assessment",
+   "href": "#contact"
+  },
+  "link": {
+   "label": "More on our services",
+   "href": "/services/"
+  }
+ },
+ "problem": {
+  "title": "Decisions Are Made by People.\n*The Data They Need Sits in Systems No Single Owner Controls.*",
+  "people": [
+   {
+    "role": "The Risk Analyst",
+    "icon": "analyst",
+    "owners": [
+     "bank",
+     "connect",
+     "app"
+    ],
+    "text": "Clearing a payment needs data from processors, card networks and banks."
+   },
+   {
+    "role": "The Plant Head",
+    "icon": "factory",
+    "owners": [
+     "chart",
+     "pipes",
+     "factory"
+    ],
+    "text": "Choosing which line to fix means KPIs spread across facilities and platforms."
+   },
+   {
+    "role": "The Merchandiser",
+    "icon": "retail",
+    "owners": [
+     "chart",
+     "insight",
+     "retail"
+    ],
+    "text": "Picking next season's designs needs sales data and outside trend signals together."
+   },
+   {
+    "role": "The Coach",
+    "icon": "public",
+    "owners": [
+     "bank",
+     "handover",
+     "public"
+    ],
+    "text": "Helping a woman entrepreneur grow means brokering schemes, lenders and buyers by hand."
+   }
+  ]
+ },
+ "glance": {
+  "title": "Tibil at a *Glance*.",
+  "support": "Built in Bengaluru Since 2009. Accountable Where You Are.",
+  "stats": [
+   {
+    "value": 2009,
+    "label": "Data, AI and application engineering.",
+    "icon": "insight"
+   },
+   {
+    "value": 100,
+    "prefix": "~",
+    "label": "Specialists: engineers, data scientists and designers.",
+    "icon": "people"
+   },
+   {
+    "value": 3,
+    "label": "Registered and paying taxes in all three, with local contracts.",
+    "icon": "public"
+   },
+   {
+    "value": 4,
+    "label": "Banking, manufacturing, retail and public programmes.",
+    "icon": "connect"
+   }
+  ],
+  "places": [
+   "Bengaluru, India",
+   "Aurora, Illinois, USA",
+   "Epping, NSW, Australia"
+  ],
+  "link": {
+   "label": "More about us",
+   "href": "/about-us/"
+  }
+ }
 }

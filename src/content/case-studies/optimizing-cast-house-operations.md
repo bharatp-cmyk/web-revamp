@@ -1,18 +1,21 @@
 ---
 {
- "title": "Scheduling Analytics for Cast House Operations",
- "tag": "Manufacturing · Production planning · India",
- "summary": "An aluminium plant’s cast house planned remelt, transfer and casting by memory and phone calls, burning fuel while hot metal waited. Tibil built a constraint-based scheduling engine on live furnace data that plans every batch to the minute.",
+ "title": "Data-Driven Scheduling for Efficient Cast House Operations",
+ "tag": "Manufacturing · Production Planning · India",
+ "summary": "An aluminium plant's cast house planned remelt, transfer and casting by memory and phone calls, burning fuel while hot metal waited. Tibil built a scheduling engine on live furnace data that plans every batch, and fuel use fell by 3.16 litres a ton.",
  "sector": "manufacturing",
  "industry": "Manufacturing",
  "function": "Operations",
  "service": "Data science",
  "featured": true,
- "date": "2026-10-28",
+ "date": "2026-10-20",
  "visual": "timeline",
+ "cover": "/img/work/cast-house.webp",
+ "metric": "3.16 L/ton",
+ "metricLabel": "less fuel oil",
  "who": {
-  "title": "Who This Work Serves",
-  "subtitle": "Four stations hand hot metal to each other. The engine serves every person in that chain.",
+  "title": "Four Stations, One Line of Hot Metal",
+  "subtitle": "Scrap is recycled and remelted, alloyed in holding furnaces, then cast into rolling ingots across four casting stations.",
   "shape": "ladder",
   "nodes": [
    "Recycle",
@@ -22,96 +25,110 @@
   ],
   "cards": [
    {
-    "label": "The client",
-    "text": "Hindalco, Aditya Birla Group: a large aluminium plant running a continuous remelt, transfer and cast line."
+    "label": "The Plant",
+    "text": "Hindalco, Aditya Birla Group: a large aluminium plant running a continuous remelt, transfer and cast line.",
+    "icon": "factory"
    },
    {
-    "label": "End users",
-    "text": "Rolling mills that depend on ingots cast on time and to grade."
+    "label": "Shift In-Charges and Operators",
+    "text": "Plan and run each batch, and need casting to be ready on time and to grade.",
+    "icon": "team"
    },
    {
-    "label": "Teams using the data",
-    "text": "Operators, shift in-charges, heads of department and plant administrators."
+    "label": "Heads of Department",
+    "text": "Need one view of the whole line, and of how much fuel each batch uses.",
+    "icon": "analyst"
    }
   ]
  },
  "challenge": {
-  "title": "Four Stations, No Shared Plan",
-  "subtitle": "Casting at 8:00 meant melting from 3:00 or 4:00, but nothing tied casting readiness back to melt start times.",
+  "title": "Planning Ran on Memory",
+  "subtitle": "If casting was due at 8:00 AM, melting had to start by 3:00 or 4:00. Nothing tied the two together.",
   "story": [
-   "The casting team sets a time; the remelt furnace has to start hours earlier.",
-   "Each shift plans from experience and verbal coordination, with no view of remelt status.",
-   "Casting prep overruns, metal is held too long and the furnace keeps burning fuel."
+   "Each shift plans from its own experience, with no standard procedure.",
+   "The casting team can't see remelt status, so delays cascade silently.",
+   "The furnace keeps burning fuel while hot metal waits."
   ],
   "problems": [
    {
-    "title": "No Standard Planning",
-    "text": "No SOPs existed for remelt or recycle, so every shift planned differently."
+    "title": "No Standard Process Planning",
+    "text": "There were no standard operating procedures for remelt or recycle, so each shift planned differently.",
+    "icon": "assess"
    },
    {
-    "title": "Stations Worked in Silos",
-    "text": "Recycle, remelt, holding and casting had no shared visibility; delays cascaded silently."
+    "title": "Four Stations, No Coordination",
+    "text": "Recycle, remelt, holding and casting worked in silos, and key process tags were missing.",
+    "icon": "connect"
    },
    {
     "title": "Fuel Above Target",
-    "text": "Fuel oil ran at 48 L/ton against a 45 L/ton target, driven by avoidable holding time."
+    "text": "Fuel oil ran at 48 litres a ton against a target of 45, driven by avoidable holding time.",
+    "icon": "factory"
    }
   ],
   "objectives": [
    "Tie casting readiness back to melt start times",
-   "Plan every batch within shift, break and metallurgical constraints",
-   "Give all four stations one live view",
-   "Bring fuel oil consumption down to target"
+   "One shared, standard way to plan every shift",
+   "Bring fuel use down to the 45 litres a ton target",
+   "Give every station the same live view"
   ]
  },
  "built": {
   "title": "What Tibil Built",
-  "subtitle": "A scheduling engine built around this plant’s shifts, meal breaks, grades and moulds, fed by live furnace data.",
+  "subtitle": "A constraint-based scheduling engine built around this plant's shifts, meal breaks, metallurgical readiness and grade-level parameters.",
   "verb": "Built",
-  "visual": "app",
+  "visual": "rows",
   "features": [
    {
-    "title": "Optimized Plan Generation",
-    "text": "Enter grade, mould and equipment availability; get start and end times for every stage of every batch."
-   },
-   {
     "title": "Live Production Tracking",
-    "text": "Batch status, stage progress and fuel KPIs across all active batches."
+    "text": "Real-time batch status, stage-by-stage progress and fuel KPIs across every active batch.",
+    "icon": "chart"
    },
    {
-    "title": "Daily Reports",
-    "text": "Automated performance summaries to every head of department each day."
+    "title": "Optimised Plan Generation",
+    "text": "Enter grade, mould size and equipment availability, and get a batch-wise schedule for every stage.",
+    "icon": "outcome"
+   },
+   {
+    "title": "Plan Analytics",
+    "text": "Seven-day batch trends, daily average batch times and past schedules to learn from.",
+    "icon": "insight"
+   },
+   {
+    "title": "Daily Email Reports",
+    "text": "Performance summaries reach every head of department every 24 hours.",
+    "icon": "app"
    }
   ],
   "screen": {
-   "title": "Batch plan · today",
+   "title": "Today's casting plan",
    "rows": [
     {
-     "label": "Batch 14 · Remelt",
-     "value": "03:10 – 06:40",
-     "pct": 0
+     "label": "Batch 1 · Recycle",
+     "value": "03:10–04:40",
+     "pct": 100
     },
     {
-     "label": "Batch 14 · Transfer",
-     "value": "06:40 – 07:20",
-     "pct": 0
+     "label": "Batch 1 · Melt",
+     "value": "04:40–06:55",
+     "pct": 82
     },
     {
-     "label": "Batch 14 · Casting-1",
-     "value": "08:00 – 09:30",
-     "pct": 0
+     "label": "Batch 1 · Transfer",
+     "value": "06:55–07:20",
+     "pct": 40
     },
     {
-     "label": "Batch 15 · Remelt",
-     "value": "05:30 – 09:00",
-     "pct": 0
+     "label": "Batch 1 · Cast",
+     "value": "08:00–09:30",
+     "pct": 12
     }
    ]
   }
  },
  "how": {
-  "title": "How It Works",
-  "subtitle": "From furnace sensor to a shift-ready schedule.",
+  "title": "From Furnace Data to a Shift-Ready Plan",
+  "subtitle": "Live process data and a few inputs from the shift become a schedule for every stage.",
   "steps": [
    {
     "title": "Connect",
@@ -123,11 +140,11 @@
    },
    {
     "title": "Input",
-    "text": "The shift in-charge enters production requirement and alloy grade per batch."
+    "text": "The shift in-charge enters the production requirement and alloy grade per batch."
    },
    {
     "title": "Schedule",
-    "text": "A greedy heuristic sequences recycling, melting, transfer and two casting stages under all plant constraints."
+    "text": "Recycling, melting, transfer and two casting stages are sequenced under every plant constraint."
    },
    {
     "title": "Track",
@@ -141,56 +158,53 @@
     "Kepware OPC UA",
     "Azure PostgreSQL",
     "Flow-shop scheduling model",
-    "Streamlit interface with role-based access"
+    "Streamlit app with role-based access"
    ]
   }
  },
  "outcomes": {
-  "title": "What Changed",
-  "subtitle": "Shift operations moved from memory-driven to system-driven, with the same plant and shifts.",
+  "title": "From Memory-Driven to System-Driven",
+  "subtitle": "Every shift now plans the same way, from the same data, and the plan can be reviewed and improved.",
   "stats": [
    {
-    "value": "−3.16 L/ton",
-    "label": "Fuel oil consumption"
+    "value": "3.16 L/ton",
+    "label": "less fuel oil: from 48 to the 45 litres a ton target"
    },
    {
-    "value": "+198 t",
-    "label": "Monthly throughput gain"
+    "value": "+198 tons",
+    "label": "a month from the same capacity and shifts"
    },
    {
     "value": "1.44 lakh L",
-    "label": "Fuel saved per year"
-   },
-   {
-    "value": "100%",
-    "label": "Process visibility"
+    "label": "of fuel oil saved a year at 4,000 tons a month"
    }
   ],
   "cards": [
    {
-    "title": "Fuel Target Met",
-    "text": "From 48 L/ton to the 45 L/ton target: about 12,000 litres less fuel each month at 4,000 tons."
+    "title": "Target Fuel Use Reached",
+    "text": "Fuel oil came down from 48 litres a ton to the 45 litres a ton target.",
+    "icon": "factory"
    },
    {
-    "title": "More Casting",
-    "text": "From 9.56 to 10 casting drops a day, each 15 tons, from the same capacity."
+    "title": "More Casting Drops",
+    "text": "From 9.56 to 10 casting drops a day, each of 15 tons.",
+    "icon": "chart"
    },
    {
     "title": "One Control Tower",
-    "text": "Verbal coordination across four stations replaced by one shared view."
+    "text": "Supervisors watch the full remelt, recycle and cast flow on one screen.",
+    "icon": "connect"
    },
    {
-    "title": "Plans You Can Improve",
-    "text": "Seven-day trends and schedule history make every shift comparable."
+    "title": "Consistent Shifts",
+    "text": "Every shift plans the same way, with a record that can be reviewed.",
+    "icon": "rigour"
    }
   ]
  },
  "closing": {
-  "question": "Is your production line planned by experience alone?",
-  "offer": "We can map your constraints and show what a data-driven schedule would change."
- },
- "metric": "−3.16 L/ton",
- "metricLabel": "Fuel oil consumption",
- "cover": "/img/work/cast-house.webp"
+  "question": "Is Your Line Still Planned Shift by Shift?",
+  "offer": "We can map one production flow with you and show where the waiting time goes."
+ }
 }
 ---

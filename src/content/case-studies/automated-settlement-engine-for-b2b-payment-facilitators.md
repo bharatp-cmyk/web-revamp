@@ -1,8 +1,8 @@
 ---
 {
- "title": "Automated Settlement Platform for B2B Payment Facilitators",
- "tag": "Banking and payments · Settlement and reconciliation · USA",
- "summary": "A B2B payment facilitator ran daily reconciliation on spreadsheets and saw one merchant as two whenever it used two processors. Tibil built a straight-through settlement engine with one merchant identity and full payment-to-settlement traceability.",
+ "title": "Automated Settlement Engine for B2B Payment Facilitators",
+ "tag": "Banking and Payments · Settlement and Reconciliation · USA",
+ "summary": "A B2B payment facilitator saw one merchant as two whenever it used two processors, and ran daily reconciliation on spreadsheets. Tibil built a straight-through settlement engine with one merchant identity and full payment-to-settlement traceability.",
  "sector": "banking-payments",
  "industry": "Payments",
  "function": "Operations",
@@ -10,9 +10,12 @@
  "featured": true,
  "date": "2026-10-28",
  "visual": "pipeline",
+ "cover": "/img/work/settlement.webp",
+ "metric": "",
+ "metricLabel": "",
  "who": {
-  "title": "Who This Work Serves",
-  "subtitle": "Money moves from buyers through processors to sub-merchants. The engine keeps every step traceable.",
+  "title": "Money That Moves Through Many Processors",
+  "subtitle": "Payments flow from buyers through several processors to sub-merchants. Every step has to be traceable.",
   "shape": "hub",
   "nodes": [
    "Worldpay",
@@ -23,22 +26,25 @@
   ],
   "cards": [
    {
-    "label": "The client",
-    "text": "A B2B PayFac managing sub-merchants across multiple acquirers."
+    "label": "The Payment Facilitator",
+    "text": "Manages sub-merchants across several acquirers and carries the risk when money can't be traced.",
+    "icon": "bank"
    },
    {
-    "label": "End users",
-    "text": "Sub-merchants who need to be funded accurately and on time."
+    "label": "Sub-Merchants",
+    "text": "Need to be funded accurately and on time, whichever processor they use.",
+    "icon": "retail"
    },
    {
-    "label": "Teams using the data",
-    "text": "Settlement teams, finance managers and operations heads."
+    "label": "Operations and Finance",
+    "text": "Settlement teams, finance managers and operations heads who reconcile every day and close every month.",
+    "icon": "analyst"
    }
   ]
  },
  "challenge": {
   "title": "One Merchant, Many Records",
-  "subtitle": "A merchant on two processors existed as two entities, and every untraceable payment became an IT ticket.",
+  "subtitle": "A merchant on two processors existed as two entities, and every untraceable payment became an IT request.",
   "story": [
    "A merchant joins a second processor and gets a second ID in a separate table.",
    "Daily PayFac and ACH runs are stitched together across spreadsheets by hand.",
@@ -47,21 +53,24 @@
   "problems": [
    {
     "title": "Merchants Split Across Processors",
-    "text": "The same merchant on Worldpay and Airwallex had different IDs with no connection."
+    "text": "The same merchant on Worldpay and Airwallex had different IDs, separate tables and no connection.",
+    "icon": "connect"
    },
    {
-    "title": "Spreadsheet Operations",
-    "text": "Daily reconciliation relied on manual reformatting and offline calculations with no checks."
+    "title": "Daily Work Built on Spreadsheets",
+    "text": "Reconciliation relied on manual reformatting and offline calculations, with no automated checks.",
+    "icon": "chart"
    },
    {
-    "title": "Blind Month-End",
-    "text": "Tracing transactions to settlements and fee transfers to the FBO account was manual."
+    "title": "A Blind Month-End",
+    "text": "Tracing transactions to settlements, and fee transfers to the FBO account, was manual.",
+    "icon": "assess"
    }
   ],
   "objectives": [
    "One master merchant ID across all processors",
    "Automatic routing, adjustment and aggregation",
-   "Automated daily and monthly reconciliation",
+   "Daily and monthly reconciliation without manual input",
    "Drill back from any payment to its settlement"
   ]
  },
@@ -73,15 +82,23 @@
   "features": [
    {
     "title": "Unified Merchant Onboarding",
-    "text": "New processors attach to the existing merchant record; the same merchant never exists twice."
+    "text": "New processors attach to the existing merchant record. The same merchant never exists twice.",
+    "icon": "connect"
+   },
+   {
+    "title": "Merchant-Level Roll-Up",
+    "text": "Volumes, settlements and funding from every processor add up at the merchant level automatically.",
+    "icon": "chart"
    },
    {
     "title": "Funding and ACH Execution",
-    "text": "Processor-specific funding instructions generate automatically and submit via ACH or API."
+    "text": "Processor-specific funding instructions generate on every run and submit via ACH or API.",
+    "icon": "pipes"
    },
    {
     "title": "Reconciliation and Reporting",
-    "text": "Daily and monthly reconciliation run automatically, with audit-ready reports."
+    "text": "Daily and monthly reconciliation run on their own, with audit-ready reports.",
+    "icon": "rigour"
    }
   ],
   "screen": {
@@ -90,28 +107,28 @@
     {
      "label": "Worldpay",
      "value": "Settled",
-     "pct": 0
+     "pct": 100
     },
     {
      "label": "Airwallex",
      "value": "Settled",
-     "pct": 0
+     "pct": 100
     },
     {
      "label": "Elavon",
      "value": "Funding",
-     "pct": 0
+     "pct": 64
     },
     {
      "label": "FBO transfer",
      "value": "Traced",
-     "pct": 0
+     "pct": 100
     }
    ]
   }
  },
  "how": {
-  "title": "How It Works",
+  "title": "How a Payment Is Settled",
   "subtitle": "From payment request to a reconciled, traceable settlement.",
   "steps": [
    {
@@ -120,11 +137,11 @@
    },
    {
     "title": "Route",
-    "text": "A scheduler sends each payment request to the correct processor automatically."
+    "text": "A scheduler sends each payment request to the correct processor."
    },
    {
     "title": "Process",
-    "text": "Referral, parsing, adjustments and aggregation run in-pipeline across four settlement types."
+    "text": "Referral, parsing, adjustments and aggregation run in the pipeline across four settlement types."
    },
    {
     "title": "Fund",
@@ -132,14 +149,15 @@
    },
    {
     "title": "Reconcile",
-    "text": "Daily and monthly reconciliation run on their own, with every FBO movement traceable."
+    "text": "Daily and monthly reconciliation run without manual input; every FBO movement is traceable."
    }
   ],
   "panel": {
    "kind": "architecture",
-   "title": "Processor-agnostic from day one",
+   "title": "Processor-Agnostic From Day One",
    "items": [
     "Master Merchant ID",
+    "Worldpay, Airwallex, Elavon and more",
     "Settlement types NS, GN, CD, CB",
     "ACH and API funding",
     "End-to-end drill-back"
@@ -147,34 +165,35 @@
   }
  },
  "outcomes": {
-  "title": "What Changed",
+  "title": "Settlement That Closes on Facts",
   "subtitle": "Settlement moved from spreadsheet-assembled to pipeline-driven and fully traceable.",
   "stats": [],
   "cards": [
    {
     "title": "Single Merchant View",
-    "text": "All processor activity rolls up under one ID, without manual stitching."
+    "text": "A merchant on Worldpay, Airwallex and Elavon appears as one entity, with all activity under one ID.",
+    "icon": "connect"
    },
    {
     "title": "Full Traceability",
-    "text": "Every payment links to its settlement record and downstream ACH entry."
+    "text": "Every payment links to its settlement record and downstream ACH entry.",
+    "icon": "rigour"
    },
    {
-    "title": "Month-End Closed on Facts",
-    "text": "Monthly reconciliation is automated and fee transfers are traceable."
+    "title": "Month-End Closed, Not Estimated",
+    "text": "Monthly reconciliation is automated and fee transfers to the FBO account are traceable.",
+    "icon": "chart"
    },
    {
     "title": "Exceptions Without IT",
-    "text": "Operations resolve exceptions themselves instead of raising database changes."
+    "text": "Operations resolve exceptions themselves instead of raising database changes.",
+    "icon": "outcome"
    }
   ]
  },
  "closing": {
-  "question": "Does your month-end still close on estimates?",
+  "question": "Does Your Month-End Still Close on Estimates?",
   "offer": "We can trace one of your payments end to end and show where the gaps are."
- },
- "metric": "",
- "metricLabel": "",
- "cover": "/img/work/settlement.webp"
+ }
 }
 ---

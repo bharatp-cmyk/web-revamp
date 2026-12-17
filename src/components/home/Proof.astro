@@ -10,6 +10,7 @@ import CaseVisual from '../case/CaseVisual.astro';
 import Icon from '../ui/Icon.astro';
 const p = home.proof as any;
 const all = await getCollection('case-studies', ({ data }) => !data.draft);
+const sectorName: Record<string, string> = { 'banking-payments': 'Banking and Payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public Programmes', other: 'Other' };
 const cards = p.featured.map((f: any) => ({ ...f, c: all.find((x) => x.id === f.slug) })).filter((f: any) => f.c);
 ---
 <section class="prf bg-blue" id="work" data-rail="Our work">
@@ -22,7 +23,7 @@ const cards = p.featured.map((f: any) => ({ ...f, c: all.find((x) => x.id === f.
       {cards.map((f: any) => (
         <a class="card big" href={url(`/case-studies/${f.c.id}/`)}>
           <div class="vis">{f.c.data.cover ? <img src={url(f.c.data.cover)} alt="" loading="lazy" /> : <CaseVisual type={f.c.data.visual} />}</div>
-          <div class="bd"><span class="tag">{f.category}</span><h3>{f.title}</h3><p>{f.text}</p><span class="rm">Read the full case study <span class="arr">→</span></span></div>
+          <div class="bd"><span class="tag">{sectorName[f.c.data.sector]}</span><h3>{f.title}</h3><p>{f.text}</p><span class="rm">Read the full case study <span class="arr">→</span></span></div>
         </a>
       ))}
       <a class="card more" href={url(p.more.href)}>

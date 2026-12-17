@@ -1,56 +1,66 @@
 ---
-// OUR WORK: every case study in src/content/case-studies/, with filters by sector, function and service.
+// OUR WORK: every case study in src/content/case-studies/, filtered by solution (sector).
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/ui/PageHead.astro';
+import CaseVisual from '../../components/case/CaseVisual.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../../scripts/url';
 const items = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const names: Record<string, string> = { 'banking-payments': 'Banking and payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public programmes', other: 'Other industries' };
-const uniq = (xs: (string | undefined)[]) => [...new Set(xs.filter(Boolean))] as string[];
-const sectors = uniq(items.map((i) => i.data.sector)), fns = uniq(items.map((i) => i.data.function)), svs = uniq(items.map((i) => i.data.service));
+const names: Record<string, string> = { 'banking-payments': 'Banking and Payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public Programmes', other: 'Other' };
+const icons: Record<string, string> = { 'banking-payments': 'bank', manufacturing: 'factory', retail: 'retail', 'public-programmes': 'public', other: 'insight' };
+const sectors = Object.keys(names).filter((s) => items.some((i) => i.data.sector === s));
 ---
 <Base title="Our work" description="Case studies across banking and payments, manufacturing, retail and public programmes.">
-  <PageHead title="Our work." support="Each story covers who the work serves, what was going wrong, what Tibil built and what changed." crumb="Case studies" />
-  <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
-    <div class="flt" id="flt">
-      <div><span>Sector</span><button data-f="sector" data-v="" class="on">All</button>{sectors.map((s) => <button data-f="sector" data-v={s}>{names[s]}</button>)}</div>
-      <div><span>Function</span><button data-f="function" data-v="" class="on">All</button>{fns.map((s) => <button data-f="function" data-v={s}>{s}</button>)}</div>
-      <div><span>Service</span><button data-f="service" data-v="" class="on">All</button>{svs.map((s) => <button data-f="service" data-v={s}>{s}</button>)}</div>
+  <section class="w top">
+    <h1 class="rv">Results Our Clients <em>Keep Building On</em>.</h1>
+    <p class="sup fade">Who the work serves, why it was needed, what Tibil built and what changed.</p>
+    <div class="flt fade" id="flt">
+      <button data-v="" class="on">All</button>
+      {sectors.map((s) => <button data-v={s}><Icon name={icons[s]} size={22} />{names[s]}</button>)}
     </div>
-    <p class="count" id="count">{items.length} case studies</p>
+  </section>
+  <section class="w list">
     <div class="grid">
-      {items.map((c) => (
-        <a class="cc" href={url(`/case-studies/${c.id}/`)} data-sector={c.data.sector} data-function={c.data.function} data-service={c.data.service}>
-          <span class="tag">{c.data.tag}</span>
-          {c.data.metric && <b class="mt">{c.data.metric}<small>{c.data.metricLabel}</small></b>}
-          <h2>{c.data.title}</h2><p>{c.data.summary}</p><span class="sv">Read the story <span class="arr">→</span></span>
+      {items.map((c, i) => (
+        <a class="cc fade" href={url(`/case-studies/${c.id}/`)} data-sector={c.data.sector} style={`--i:${i % 3}`}>
+          <div class="im">{c.data.cover ? <img src={url(c.data.cover)} alt="" loading="lazy" /> : <CaseVisual type={c.data.visual} />}</div>
+          <div class="bd">
+            <span class="tg">{names[c.data.sector]}</span>
+            <h2>{c.data.title}</h2>
+            <p>{c.data.summary}</p>
+            <span class="rm">Read the full case study <span class="arr">→</span></span>
+          </div>
         </a>
       ))}
     </div>
   </section>
 </Base>
 <style>
-.flt{display:grid;gap:12px;margin-bottom:24px}.flt div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.flt span{font:12px var(--mono);color:var(--ink3);width:80px}
-.flt button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
-.flt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.count{font:13px var(--mono);color:var(--ink3);margin:0 0 18px}
+.top{padding-top:clamp(110px,15vh,150px)}
+.top h1{font-size:clamp(36px,4.2vw,64px);line-height:1.04;max-width:18ch}.top h1 em{font-style:normal;color:var(--blue)}
+.top .sup{margin-top:14px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(22px,4vh,36px)}
+.flt button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;min-height:42px;padding:0 16px;border-radius:99px;border:0;background:#fff;box-shadow:0 0 0 1px #D3DFF6;color:var(--ink);cursor:pointer;transition:background .25s,box-shadow .25s}
+.flt button:hover{box-shadow:0 0 0 1px #A9C2F5}
+.flt button.on{background:var(--blue);color:#fff;box-shadow:none}
+.list{padding-top:clamp(24px,4vh,40px);padding-bottom:clamp(80px,12vh,140px)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.cc{display:flex;flex-direction:column;gap:10px;min-height:240px;text-decoration:none;background:var(--surf);border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:24px;transition:transform .5s var(--ease),box-shadow .5s}
-.cc:hover{transform:translateY(-5px);box-shadow:0 30px 60px -40px rgba(11,21,51,.4),0 0 0 1px var(--line)}
-.cc h2{font-size:21px;letter-spacing:-.02em;line-height:1.25}.cc p{margin:0;font-size:15px;color:var(--ink2)}.cc .sv{margin-top:auto;padding-top:6px;font-weight:500;color:var(--blue)}
-.mt{font-size:34px;font-weight:500;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}.mt small{display:block;font-size:13px;letter-spacing:0;margin-top:4px;color:var(--ink2);-webkit-text-fill-color:var(--ink2)}
+.cc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #D3DFF6;transition:transform .4s var(--ease),box-shadow .4s;transition-delay:calc(var(--i)*.08s)}
+.cc:hover{transform:translateY(-5px);box-shadow:0 0 0 1px #A9C2F5,0 26px 50px -30px rgba(7,81,255,.4)}.cc:hover .arr{transform:translateX(4px)}
+.im{aspect-ratio:16/9;background:#0B1533;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}.cc:hover .im img{transform:scale(1.04)}
+.im :global(.cv){height:100%;aspect-ratio:auto!important;border-radius:0!important}
+.bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tg{font-size:13px;font-weight:500;color:var(--blue)}
+.cc h2{font-size:19px;letter-spacing:-.02em;line-height:1.25}.cc p{margin:0;font-size:15px;color:var(--ink2)}
+.rm{margin-top:auto;padding-top:6px;font-weight:500;color:var(--blue)}.arr{display:inline-block;transition:transform .25s}
 .cc.hide{display:none}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style>
 <script>
-  const f: Record<string, string> = { sector: '', function: '', service: '' };
   const cards = [...document.querySelectorAll<HTMLElement>('.cc')];
   document.getElementById('flt')!.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('button'); if (!b) return;
-    f[b.dataset.f!] = b.dataset.v!;
     b.parentElement!.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    let n = 0; cards.forEach((c) => { const ok = Object.entries(f).every(([k, v]) => !v || c.dataset[k] === v); c.classList.toggle('hide', !ok); if (ok) n++; });
-    document.getElementById('count')!.textContent = `${n} case ${n === 1 ? 'study' : 'studies'}`;
+    cards.forEach((c) => c.classList.toggle('hide', !!b.dataset.v && c.dataset.sector !== b.dataset.v));
   });
 </script>
