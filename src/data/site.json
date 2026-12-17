@@ -12,27 +12,27 @@
     "clarity": ""
   },
   "nav": [
-    {
-      "label": "Solutions",
-      "href": "#solutions"
-    },
-    {
-      "label": "Services",
-      "href": "#how"
-    },
-    {
-      "label": "Our work",
-      "href": "#work"
-    },
-    {
-      "label": "Insights",
-      "href": "#insights"
-    },
-    {
-      "label": "About",
-      "href": "#glance"
-    }
-  ],
+  {
+    "label": "Services",
+    "href": "#how"
+  },
+  {
+    "label": "Solutions",
+    "href": "#solutions"
+  },
+  {
+    "label": "Our work",
+    "href": "#work"
+  },
+  {
+    "label": "About",
+    "href": "#glance"
+  },
+  {
+    "label": "Insights",
+    "href": "#insights"
+  }
+],
   "cta": {
     "label": "Talk to us",
     "href": "/contact-us/"
