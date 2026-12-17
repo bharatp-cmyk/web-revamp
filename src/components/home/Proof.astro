@@ -10,7 +10,7 @@ import CaseVisual from '../case/CaseVisual.astro';
 import Icon from '../ui/Icon.astro';
 const p = home.proof as any;
 const all = await getCollection('case-studies', ({ data }) => !data.draft);
-const sectorName: Record<string, string> = { 'banking-payments': 'Banking and Payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public Programmes', other: 'Other' };
+const sectorName: Record<string, string> = { 'banking-payments': 'Banking and Payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public Programmes', healthcare: 'Healthcare', other: 'Other' };
 const cards = p.featured.map((f: any) => ({ ...f, c: all.find((x) => x.id === f.slug) })).filter((f: any) => f.c);
 ---
 <section class="prf bg-blue" id="work" data-rail="Our work">

@@ -1,9 +1,9 @@
 ---
 {
  "title": "Medical Device Tracking and Analytics in Australian Hospitals",
- "tag": "Manufacturing · Medical Devices · Australia and New Zealand",
+ "tag": "Healthcare · Medical Devices · Australia and New Zealand",
  "summary": "A medical equipment manufacturer was losing devices once they left the warehouse. Tibil built an application that tracks all 2,823 devices across 34 hospitals, with analytics on how they are used.",
- "sector": "manufacturing",
+ "sector": "healthcare",
  "industry": "Medical equipment",
  "function": "Operations",
  "service": "Intelligent applications",

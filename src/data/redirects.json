@@ -55,9 +55,12 @@
     "/author/vidyasagar-htibilsolutions-com/": "/about-us/",
     "/author/admin/": "/about-us/"
   },
-  "/function/operations/ai-cataloging-for-e-commerce-teams-to-automate-attributes-and-reduce-costs/": "/case-studies/ai-cataloging-for-e-commerce-teams/",
+  "/function/operations/ai-cataloging-for-e-commerce-teams-to-automate-attributes-and-reduce-costs/": "/case-studies/",
   "/industry/healthcare/medical-device-tracking-analytics/": "/case-studies/medical-device-tracking-analytics/",
   "/government/analytics-that-track-every-education-initiative/": "/case-studies/analytics-that-track-every-education-initiative/",
   "/case-studies/banking-device-lifecycle-management-system/": "/case-studies/",
-  "/case-studies/shikshalokam-education-data-platform/": "/case-studies/analytics-that-track-every-education-initiative/"
+  "/case-studies/shikshalokam-education-data-platform/": "/case-studies/analytics-that-track-every-education-initiative/",
+  "/case-studies/automated-settlement-engine-for-b2b-payment-facilitators/": "/case-studies/",
+  "/case-studies/optimizing-cast-house-operations/": "/case-studies/",
+  "/case-studies/ai-cataloging-for-e-commerce-teams/": "/case-studies/"
 }

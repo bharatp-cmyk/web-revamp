@@ -6,8 +6,8 @@ import Icon from '../../components/ui/Icon.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../../scripts/url';
 const items = (await getCollection('case-studies', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const names: Record<string, string> = { 'banking-payments': 'Banking and Payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public Programmes', other: 'Other' };
-const icons: Record<string, string> = { 'banking-payments': 'bank', manufacturing: 'factory', retail: 'retail', 'public-programmes': 'public', other: 'insight' };
+const names: Record<string, string> = { 'banking-payments': 'Banking and Payments', manufacturing: 'Manufacturing', retail: 'Retail', 'public-programmes': 'Public Programmes', healthcare: 'Healthcare', other: 'Other' };
+const icons: Record<string, string> = { 'banking-payments': 'bank', manufacturing: 'factory', retail: 'retail', 'public-programmes': 'public', healthcare: 'people', other: 'insight' };
 const sectors = Object.keys(names).filter((s) => items.some((i) => i.data.sector === s));
 ---
 <Base title="Our work" description="Case studies across banking and payments, manufacturing, retail and public programmes.">

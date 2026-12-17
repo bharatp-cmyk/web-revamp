@@ -178,24 +178,9 @@
   "support": "One Story from Each Part of Our Work.",
   "featured": [
    {
-    "slug": "automated-settlement-engine-for-b2b-payment-facilitators",
-    "title": "Settlement to Funding, Fully Automated",
-    "text": "One merchant identity across every processor, and every payment traceable to its settlement."
-   },
-   {
-    "slug": "optimizing-cast-house-operations",
-    "title": "Less Fuel and Steadier Shifts in the Cast House",
-    "text": "A scheduling engine on live furnace data replaced shift-by-shift guesswork. Fuel oil fell by 3.16 litres a ton."
-   },
-   {
     "slug": "medical-device-tracking-analytics",
     "title": "Every Medical Device Tracked, Hospital by Hospital",
     "text": "2,823 devices across 34 hospitals in one application, with analytics on how they are used."
-   },
-   {
-    "slug": "ai-cataloging-for-e-commerce-teams",
-    "title": "Product Attributes Written by AI",
-    "text": "Images and text become marketplace-ready attributes, at about 10% of the earlier cost."
    },
    {
     "slug": "analytics-that-track-every-education-initiative",
@@ -205,7 +190,7 @@
   ],
   "more": {
    "title": "Explore All Case Studies",
-   "text": "Banking and payments, manufacturing, retail and public programmes.",
+   "text": "Healthcare and public programmes, with more on the way.",
    "href": "/case-studies/"
   }
  },

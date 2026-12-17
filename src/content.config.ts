@@ -2,7 +2,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const sector = z.enum(['banking-payments', 'manufacturing', 'retail', 'public-programmes', 'other']);
+const sector = z.enum(['banking-payments', 'manufacturing', 'retail', 'public-programmes', 'healthcare', 'other']);
 
 export const collections = {
   'case-studies': defineCollection({
@@ -13,17 +13,17 @@ export const collections = {
       metric: z.string().default(''), metricLabel: z.string().default(''), cover: z.string().default(''),
       visual: z.enum(['gauge', 'timeline', 'pipeline', 'graph', 'map', 'chat', 'scan', 'grid', 'rank']).default('pipeline'),
       who: z.object({ title: z.string(), subtitle: z.string(), shape: z.enum(['cycle', 'ladder', 'hub']), nodes: z.array(z.string()),
-        cards: z.array(z.object({ label: z.string(), text: z.string(), icon: z.string().optional() })) }),
+        cards: z.array(z.object({ label: z.string(), text: z.string(), icon: z.string().optional() })) }).optional(),
       challenge: z.object({ title: z.string(), subtitle: z.string(), story: z.array(z.string()),
-        problems: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string().optional() })), objectives: z.array(z.string()) }),
+        problems: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string().optional() })), objectives: z.array(z.string()) }).optional(),
       built: z.object({ title: z.string(), subtitle: z.string(), verb: z.enum(['Built', 'Recommended']), visual: z.string(),
         features: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string().optional() })),
-        screen: z.object({ title: z.string(), rows: z.array(z.object({ label: z.string(), value: z.string(), pct: z.number() })) }) }),
+        screen: z.object({ title: z.string(), rows: z.array(z.object({ label: z.string(), value: z.string(), pct: z.number() })) }) }).optional(),
       how: z.object({ title: z.string(), subtitle: z.string(), steps: z.array(z.object({ title: z.string(), text: z.string() })),
-        panel: z.object({ kind: z.enum(['architecture', 'technology', 'timeline']), title: z.string(), items: z.array(z.string()) }) }),
+        panel: z.object({ kind: z.enum(['architecture', 'technology', 'timeline']), title: z.string(), items: z.array(z.string()) }) }).optional(),
       outcomes: z.object({ title: z.string(), subtitle: z.string(), stats: z.array(z.object({ value: z.string(), label: z.string() })),
-        cards: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string().optional() })) }),
-      closing: z.object({ question: z.string(), offer: z.string() }),
+        cards: z.array(z.object({ title: z.string(), text: z.string(), icon: z.string().optional() })) }).optional(),
+      closing: z.object({ question: z.string(), offer: z.string() }).optional(),
     }),
   }),
   solutions: defineCollection({
