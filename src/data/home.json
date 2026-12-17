@@ -596,23 +596,23 @@
     "stats": [
       {
         "value": 2009,
-        "label": "From a first look at your data to apps in everyday use.",
+        "label": "Data, AI and application engineering.",
         "icon": "insight"
       },
       {
         "value": 100,
         "prefix": "~",
-        "label": "Engineers, data scientists and designers, delivering from Bengaluru.",
+        "label": "Specialists: engineers, data scientists and designers.",
         "icon": "people"
       },
       {
         "value": 3,
-        "label": "Countries with local contracts",
+        "label": "Registered and paying taxes in all three, with local contracts.",
         "icon": "public"
       },
       {
         "value": 4,
-        "label": "Banking, Manufacturing, Retail and Public Programmes.",
+        "label": "Banking, manufacturing, retail and public programmes.",
         "icon": "connect"
       }
     ],
