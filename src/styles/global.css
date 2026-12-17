@@ -53,3 +53,6 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{max-width:100%;display:block
 /* second title colour: write _words_ in home.json */
 em.v,.sup em.v{color:#7A45F0}
 .sup em{font-style:normal;font-weight:500;color:var(--blue)}
+
+/* title with its support line stacked underneath (no text in the top-right corner) */
+.stk{margin-bottom:clamp(24px,4.5vh,48px)}.stk .sup{margin-top:14px;max-width:56ch}

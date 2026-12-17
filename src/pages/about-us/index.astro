@@ -30,7 +30,7 @@ const photos = [3, 8, 13, 4, 15, 10];
   </section>
 
   <!-- 2 · THE NAME -->
-  <section class="sec name">
+  <section class="sec fit name">
     <div class="w mean">
       <div class="dict fade">
         <b>{a.meaning.word}</b>
@@ -48,7 +48,7 @@ const photos = [3, 8, 13, 4, 15, 10];
   </section>
 
   <!-- 3 · WHAT WE SET OUT TO CHANGE -->
-  <section class="sec chg">
+  <section class="sec fit chg">
     <div class="w">
       <h2 class="rv" set:html={acc(A.change.title)} />
       <div class="cols">
@@ -68,7 +68,7 @@ const photos = [3, 8, 13, 4, 15, 10];
   <Glance more={false} name={false} />
 
   <!-- 5 · JOURNEY -->
-  <section class="sec jr">
+  <section class="sec fit jr">
     <div class="w">
       <h2 class="rv" set:html={acc(A.journey.title)} />
       <div class="track" id="track">
@@ -87,9 +87,9 @@ const photos = [3, 8, 13, 4, 15, 10];
   <Why />
 
   <!-- 7 · LEADERSHIP -->
-  <section class="sec ld" id="leadership">
+  <section class="sec fit ld" id="leadership">
     <div class="w">
-      <div class="hrow"><h2 class="rv" set:html={acc(A.leaders.title)} /><p class="sup fade">{A.leaders.support}</p></div>
+      <div class="stk"><h2 class="rv" set:html={acc(A.leaders.title)} /><p class="sup fade">{A.leaders.support}</p></div>
       <div class="grid">
         {A.leaders.people.map((p: any, i: number) => (
           <article class="pp fade" style={`transition-delay:${(i % 4) * 80}ms`}>
@@ -105,7 +105,7 @@ const photos = [3, 8, 13, 4, 15, 10];
   </section>
 
   <!-- 8 · JOIN US -->
-  <section class="sec join">
+  <section class="sec fit join">
     <div class="w jg">
       <div><h2 class="rv" set:html={acc(A.join.title)} /><p class="sup fade">{A.join.support}</p><a class="btn mag fade" href={url(A.join.cta.href)}>{A.join.cta.label} <span class="arr">→</span></a></div>
       <div class="strip" aria-hidden="true"><div class="sq">{[...Array(16)].map((_, i) => <img src={url(`/img/team/team-${i + 1}.webp`)} alt="" loading="lazy" />)}{[...Array(16)].map((_, i) => <img src={url(`/img/team/team-${i + 1}.webp`)} alt="" loading="lazy" />)}</div></div>
@@ -172,12 +172,17 @@ const photos = [3, 8, 13, 4, 15, 10];
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .pp{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #E3DAFB;transition:transform .5s var(--ease),box-shadow .5s}
 .pp:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(122,69,240,.6),0 0 0 1px #E3DAFB}
-.ph{aspect-ratio:1;background:#B79DF0;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s var(--ease)}
+.ph{aspect-ratio:auto;height:clamp(200px,calc((100svh - 470px)/2),260px);background:#B79DF0;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s var(--ease)}
 .pp:hover .ph img{transform:scale(1.05)}
 .pb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
 .pb h3{font-size:17px;margin:0 0 2px}.pb span{font-size:14px;color:var(--ink2)}
 .li{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#EEF4FF;transition:background .3s}
 .li svg{width:18px;height:18px;fill:#0A66C2}.li:hover{background:#0A66C2}.li:hover svg{fill:#fff}
+@media(max-height:860px) and (min-width:1001px){
+  .pp{display:grid;grid-template-columns:clamp(96px,9vw,128px) 1fr;align-items:stretch}
+  .ph{height:auto;min-height:clamp(120px,19vh,150px)}.ph img{object-position:50% 10%}
+  .pb{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:12px 14px}.pb h3{font-size:16px}.pb span{font-size:13px}
+}
 /* join */
 .join{background:#0B1533;color:#fff;overflow:hidden}
 .jg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}

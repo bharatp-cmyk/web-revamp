@@ -1,0 +1,356 @@
+---
+// SERVICE PAGE: Data Maturity Assessment. What the service is, how it runs and what you get.
+// Content is mapped from tibil.ai/data-and-maturity-assessment, rewritten in the deck's plain language.
+// Every section fits one screen on desktop: title and support stacked on the left, content below or beside.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import home from '../../../data/home.json';
+import { url, acc } from '../../../scripts/url';
+
+const areas = [
+  { n: 'Strategy', i: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z' },
+  { n: 'Quality', i: 'M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM8.5 12l2.5 2.5 4.5-5' },
+  { n: 'Architecture', i: 'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5' },
+  { n: 'Environment', i: 'M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.5 4.3 4.3 0 0 0 7 18z' },
+  { n: 'Operations', i: 'M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4' },
+  { n: 'Governance', i: 'M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5zM12 14v3' },
+  { n: 'Analytics', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+  { n: 'Team', i: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M18 15c2.5.6 4 2.6 4 6' },
+];
+const now = [3, 2, 2, 3, 2, 1, 3, 2], tgt = [4, 4, 4, 4, 3, 4, 5, 4];
+const R = 150, C = 210, ang = (k: number) => -Math.PI / 2 + k * Math.PI / 4;
+const poly = (v: number[]) => v.map((x, k) => `${C + Math.cos(ang(k)) * x * R / 5},${C + Math.sin(ang(k)) * x * R / 5}`).join(' ');
+
+const challenges = [
+  { icon: 'chart', t: 'Data You Cannot Fully Trust', d: 'Fragmented, inconsistent or poorly governed data means slow answers, and decisions made on instinct instead of evidence.' },
+  { icon: 'assess', t: 'No Clear Picture of Where You Stand', d: 'Without a fact-based view of maturity, it is hard to choose what to invest in, or how to reach AI that scales.' },
+  { icon: 'ai', t: 'AI Stuck at the Pilot', d: 'Pilots and one-off use cases with unclear value, because the data, operating model and governance underneath are weak.' },
+];
+const phases = [
+  { t: 'Discover', d: 'We map your data landscape, the capabilities you have today and the business context around them.', o: 'A documented view of your data landscape' },
+  { t: 'Assess', d: 'We score each of the eight areas on a five-level scale and compare it with industry practice.', o: 'A scored maturity profile, benchmarked' },
+  { t: 'Recommend', d: 'We turn the gaps into prioritised initiatives, in sequence, with the people and resources each needs.', o: 'A report, a roadmap and what it takes' },
+];
+const levels = ['Nascent', 'Level 2', 'Level 3', 'Level 4', 'Differentiated'];
+const why = [
+  { icon: 'analyst', t: 'Led by Practitioners', d: 'Assessments are run by architects who have built and run production systems, not generalist consultants.' },
+  { icon: 'connect', t: 'The Whole System', d: 'We look at how data, models, people and processes work together, not at one tool or one silo.' },
+  { icon: 'cobuild', t: 'A Roadmap We Can Build', d: 'Every recommendation is grounded in engineering. When you are ready, the same team builds it with you.' },
+];
+---
+<Base title="Data Maturity Assessment" description="Led by data and AI practitioners: we score your data foundations, analytics and AI readiness across eight areas on a five-level scale, then agree what to fix first.">
+
+  <!-- 1 · HERO -->
+  <section class="sec fit dm-hero">
+    <div class="w g2">
+      <div>
+        <h1 class="rv" set:html={acc('Data Maturity Assessment.\n*Know Where You Stand.*')} />
+        <p class="sup fade">Led by data and AI practitioners, we score your data foundations, analytics and AI readiness, compare them with industry practice, and turn the gaps into a roadmap you can act on.</p>
+        <ul class="kp fade">
+          <li><b>8</b><span>Functional areas</span></li>
+          <li><b>5</b><span>Level scorecard</span></li>
+          <li><b>1</b><span>Prioritised roadmap</span></li>
+        </ul>
+        <div class="bt fade"><a class="btn" href={url('/contact-us/')}>Book an assessment <span class="arr">→</span></a><a class="btn o" href="#how">How it runs</a></div>
+      </div>
+      <div class="rad fade" aria-hidden="true">
+        <svg viewBox="0 0 420 420">
+          {[1, 2, 3, 4, 5].map((r) => <polygon class="ring" points={poly(Array(8).fill(r))} />)}
+          {areas.map((_, k) => <line class="spk" x1={C} y1={C} x2={C + Math.cos(ang(k)) * R} y2={C + Math.sin(ang(k)) * R} />)}
+          <polygon class="tgt" points={poly(tgt)} />
+          <polygon class="now" points={poly(now)} />
+          {now.map((v, k) => <circle class="pt" style={`--k:${k}`} cx={C + Math.cos(ang(k)) * v * R / 5} cy={C + Math.sin(ang(k)) * v * R / 5} r="5" />)}
+          {areas.map((a, k) => {
+            const x = C + Math.cos(ang(k)) * (R + 30), y = C + Math.sin(ang(k)) * (R + 30);
+            return <text class="al" x={x} y={y + 4} text-anchor={Math.abs(x - C) < 5 ? 'middle' : x > C ? 'start' : 'end'}>{a.n}</text>;
+          })}
+        </svg>
+        <div class="lg"><span><i class="cn"></i>Today</span><span><i class="ct"></i>Target</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · CHALLENGES -->
+  <section class="sec fit dm-prob">
+    <div class="w">
+      <h2 class="rv" set:html={acc('The Data Exists.\n*Decisions Still Lack Confidence.*')} />
+      <div class="pg">
+        {challenges.map((c, i) => (
+          <article class="pc fade" style={`--i:${i}`}>
+            <Icon name={c.icon} size={64} />
+            <h3>{c.t}</h3>
+            <p>{c.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · HOW IT RUNS -->
+  <section class="sec fit bg-white dm-how" id="how">
+    <div class="w">
+      <h2 class="rv" set:html={acc('Three Phases.\n*Each One Informs the Next.*')} />
+      <ol class="phz">
+        <span class="tr" aria-hidden="true"><span class="fl"></span></span>
+        {phases.map((p, i) => (
+          <li style={`--i:${i}`}>
+            <span class="dot">{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+            <div class="out"><small>You get</small><b>{p.o}</b></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · EIGHT AREAS, FIVE LEVELS -->
+  <section class="sec fit bg-blue dm-areas">
+    <div class="w g2b">
+      <div>
+        <h2 class="rv" set:html={acc('Eight Areas.\n*Five Levels.*')} />
+        <p class="sup fade">From strategy to the team that runs it, each area gets a score, a target and the gap between them.</p>
+        <div class="ag">
+          {areas.map((a, k) => (
+            <div class="at" style={`--k:${k}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.i} /></svg>
+              <span>{a.n}</span>
+              <i class="sc"><b style={`--v:${now[k]};--t:${tgt[k]}`}></b></i>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="lad" aria-hidden="true">
+        {levels.map((l, i) => (
+          <div class:list={['lv', `l${i}`]} style={`--i:${i}`}>
+            <span class="ln">{i + 1}</span><span class="lt">{l}</span>
+            {i === 1 && <i class="tag now">You today</i>}
+            {i === 3 && <i class="tag tgt">Target</i>}
+          </div>
+        ))}
+        <svg class="arw" viewBox="0 0 40 200" preserveAspectRatio="none"><path d="M20 190 C40 140 40 60 20 10" /><path d="M12 22 L20 8 L28 22" /></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · DELIVERABLES -->
+  <section class="sec fit bg-white dm-get">
+    <div class="w">
+      <h2 class="rv" set:html={acc('What You *Walk Away With*.')} />
+      <div class="bento">
+        <article class="bx big fade">
+          <div class="vz gauge" aria-hidden="true">
+            <svg viewBox="-120 -110 240 130">
+              {[0, 1, 2, 3, 4].map((k) => { const a0 = Math.PI + k * Math.PI / 5 + .05, a1 = Math.PI + (k + 1) * Math.PI / 5 - .05, r = 96; return <path class={`sg s${k}`} d={`M${Math.cos(a0) * r} ${Math.sin(a0) * r} A${r} ${r} 0 0 1 ${Math.cos(a1) * r} ${Math.sin(a1) * r}`} />; })}
+              <g class="nd"><path d="M-5 0 L0 -80 L5 0 Z" /><circle r="10" /></g>
+            </svg>
+            <span class="gl">Level <b>2</b> of 5</span>
+          </div>
+          <h3>Maturity Scorecard</h3>
+          <p>A five-level score for each area, compared with industry peers.</p>
+        </article>
+        <article class="bx fade">
+          <div class="vz bp" aria-hidden="true"><svg viewBox="0 0 160 70"><rect class="t" x="6" y="6" width="148" height="58" rx="10" /><rect class="c" x="14" y="14" width="56" height="42" rx="6" /><rect class="c2" x="78" y="14" width="68" height="18" rx="6" /><rect class="c3" x="78" y="38" width="40" height="18" rx="6" /></svg></div>
+          <h3>Target State Blueprint</h3>
+          <p>The levels to aim for, the technology and the organisation needed to get there.</p>
+        </article>
+        <article class="bx fade">
+          <div class="vz rm" aria-hidden="true">{[0, 1, 2].map((k) => <i style={`--k:${k}`}><b></b></i>)}</div>
+          <h3>Implementation Roadmap</h3>
+          <p>Prioritised initiatives in phases, with resources, risks and how success is measured.</p>
+        </article>
+        <article class="bx fade">
+          <div class="vz ws" aria-hidden="true">{[0, 1, 2, 3, 4].map((k) => <i style={`--k:${k}`}></i>)}<span>Findings</span></div>
+          <h3>Executive Workshop</h3>
+          <p>A working session with leadership to agree priorities and settle the roadmap.</p>
+        </article>
+        <article class="bx fade">
+          <div class="vz bm" aria-hidden="true"><div><small>You</small><i><b class="y"></b></i></div><div><small>Peers</small><i><b class="p"></b></i></div></div>
+          <h3>Industry Benchmarking</h3>
+          <p>Where you stand against industry standards and peers, with good practice to follow.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · WHY TIBIL + PROOF -->
+  <section class="sec fit bg-cyan dm-why">
+    <div class="w">
+      <h2 class="rv" set:html={acc('Assessed by People *Who Build*.')} />
+      <div class="wg">
+        <div class="ws3">
+          {why.map((w, i) => (
+            <div class="wi fade" style={`--i:${i}`}><Icon name={w.icon} size={52} /><div><h3>{w.t}</h3><p>{w.d}</p></div></div>
+          ))}
+        </div>
+        <article class="case fade">
+          <span class="ct">Business process outsourcing · Global</span>
+          <h3>A Five-Level Scorecard for a Global Outsourcing Company</h3>
+          <ul>
+            <li>Found the reporting gaps holding back productivity across functions.</li>
+            <li>Scored every area on a five-level scale, benchmarked against global standards.</li>
+            <li>Agreed a roadmap to raise data maturity and improve analytics and decision-making.</li>
+          </ul>
+          <a class="btn wh" href={url('/contact-us/')}>Book an assessment <span class="arr">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · THE LOOP -->
+  <section class="sec fit dm-loop">
+    <div class="w">
+      <h2 class="rv" set:html={acc('The First Step of *One Loop*.')} />
+      <p class="sup fade">The assessment tells you where to start. The same team then builds it with you.</p>
+      <div class="lp">
+        {home.loop.steps.map((s, i) => (
+          <div class:list={['ls fade', { cur: i === 0 }]} style={`--i:${i}`}>
+            <Icon name={s.icon} size={48} />
+            <span class="nm">{s.name}</span>
+            <small>{s.text}</small>
+            {i === 0 && <i class="you">You are here</i>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.dm-hero h1,.sec h2{white-space:normal}
+:global(.dm-hero h1 em),.sec h2 :global(em){font-style:normal}
+/* hero */
+.dm-hero{background:radial-gradient(55% 65% at 80% 45%,rgba(36,216,255,.13),transparent 70%),#fff}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.dm-hero h1{font-size:clamp(38px,4.3vw,66px);line-height:1.04}
+.dm-hero .sup{margin-top:18px;max-width:44ch}
+.kp{list-style:none;padding:0;margin:clamp(20px,3.5vh,30px) 0 0;display:flex;gap:clamp(18px,3vw,40px)}
+.kp b{display:block;font-size:clamp(30px,2.8vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kp span{font-size:14px;color:var(--ink2)}
+.bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(20px,3.5vh,32px)}
+.rad{position:relative}.rad svg{width:100%;max-height:calc(100svh - 200px);display:block;overflow:visible}
+.ring{fill:none;stroke:#DCE6FF;stroke-width:1.2}.ring:last-of-type{stroke:#C2D3F3}
+.spk{stroke:#E6EDFB;stroke-width:1}
+.now{fill:rgba(7,81,255,.16);stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;transform-origin:210px 210px;transform:scale(0);animation:dm-grow 1.2s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.tgt{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 6;transform-origin:210px 210px;opacity:0;animation:dm-tg 1s 1.3s forwards,dm-dash 1.6s 1.3s linear infinite}
+@keyframes dm-grow{to{transform:scale(1)}}@keyframes dm-tg{to{opacity:1}}@keyframes dm-dash{to{stroke-dashoffset:-24}}
+.pt{fill:#fff;stroke:var(--blue);stroke-width:2.5;opacity:0;animation:dm-tg .4s calc(1s + var(--k)*.08s) forwards}
+.al{font-size:14px;font-weight:500;fill:var(--ink)}
+.lg{display:flex;gap:18px;justify-content:center;font-size:13px;color:var(--ink2);margin-top:4px}.lg span{display:flex;align-items:center;gap:8px}
+.lg i{width:18px;height:3px;border-radius:2px;background:var(--blue)}.lg .ct{background:repeating-linear-gradient(90deg,var(--cyan) 0 5px,transparent 5px 8px)}
+
+/* challenges */
+.dm-prob{background:var(--ink);color:#C9D0DE;border-radius:32px}
+.dm-prob h2{color:#fff;text-align:center;margin:0 auto clamp(28px,5vh,52px)}
+.dm-prob h2 :global(em),.dm-prob h2 :global(.ac>span){color:var(--cyan)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:clamp(20px,2.2vw,30px);transition-delay:calc(var(--i)*.15s)!important}
+.pc .no{position:absolute;top:22px;right:24px;font:500 13px var(--mono);color:#5F6B88}
+.pc h3{color:#fff;font-size:clamp(19px,1.5vw,23px);font-weight:500;margin-top:clamp(14px,2.5vh,24px)}
+.pc p{font-size:15px;margin-top:8px}
+
+/* phases */
+.dm-how h2{margin-bottom:clamp(28px,5.5vh,56px)}
+.phz{list-style:none;padding:0;margin:0;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,32px)}
+.tr{position:absolute;left:24px;right:24px;top:23px;height:2px;background:#E3EAF7}
+.fl{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));transition:width 2.2s cubic-bezier(.4,.1,.2,1)}
+.dm-how.go .fl{width:100%}
+.phz li{position:relative;opacity:.25;transform:translateY(12px);transition:opacity .6s,transform .6s;transition-delay:calc(.2s + var(--i)*.7s)}
+.dm-how.go .phz li{opacity:1;transform:none}
+.phz .dot{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #C2D3F3;font-weight:600;color:var(--ink2);transition:background .4s,border-color .4s,color .4s;transition-delay:calc(.2s + var(--i)*.7s)}
+.dm-how.go .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.dm-how.go li:nth-of-type(2) .dot{background:#0598C2;border-color:#0598C2}.dm-how.go li:nth-of-type(3) .dot{background:var(--violet);border-color:var(--violet)}
+.phz h3{font-size:clamp(22px,1.9vw,28px);font-weight:500;margin-top:18px}
+.phz p{color:var(--ink2);font-size:16px;margin-top:8px;max-width:34ch}
+.out{margin-top:18px;background:#F6F8FC;border-radius:16px;padding:14px 16px;border-left:3px solid var(--blue)}
+li:nth-of-type(2) .out{border-color:var(--cyan)}li:nth-of-type(3) .out{border-color:var(--violet)}
+.out small{display:block;font:500 11px var(--mono);text-transform:uppercase;color:var(--ink2);letter-spacing:.05em}.out b{font-weight:500;font-size:15px}
+
+/* areas */
+.g2b{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center}
+.dm-areas .sup{margin-top:14px;max-width:46ch}
+.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(20px,3.5vh,34px)}
+.at{background:#fff;border-radius:18px;padding:14px;box-shadow:0 0 0 1px #D3DFF6;display:flex;flex-direction:column;gap:8px;animation:dm-scan 8s calc(var(--k)*1s) infinite}
+@keyframes dm-scan{0%,10%{box-shadow:0 0 0 2px var(--blue),0 14px 30px -16px rgba(7,81,255,.6);transform:translateY(-3px)}14%,100%{box-shadow:0 0 0 1px #D3DFF6;transform:none}}
+.at svg{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.at span{font-weight:500;font-size:15px}
+.sc{position:relative;height:6px;border-radius:3px;background:#E6EDFB;overflow:hidden}
+.sc b{position:absolute;inset:0 auto 0 0;width:calc(var(--t)*20%);background:repeating-linear-gradient(90deg,rgba(36,216,255,.5) 0 4px,transparent 4px 7px)}
+.sc b::before{content:'';position:absolute;inset:0 auto 0 0;width:calc(var(--v)/var(--t)*100%);background:var(--blue);border-radius:3px}
+.lad{position:relative;display:flex;flex-direction:column-reverse;gap:8px;padding-right:48px}
+.lv{position:relative;display:flex;align-items:center;gap:14px;height:clamp(52px,8.4vh,72px);border-radius:16px;padding:0 18px;background:#fff;box-shadow:0 0 0 1px #D3DFF6;width:calc(64% + var(--i)*9%)}
+.lv .ln{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#EEF4FF;color:var(--blue);font-weight:600;font-size:14px}
+.lv .lt{font-weight:500}
+.l1{box-shadow:0 0 0 2px var(--blue)}.l1 .ln{background:var(--blue);color:#fff}
+.l3{box-shadow:0 0 0 2px var(--cyan)}.l3 .ln{background:var(--cyan);color:var(--ink)}
+.l4{background:var(--ink);color:#fff;box-shadow:none}.l4 .ln{background:var(--violet);color:#fff}
+.tag{position:absolute;right:12px;font:500 11px var(--mono);font-style:normal;padding:3px 9px;border-radius:99px}
+.tag.now{background:var(--blue);color:#fff}.tag.tgt{background:var(--cyan);color:var(--ink)}
+.arw{position:absolute;right:0;top:20%;height:44%;width:40px;overflow:visible}
+.arw path{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6;animation:dm-dash 1.2s linear infinite reverse}
+
+/* deliverables */
+.dm-get h2{margin-bottom:clamp(22px,4vh,40px)}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;height:clamp(360px,calc(100svh - 290px),560px)}
+.bx{border-radius:24px;background:#F6F8FC;box-shadow:0 0 0 1px #E3EAF7;padding:20px 22px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.bx:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #C2D3F3,0 20px 40px -24px rgba(11,21,51,.3)}
+.bx.big{grid-row:span 2;background:var(--ink);color:#C9D0DE;box-shadow:none}
+.bx h3{font-size:clamp(18px,1.4vw,21px);font-weight:500;margin-top:12px}.bx.big h3{color:#fff;font-size:clamp(22px,1.9vw,28px)}
+.bx p{font-size:14.5px;color:var(--ink2);margin-top:6px}.bx.big p{color:#C9D0DE;font-size:16px}
+.vz{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+.gauge svg{width:86%;max-height:100%}
+.sg{fill:none;stroke-width:22;stroke-linecap:butt}.s0{stroke:#2A3A6B}.s1{stroke:var(--blue)}.s2{stroke:#2A3A6B}.s3{stroke:#2A3A6B}.s4{stroke:#2A3A6B}
+.nd{fill:#fff;transform:rotate(-90deg);animation:dm-ndl 3.2s ease-in-out infinite alternate}
+@keyframes dm-ndl{0%{transform:rotate(-80deg)}45%,100%{transform:rotate(-36deg)}}
+.gl{position:absolute;bottom:4%;font-size:15px;color:#C9D0DE}.gl b{color:var(--cyan);font-size:26px;font-weight:600}
+.bp svg{width:78%}.bp .t{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 5;animation:dm-dash 1.6s linear infinite}
+.bp .c,.bp .c2,.bp .c3{fill:var(--blue);opacity:.85;transform-box:fill-box;transform-origin:left;animation:dm-bp 3s ease-in-out infinite alternate}.bp .c2{fill:var(--violet);animation-delay:.3s}.bp .c3{fill:var(--cyan);animation-delay:.6s}
+@keyframes dm-bp{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
+.rm{display:grid;gap:8px;justify-items:stretch;align-content:center;padding:0 8%}.rm i{display:block;height:12px;border-radius:6px;background:#E3EAF7;position:relative}
+.rm i b{position:absolute;top:0;bottom:0;left:calc(var(--k)*24%);width:0;border-radius:6px;background:var(--blue);animation:dm-rm 3.6s calc(var(--k)*.5s) ease infinite}
+.rm i:nth-child(2) b{background:var(--cyan)}.rm i:nth-child(3) b{background:var(--violet)}
+@keyframes dm-rm{0%{width:0}40%,85%{width:46%}100%{width:46%;opacity:0}}
+.ws{display:flex;align-items:center;justify-content:center;gap:0}
+.ws i{display:block;width:30px;height:30px;border-radius:50%;margin-left:-8px;border:2px solid #F6F8FC;background:var(--blue);animation:dm-bob 2.4s calc(var(--k)*.2s) ease-in-out infinite}
+.ws i:nth-child(2){background:var(--cyan)}.ws i:nth-child(3){background:var(--violet)}.ws i:nth-child(4){background:#3D78FF}.ws i:nth-child(5){background:var(--ink)}
+.ws span{margin-left:12px;font:500 12px var(--mono);background:#fff;padding:5px 10px;border-radius:99px;box-shadow:0 0 0 1px #E3EAF7}
+@keyframes dm-bob{50%{transform:translateY(-5px)}}
+.bm{display:grid;gap:10px;justify-items:stretch;align-content:center;padding:0 8%}.bm div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px}.bm small{font:500 11px var(--mono);color:var(--ink2)}
+.bm i{display:block;height:12px;border-radius:6px;background:#E3EAF7;overflow:hidden}.bm b{display:block;height:100%;border-radius:6px;animation:dm-bm 3s ease-in-out infinite alternate}
+.bm .y{background:var(--blue);--w:58%}.bm .p{background:var(--cyan);--w:74%;animation-delay:.4s}
+@keyframes dm-bm{from{width:20%}to{width:var(--w)}}
+
+/* why + proof */
+.dm-why h2{margin-bottom:clamp(24px,4.5vh,44px)}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.ws3{display:grid;gap:12px}
+.wi{display:flex;gap:18px;align-items:center;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 0 0 1px #CDEFF8;transition-delay:calc(var(--i)*.12s)!important}
+.wi h3{font-size:19px;font-weight:500}.wi p{font-size:15px;color:var(--ink2);margin-top:4px}
+.case{background:var(--ink);color:#C9D0DE;border-radius:26px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;background-image:radial-gradient(70% 60% at 100% 0%,rgba(36,216,255,.22),transparent 70%)}
+.ct{font:500 12px var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.04em}
+.case h3{color:#fff;font-size:clamp(22px,1.9vw,28px);font-weight:500;margin-top:12px;line-height:1.2}
+.case ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.case li{display:flex;gap:12px;font-size:15.5px}.case li::before{content:'';flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(36,216,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.6' fill='none' stroke='%2324D8FF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.btn.wh{margin-top:auto;align-self:flex-start;background:#fff;color:var(--ink)}.btn.wh:hover{background:var(--cyan)}
+.case .btn{margin-top:24px}
+
+/* loop */
+.dm-loop{background:#fff}
+.dm-loop .sup{margin-top:14px}
+.lp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(24px,4.5vh,44px)}
+.ls{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;background:#F6F8FC;box-shadow:0 0 0 1px #E3EAF7;transition-delay:calc(var(--i)*.1s)!important}
+.ls:not(:last-child)::after{content:'→';position:absolute;right:-13px;top:38px;color:var(--blue);font-weight:600;z-index:1}
+.nm{font-weight:500;font-size:18px;margin-top:8px}.ls small{font-size:14.5px;color:var(--ink2)}
+.ls.cur{background:var(--ink);color:#fff;box-shadow:0 20px 40px -20px rgba(7,81,255,.6)}.ls.cur small{color:#C9D0DE}
+.you{position:absolute;top:18px;right:18px;font:500 11px var(--mono);font-style:normal;color:var(--ink);background:var(--cyan);padding:3px 9px;border-radius:99px}
+
+@media(max-width:1000px){.g2,.g2b,.wg{grid-template-columns:1fr}.pg,.lp{grid-template-columns:1fr 1fr}.phz{grid-template-columns:1fr}.tr{display:none}.phz li{opacity:1;transform:none}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto}.bx{min-height:220px}.bx.big{grid-column:1/-1;grid-row:auto;min-height:320px}.ag{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pg,.lp,.bento{grid-template-columns:1fr}.ls::after{display:none}.dm-prob{border-radius:24px;margin:0 8px}.kp{gap:20px}.lad{padding-right:40px}.lv{width:100%}}
+@media(prefers-reduced-motion:reduce){.now{transform:none}.tgt,.pt{opacity:1}.phz li{opacity:1;transform:none}.fl{width:100%}}
+</style>
+
+<script>
+  const how = document.querySelector('.dm-how');
+  if (how) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { how.classList.add('go'); o.disconnect(); } }, { threshold: .4 }).observe(how);
+</script>

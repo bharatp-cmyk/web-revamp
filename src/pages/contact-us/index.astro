@@ -56,9 +56,9 @@ const li = site.social.find((s) => s.label === 'LinkedIn')!;
     </div>
   </section>
 
-  <section class="offices">
+  <section class="offices fitc">
     <div class="w">
-      <div class="hrow">
+      <div class="stk">
         <h2 class="rv">Accountable <em>Where You Are</em>.</h2>
         <p class="sup fade">Registered and paying taxes in India, the USA and Australia, with local contracts.</p>
       </div>
@@ -80,27 +80,27 @@ const li = site.social.find((s) => s.label === 'LinkedIn')!;
           </article>
         ))}
       </div>
+  <div class="more">
+      <a class="mc fade" href="mailto:enquiries@tibilsolutions.com">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span><small>Email</small><b>enquiries@tibilsolutions.com</b></span><span class="arr">→</span>
+      </a>
+      <a class="mc fade" href={li.href} target="_blank" rel="noopener">
+        <span class="ic li"><svg viewBox="0 0 24 24"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-8M10.5 13c0-2 1.3-3.5 3.2-3.5s2.8 1.3 2.8 3.5v4.5" /></svg></span>
+        <span><small>LinkedIn</small><b>Follow Tibil Solutions</b></span><span class="arr">→</span>
+      </a>
+      <a class="mc fade" href={url('/careers/')}>
+        <span class="ic cr"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg></span>
+        <span><small>Careers</small><b>Looking to join us? See open roles</b></span><span class="arr">→</span>
+      </a>
     </div>
+      </div>
   </section>
 
-  <section class="w more">
-    <a class="mc fade" href="mailto:enquiries@tibilsolutions.com">
-      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
-      <span><small>Email</small><b>enquiries@tibilsolutions.com</b></span><span class="arr">→</span>
-    </a>
-    <a class="mc fade" href={li.href} target="_blank" rel="noopener">
-      <span class="ic li"><svg viewBox="0 0 24 24"><path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-8M10.5 13c0-2 1.3-3.5 3.2-3.5s2.8 1.3 2.8 3.5v4.5" /></svg></span>
-      <span><small>LinkedIn</small><b>Follow Tibil Solutions</b></span><span class="arr">→</span>
-    </a>
-    <a class="mc fade" href={url('/careers/')}>
-      <span class="ic cr"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg></span>
-      <span><small>Careers</small><b>Looking to join us? See open roles</b></span><span class="arr">→</span>
-    </a>
-  </section>
 </Base>
 
 <style>
-.ct-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100svh - 72px);padding-top:clamp(96px,13vh,130px);padding-bottom:clamp(40px,6vh,64px)}
+.ct-hero{display:grid;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center;min-height:calc(100svh - 72px);padding-top:clamp(96px,13vh,130px);padding-bottom:clamp(40px,6vh,64px)}
 .tag{display:block;margin-bottom:16px}
 .ct-hero h1{font-size:clamp(40px,4.6vw,72px);line-height:1.02;max-width:11ch}
 .ct-hero h1 :global(em){color:var(--blue);font-style:normal}
@@ -126,7 +126,7 @@ const li = site.social.find((s) => s.label === 'LinkedIn')!;
 .og{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vh,44px)}
 .oc{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:20px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
 .oc:hover{transform:translateY(-4px);border-color:rgba(36,216,255,.45)}
-.mp{position:relative;height:clamp(150px,22vh,210px);border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(7,81,255,.28),transparent 70%),rgba(255,255,255,.03);display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
+.mp{position:relative;height:clamp(96px,17vh,200px);border-radius:16px;background:radial-gradient(circle at 50% 55%,rgba(7,81,255,.28),transparent 70%),rgba(255,255,255,.03);display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
 .mp svg{width:78%;height:86%}
 .cty{fill:rgba(36,216,255,.12);stroke:var(--cyan);stroke-width:.6;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
 .oc.in .cty{animation:ct-draw 2.2s calc(var(--i)*.25s) ease forwards}
@@ -142,16 +142,19 @@ const li = site.social.find((s) => s.label === 'LinkedIn')!;
 .dir{margin-top:16px;color:var(--cyan);text-decoration:none;font-size:15px}.dir:hover .arr{transform:translateX(4px)}
 .arr{display:inline-block;transition:transform .25s}
 
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:clamp(48px,8vh,80px);padding-bottom:clamp(72px,11vh,120px)}
-.mc{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .3s,transform .3s}
-.mc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--blue),0 18px 40px -20px rgba(7,81,255,.4)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ct-hero{box-sizing:border-box}
+.fitc{min-height:100svh;display:flex;flex-direction:column;justify-content:center}.offices.fitc{padding:clamp(72px,10vh,110px) 0 clamp(32px,5vh,56px);border-radius:32px}
+.mc{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-decoration:none;color:#fff;transition:box-shadow .3s,transform .3s}
+.mc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--cyan)}
 .mc:hover .arr{transform:translateX(4px)}
 .mc>span:nth-child(2){flex:1;min-width:0}
-.mc small{display:block;font:500 12px var(--mono);color:var(--ink2);text-transform:uppercase}.mc b{font-weight:500;font-size:15px;display:block;overflow-wrap:anywhere}
-.ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(7,81,255,.1)}
-.ic svg{width:22px;height:22px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ic.li{background:rgba(36,216,255,.14)}.ic.li svg{stroke:#0796B3;stroke-width:2.2}
-.ic.cr{background:rgba(153,102,255,.12)}.ic.cr svg{stroke:var(--violet)}
+.mc small{display:block;font:500 12px var(--mono);color:#7F8AA3;text-transform:uppercase}.mc b{font-weight:500;font-size:15px;display:block;overflow-wrap:anywhere}
+.ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(61,120,255,.2)}
+.ic svg{width:22px;height:22px;fill:none;stroke:#8FB0FF;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.li{background:rgba(36,216,255,.14)}.ic.li svg{stroke:var(--cyan);stroke-width:2.2}
+.ic.cr{background:rgba(153,102,255,.12)}.ic.cr svg{stroke:#B597FF}
+@media(max-height:780px) and (min-width:1001px){.w.ct-hero{padding-top:84px;padding-bottom:16px}.ct-hero .fields textarea{min-height:72px}.ct-hero h1{font-size:clamp(36px,4vw,54px)}.ct-hero .sub{margin-top:12px}.steps{margin-top:16px}.steps li{padding:4px 0}.steps p{font-size:14px}.ct-hero .card{padding:20px 24px}.ch{margin-bottom:10px}}
 @media(max-width:1000px){.ct-hero{grid-template-columns:1fr;min-height:0}.og,.more{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.steps li,.card{animation:none;opacity:1;transform:none}.steps::before{animation:none;transform:none}.cty{stroke-dashoffset:0}}
 </style>
@@ -162,3 +165,4 @@ const li = site.social.find((s) => s.label === 'LinkedIn')!;
   });
   tick(); setInterval(tick, 20000);
 </script>
+
