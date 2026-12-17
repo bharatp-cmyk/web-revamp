@@ -4,7 +4,7 @@ import home from '../../data/home.json';
 import { url, fmtDate } from '../../scripts/url';
 import { getCollection } from 'astro:content';
 const c = home.corner;
-const posts = (await getCollection('corner', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
+const posts = (await getCollection('corner', ({ data }) => !data.draft && !data.sample)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
 const tones = ['#0751FF', '#24D8FF', '#9966FF', '#0B1533', '#24D8FF', '#0751FF'];
 ---
 {posts.length > 0 && <section class="sec" id="corner" data-rail="Team's Corner">

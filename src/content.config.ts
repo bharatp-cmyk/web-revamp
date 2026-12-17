@@ -46,6 +46,8 @@ export const collections = {
     schema: z.object({
       title: z.string(), kind: z.string(), author: z.string(), team: z.string().default(''),
       date: z.coerce.date(), image: z.string().default(''), sample: z.boolean().default(false), draft: z.boolean().default(false),
+      images: z.array(z.string()).default([]), to: z.string().default(''), figure: z.string().default(''), tags: z.array(z.string()).default([]),
+      featured: z.boolean().default(false),
     }),
   }),
   testimonials: defineCollection({

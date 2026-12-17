@@ -1,45 +1,201 @@
 ---
-// TEAM'S CORNER: every approved post from src/content/corner/, newest first. Posts arrive through /contribute/.
+// TEAM UPDATES: what the team is learning, building and celebrating. Posts live in src/content/corner/ (one file each)
+// and arrive through the contribution form after approval. Card style follows the post's "kind":
+// photo posts, Shout-out (gradient quote card), Milestone (big figure), and text-only Learning / Win cards.
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/ui/PageHead.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { getCollection, render } from 'astro:content';
 import { url, fmtDate } from '../../scripts/url';
 const posts = (await getCollection('corner', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const rendered = await Promise.all(posts.map(async (p) => ({ p, C: (await render(p)).Content })));
+const all = await Promise.all(posts.map(async (p) => ({ p, d: p.data, C: (await render(p)).Content })));
+const feat = all.find((x) => x.d.featured) || all.find((x) => x.d.image);
+const wall = all.filter((x) => x !== feat);
 const kinds = [...new Set(posts.map((p) => p.data.kind))];
+const teams = [...new Set(posts.map((p) => p.data.team).filter(Boolean))];
+const kindIcon: Record<string, string> = { Event: 'people', Learning: 'idea', 'Shout-out': 'team', Milestone: 'outcome', 'New Joiner': 'people', Win: 'outcome' };
+const teamIcon: Record<string, string> = { Bengaluru: 'public', 'Data Engineering': 'pipes', Delivery: 'handover', Company: 'insight', Apps: 'app', AI: 'ai', Engineering: 'cobuild', Australia: 'public' };
+const hasSample = posts.some((p) => p.data.sample);
+const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
-<Base title="Team's Corner" description="What the people at Tibil are learning, building and celebrating.">
-  <PageHead title="Team's Corner." support="Learning sessions, launches, milestones and moments from across Tibil, posted by the team." crumb="From the floor" />
-  <section class="w" style="padding-bottom:clamp(80px,12vh,140px)">
-    <div class="top"><div class="kf" id="kf"><button class="on" data-k="">All</button>{kinds.map((k) => <button data-k={k}>{k}</button>)}</div></div>
-    {rendered.length === 0 && <div class="empty fade"><p>The first posts from the team are on their way.</p></div>}
-    <div class="feed">
-      {rendered.map(({ p, C }) => (
-        <article class="post" id={p.id} data-kind={p.data.kind}>
-          <div class="img">{p.data.image ? <img src={url(p.data.image)} alt="" loading="lazy" /> : <span class="kind">{p.data.kind}</span>}</div>
-          <div class="bd"><span class="who"><i>{p.data.author.slice(0, 1)}</i>{p.data.author} · {p.data.team}</span><h2>{p.data.title}</h2><div class="tx"><C /></div><span class="dt">{fmtDate(p.data.date)}{p.data.sample && ' · sample post'}</span></div>
-        </article>
-      ))}
+<Base title="Team Updates" description="What the people at Tibil are learning, building and celebrating, posted by the team.">
+  <section class="w top">
+    <h1 class="rv">Team <em>Updates</em>.</h1>
+    <p class="sup fade">What our people are learning, building and celebrating, posted by the team.</p>
+    {hasSample && <p class="note fade">Sample posts, shown for design review.</p>}
+
+    <div class="rings fade" aria-label="Filter by team">
+      <button class="ring on" data-f="team" data-v=""><span class="rc all"><Icon name="team" size={34} /></span><b>Everyone</b></button>
+      {teams.map((t) => <button class="ring" data-f="team" data-v={t}><span class="rc"><Icon name={teamIcon[t] || 'people'} size={34} /></span><b>{t}</b></button>)}
     </div>
   </section>
+
+  {feat && (
+    <section class="w">
+      <article class="feat fade" data-open={feat.p.id}>
+        <div class="fimg">
+          <img class="m" src={url(feat.d.image)} alt="" />
+          {feat.d.images.slice(0, 2).map((im) => <img src={url(im)} alt="" loading="lazy" />)}
+        </div>
+        <div class="fbd">
+          <span class="kp"><Icon name={kindIcon[feat.d.kind] || 'insight'} size={22} />{feat.d.kind}</span>
+          <h2>{feat.d.title}</h2>
+          <div class="ftx"><feat.C /></div>
+          <div class="by"><i>{initials(feat.d.author)}</i><span><b>{feat.d.author}</b>{feat.d.team} · {fmtDate(feat.d.date)}</span></div>
+          <button class="open" type="button" data-open={feat.p.id}>See the photos <span class="arr">→</span></button>
+        </div>
+      </article>
+    </section>
+  )}
+
+  <section class="w wallw">
+    <div class="chips" id="chips">
+      <button class="on" data-f="kind" data-v="">All</button>
+      {kinds.map((k) => <button data-f="kind" data-v={k}><Icon name={kindIcon[k] || 'insight'} size={20} />{k}</button>)}
+    </div>
+    <div class="wall" id="wall">
+      {wall.map(({ p, d, C }, i) => {
+        const v = d.kind === 'Shout-out' ? 'shout' : d.kind === 'Milestone' ? 'mile' : d.image ? 'photo' : 'text';
+        return (
+          <article class={`post ${v}`} id={p.id} data-kind={d.kind} data-team={d.team} data-open={p.id} tabindex="0" style={`--i:${i % 6}`}>
+            {v === 'photo' && <div class="pimg"><img src={url(d.image)} alt="" loading="lazy" />{d.images.length > 0 && <span class="cnt">+{d.images.length}</span>}<span class="kp on-img">{d.kind}</span></div>}
+            {v === 'mile' && <div class="fig">{d.figure}</div>}
+            {v === 'shout' && <span class="q" aria-hidden="true">“</span>}
+            <div class="pbd">
+              {v !== 'photo' && <span class="kp"><Icon name={kindIcon[d.kind] || 'insight'} size={20} />{d.kind}</span>}
+              {v === 'shout' && d.to && <span class="to">To {d.to}</span>}
+              <h3>{d.title}</h3>
+              <div class="ptx"><C /></div>
+              {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+              <div class="by"><i>{initials(d.author)}</i><span><b>{d.author}</b>{fmtDate(d.date)}</span></div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="none" id="none" hidden>No updates here yet.</p>
+  </section>
+
+  <!-- full post viewer -->
+  <dialog class="view" id="view" aria-label="Team update">
+    <button class="x" type="button" aria-label="Close">×</button>
+    <div class="vin" id="vin"></div>
+  </dialog>
+  <template id="tpl">
+    {all.map(({ p, d, C }) => (
+      <div data-id={p.id}>
+        {(d.image || d.images.length > 0) && <div class="vg">{[d.image, ...d.images].filter(Boolean).map((im) => <img src={url(im)} alt="" />)}</div>}
+        <div class="vbd">
+          <span class="kp"><Icon name={kindIcon[d.kind] || 'insight'} size={20} />{d.kind}</span>
+          {d.to && <span class="to">To {d.to}</span>}
+          <h2>{d.title}</h2>
+          <div class="vtx"><C /></div>
+          {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+          <div class="by"><i>{initials(d.author)}</i><span><b>{d.author}</b>{d.team && `${d.team} · `}{fmtDate(d.date)}</span></div>
+        </div>
+      </div>
+    ))}
+  </template>
 </Base>
+
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.kf{display:flex;gap:8px;flex-wrap:wrap}.kf button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surf);cursor:pointer}.kf button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.feed{columns:3 320px;column-gap:18px}
-.post{break-inside:avoid;margin-bottom:18px;background:var(--surf);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.top{padding-top:clamp(110px,15vh,150px)}
+.top h1{font-size:clamp(40px,4.6vw,72px);line-height:1.02}.top h1 em{font-style:normal;color:var(--blue)}
+.top .sup{margin-top:14px}
+.note{margin-top:10px;font-size:14px;color:var(--ink3,#8590A8)}
+/* team rings (story-style filter) */
+.rings{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;padding:clamp(24px,4vh,36px) 4px 12px;scrollbar-width:none}
+.rings::-webkit-scrollbar{display:none}
+.ring{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;font:inherit;cursor:pointer;color:var(--ink)}
+.rc{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#fff;position:relative;box-shadow:0 0 0 3px #fff,0 0 0 5px #D3DFF6;transition:box-shadow .3s,transform .3s}
+.rc::before{content:'';position:absolute;inset:-6px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--blue),var(--cyan),var(--violet),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9;animation:tc-spin 8s linear infinite}
+@keyframes tc-spin{to{transform:rotate(360deg)}}
+.ring b{font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.ring:hover .rc{transform:translateY(-3px)}
+.ring.on .rc{background:#EEF4FF}.ring.on b{color:var(--blue)}
+.ring:not(.on) .rc::before{opacity:.35;animation:none}
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(18px,3vh,30px);padding:clamp(16px,2vw,24px);border-radius:30px;background:linear-gradient(135deg,#EEF4FF,#F3EEFF);box-shadow:0 0 0 1px #DCE4F7;cursor:pointer}
+.fimg{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(300px,52vh,460px)}
+.fimg img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.fimg .m{grid-row:1 / span 2}
+.fimg:has(img:only-child){grid-template-columns:1fr}
+.fbd h2{font-size:clamp(28px,2.8vw,42px);line-height:1.08;margin:12px 0 12px}
+.ftx{font-size:clamp(16px,1.2vw,18px);color:var(--ink2)}.ftx :global(p){margin:0}
+.open{margin-top:18px;font:inherit;font-weight:500;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}.open:hover .arr{transform:translateX(4px)}
+.arr{display:inline-block;transition:transform .25s}
+/* chips */
+.wallw{padding-top:clamp(36px,6vh,60px);padding-bottom:clamp(80px,12vh,140px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;min-height:40px;padding:0 15px;border-radius:99px;border:0;background:#fff;box-shadow:0 0 0 1px #D3DFF6;color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--blue);color:#fff;box-shadow:none}
+/* wall */
+.wall{columns:3 300px;column-gap:18px}
+.post{position:relative;break-inside:avoid;margin-bottom:18px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #E3EAF7;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s;outline:none}
+.post:hover,.post:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 1px #A9C2F5,0 26px 50px -30px rgba(7,81,255,.4)}
 .post:target{box-shadow:0 0 0 2px var(--blue)}
-.img{aspect-ratio:4/3;background:var(--mist);display:grid;place-items:center}.img img{width:100%;height:100%;object-fit:cover}
-.kind{font:500 14px var(--mono);background:#fff;padding:6px 12px;border-radius:99px}
-.bd{padding:18px 20px 20px}.bd h2{font-size:20px;letter-spacing:-.02em;margin:10px 0 8px}.tx{font-size:15px;color:var(--ink2)}.tx :global(p){margin:0 0 .6em}
-.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}.who i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px}
-.dt{font:12px var(--mono);color:var(--ink3)}.post.hide{display:none}
-.empty{background:#EEF4FF;border-radius:22px;padding:32px;font-size:18px}.empty p{margin:0}
+.post.hide{display:none}
+.pimg{position:relative;aspect-ratio:4/5;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}.post:hover .pimg img{transform:scale(1.04)}
+.cnt{position:absolute;right:12px;top:12px;font-size:13px;font-weight:600;color:#fff;background:rgba(11,21,51,.55);backdrop-filter:blur(6px);padding:4px 10px;border-radius:99px}
+.pbd{padding:18px 20px 20px}
+.kp{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--blue);background:#EEF4FF;padding:4px 10px 4px 6px;border-radius:99px}
+.kp.on-img{position:absolute;left:12px;top:12px;background:#fff;padding:5px 12px}
+.post h3{font-size:20px;line-height:1.25;margin:10px 0 8px}
+.ptx{font-size:15px;color:var(--ink2)}.ptx :global(p){margin:0}
+.tags{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}.tags li{font-size:12.5px;color:var(--ink2);background:#F3F6FC;padding:4px 10px;border-radius:99px}
+.by{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:var(--ink2)}
+.by i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet))}
+.by b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+/* shout-out */
+.shout{background:linear-gradient(150deg,#7FA2FF 0%,#4D6EF7 50%,#7B5CF0 100%);box-shadow:none;color:#fff}
+.shout .q{position:absolute;right:18px;top:-6px;font-size:120px;line-height:1;font-family:Georgia,serif;color:rgba(255,255,255,.25)}
+.shout .kp{background:rgba(255,255,255,.18);color:#fff}
+.shout .kp :global(.ico){filter:brightness(0) invert(1)}
+.to{display:block;margin-top:12px;font-size:14px;font-weight:600;color:#fff}
+.shout h3{color:#fff}.shout .ptx{color:rgba(255,255,255,.9)}.shout .by{color:rgba(255,255,255,.85)}.shout .by b{color:#fff}.shout .by i{background:rgba(255,255,255,.22)}
+/* milestone */
+.mile{background:linear-gradient(180deg,#fff,#EEF4FF)}
+.fig{padding:26px 20px 0;font-size:clamp(64px,7vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,var(--blue),var(--cyan) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* text */
+.text{background:#fff}
+.none{font-size:18px;color:var(--ink2)}
+/* viewer */
+.view{border:0;padding:0;border-radius:26px;width:min(980px,94vw);max-height:90vh;overflow:auto;box-shadow:0 40px 100px -30px rgba(11,21,51,.5)}
+.view::backdrop{background:rgba(11,21,51,.55);backdrop-filter:blur(4px)}
+.x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 1px #D3DFF6;font-size:24px;line-height:1;cursor:pointer}
+.view :global(.vg){display:flex;gap:10px;overflow-x:auto;padding:16px;scroll-snap-type:x mandatory}
+.view :global(.vg img){height:min(56vh,480px);width:auto;border-radius:16px;scroll-snap-align:start}
+.view :global(.vbd){padding:8px 28px 28px}
+.view :global(.vbd h2){font-size:clamp(26px,2.6vw,36px);margin:12px 0 10px}
+.view :global(.vtx){font-size:17px;color:var(--ink2)}
+.view :global(.vbd .to){color:var(--blue)}
+@media(max-width:900px){.feat{grid-template-columns:1fr}.fimg{height:320px}}
+@media(max-width:560px){.rc{width:64px;height:64px}.wall{columns:1}}
+@media(prefers-reduced-motion:reduce){.rc::before{animation:none}}
 </style>
+
 <script>
-  document.getElementById('kf')!.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
-    document.querySelectorAll('#kf button').forEach((x) => x.classList.toggle('on', x === b));
-    document.querySelectorAll<HTMLElement>('.post').forEach((p) => p.classList.toggle('hide', !!b.dataset.k && p.dataset.kind !== b.dataset.k));
+  // filters: team rings and kind chips work together
+  const f: Record<string, string> = { team: '', kind: '' };
+  const posts = [...document.querySelectorAll<HTMLElement>('.post')];
+  const apply = () => {
+    let n = 0;
+    posts.forEach((p) => { const ok = (!f.team || p.dataset.team === f.team) && (!f.kind || p.dataset.kind === f.kind); p.classList.toggle('hide', !ok); if (ok) n++; });
+    document.getElementById('none')!.hidden = n > 0;
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    f[b.dataset.f!] = b.dataset.v!;
+    document.querySelectorAll<HTMLButtonElement>(`[data-f="${b.dataset.f}"]`).forEach((x) => x.classList.toggle('on', x === b));
+    apply();
+  }));
+  // open a post in the viewer
+  const view = document.getElementById('view') as HTMLDialogElement, vin = document.getElementById('vin')!;
+  const tpl = (document.getElementById('tpl') as HTMLTemplateElement).content;
+  const open = (id: string) => { const n = tpl.querySelector(`[data-id="${id}"]`); if (!n) return; vin.innerHTML = ''; vin.appendChild(n.cloneNode(true)); view.showModal(); };
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); open(el.dataset.open!); });
+    el.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') open(el.dataset.open!); });
   });
+  view.querySelector('.x')!.addEventListener('click', () => view.close());
+  view.addEventListener('click', (e) => { if (e.target === view) view.close(); });
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) open(t.id); }
 </script>
