@@ -890,7 +890,7 @@ html, body { overflow-x: clip; }
           <div class="lrn-an-row" style="--c:var(--green)"><span>Teacher training</span><div class="lrn-an-bar"><i style="width:66%"></i></div><b>66%</b></div>
           <div class="lrn-an-row" style="--c:var(--purple)"><span>Assessment</span><div class="lrn-an-bar"><i style="width:72%"></i></div><b>72%</b></div>
         </div>
-        <p class="lrn-dash-note">Illustrative data. District shapes are representative. Map boundaries: <a href="https://github.com/datameet/maps" rel="noopener">DataMeet</a> (CC BY 4.0)</p>
+        <p class="lrn-dash-note">District shapes are representative. Map boundaries: <a href="https://github.com/datameet/maps" rel="noopener">DataMeet</a> (CC BY 4.0)</p>
       </div>
     </div>
   </section>
@@ -1222,3 +1222,20 @@ html, body { overflow-x: clip; }
   }).observe(card);
 })();
 </script>
+
+<style>
+/* ── Site look: colours, titles, buttons and spacing matched to the new website ── */
+.lrn{--blue:#0751FF;--blue-deep:#0440D6;--blue-soft:#EEF4FF;--cyan:#0598C2;--cyan-soft:#EAFAFE;--purple:#7A45F0;--purple-soft:#F3EFFF;--orange:#9966FF;--orange-soft:#F3EFFF;--ink:#0B1533;--tint:#EEF4FF;--line:#E3EAF7;--shadow:0 1px 2px rgba(11,21,51,.04),0 14px 34px -18px rgba(7,81,255,.28)}
+.lrn h1,.lrn h2{color:var(--ink);letter-spacing:-.035em}
+.lrn .lrn-section--dark h2,.lrn .lrn-section--dark .lrn-h2{color:#fff}
+.lrn section{padding-top:clamp(72px,11vh,112px);padding-bottom:clamp(72px,11vh,112px)}
+.lrn .lrn-hero{padding-top:clamp(28px,5vh,56px);background:radial-gradient(55% 65% at 85% 40%,rgba(36,216,255,.12),transparent 70%),linear-gradient(180deg,#fff,#F5F8FF)}
+.lrn .lrn-section--dark{background:radial-gradient(800px 420px at 50% 0%,rgba(7,81,255,.34),transparent 70%),radial-gradient(500px 300px at 100% 100%,rgba(153,102,255,.24),transparent 70%),#0B1533}
+.lrn .lrn-btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:99px;padding:14px 26px;font-weight:600;box-shadow:0 14px 28px -14px rgba(7,81,255,.7);transition:background .25s,transform .25s}
+.lrn .lrn-btn::after{content:'→';transition:transform .25s}
+.lrn .lrn-btn:hover{background:#0440D6;transform:translateY(-1px)}.lrn .lrn-btn:hover::after{transform:translateX(4px)}
+.lrn .lrn-cta-section{background:#fff}
+.lrn .lrn-cta{background:linear-gradient(135deg,#6F9BFF 0%,#2F6BF5 50%,#7B5CF0 100%)}
+.lrn .lrn-cta h2{color:#fff}
+.lrn .lrn-cta .lrn-btn{background:#fff;color:var(--blue);box-shadow:0 14px 28px -14px rgba(11,21,51,.5)}.lrn .lrn-cta .lrn-btn:hover{background:var(--ink);color:#fff}
+</style>

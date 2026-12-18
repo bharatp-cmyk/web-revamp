@@ -983,7 +983,7 @@ html, body { overflow-x: clip; }
             <span><i class="r"></i>Returning <b data-k="r">226</b></span>
           </div>
         </div>
-        <p class="dvt-dash-note">Illustrative locations and activity. New Zealand shown closer for display. Boundaries: ABS (CC BY 4.0), Natural Earth.</p>
+        <p class="dvt-dash-note">New Zealand shown closer for display. Boundaries: ABS (CC BY 4.0), Natural Earth.</p>
       </div>
     </div>
   </section>
@@ -1057,7 +1057,7 @@ html, body { overflow-x: clip; }
             <div class="is-bad"><span>MD-1045</span><span>Unknown</span></div>
           </div></div>
         </div>
-        <p class="dvt-story-note">Illustrative scenario</p>
+        
       </div>
 
       <div class="dvt-problems">
@@ -1358,3 +1358,20 @@ html, body { overflow-x: clip; }
   document.querySelectorAll('.dvt [data-count]').forEach(function (el) { io.observe(el); });
 })();
 </script>
+
+<style>
+/* ── Site look: colours, titles, buttons and spacing matched to the new website ── */
+.dvt{--blue:#0751FF;--blue-deep:#0440D6;--blue-soft:#EEF4FF;--cyan:#0598C2;--cyan-soft:#EAFAFE;--purple:#7A45F0;--purple-soft:#F3EFFF;--orange:#9966FF;--orange-soft:#F3EFFF;--ink:#0B1533;--tint:#EEF4FF;--line:#E3EAF7;--shadow:0 1px 2px rgba(11,21,51,.04),0 14px 34px -18px rgba(7,81,255,.28)}
+.dvt h1,.dvt h2{color:var(--ink);letter-spacing:-.035em}
+.dvt .dvt-section--dark h2,.dvt .dvt-section--dark .dvt-h2{color:#fff}
+.dvt section{padding-top:clamp(72px,11vh,112px);padding-bottom:clamp(72px,11vh,112px)}
+.dvt .dvt-hero{padding-top:clamp(28px,5vh,56px);background:radial-gradient(55% 65% at 85% 40%,rgba(36,216,255,.12),transparent 70%),linear-gradient(180deg,#fff,#F5F8FF)}
+.dvt .dvt-section--dark{background:radial-gradient(800px 420px at 50% 0%,rgba(7,81,255,.34),transparent 70%),radial-gradient(500px 300px at 100% 100%,rgba(153,102,255,.24),transparent 70%),#0B1533}
+.dvt .dvt-btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:99px;padding:14px 26px;font-weight:600;box-shadow:0 14px 28px -14px rgba(7,81,255,.7);transition:background .25s,transform .25s}
+.dvt .dvt-btn::after{content:'→';transition:transform .25s}
+.dvt .dvt-btn:hover{background:#0440D6;transform:translateY(-1px)}.dvt .dvt-btn:hover::after{transform:translateX(4px)}
+.dvt .dvt-cta-section{background:#fff}
+.dvt .dvt-cta{background:linear-gradient(135deg,#6F9BFF 0%,#2F6BF5 50%,#7B5CF0 100%)}
+.dvt .dvt-cta h2{color:#fff}
+.dvt .dvt-cta .dvt-btn{background:#fff;color:var(--blue);box-shadow:0 14px 28px -14px rgba(11,21,51,.5)}.dvt .dvt-cta .dvt-btn:hover{background:var(--ink);color:#fff}
+</style>
