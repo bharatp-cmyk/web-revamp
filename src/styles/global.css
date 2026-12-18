@@ -58,5 +58,17 @@ em.v,.sup em.v{color:#7A45F0}
 .stk{margin-bottom:clamp(24px,4.5vh,48px)}.stk .sup{margin-top:14px;max-width:56ch}
 
 /* more room under the menu for these homepage sections */
-#people.fit,#why.fit{padding-top:clamp(96px,12vh,120px)}#insights.fit{padding-top:clamp(104px,14vh,136px)}
+#why.fit{padding-top:clamp(96px,12vh,120px)}
 @media(max-width:760px){#people.fit,#why.fit,#insights.fit{padding-top:64px}}
+
+/* Homepage titles sit high in the section (same spot as "Two Ways to Work with Us"); content keeps its size and the
+   space left over is shared equally between the gap under the title and the gap at the bottom. Desktop only. */
+@media(min-width:761px){
+  #how .hdg{top:clamp(64px,9vh,88px)}
+  #solutions.fit,#people.fit,#insights.fit{justify-content:flex-start;padding-top:clamp(64px,9vh,88px)}
+  #solutions>.w,#insights>.w{flex:1;display:flex;flex-direction:column}
+  #solutions .split,#insights .cards{margin-block:auto}
+  #people>.grid{flex:1;align-items:stretch}#people .lft{display:flex;flex-direction:column}#people .orbit{margin-block:auto}#people .show{align-self:center}
+  #glance{align-items:stretch;padding-top:clamp(64px,9vh,88px)}#glance>.w{display:flex;flex-direction:column}#glance .bento{margin-block:auto}
+  #work .st{justify-content:flex-start;padding-top:clamp(64px,9vh,88px)}#work .trk{margin-block:auto}
+}
