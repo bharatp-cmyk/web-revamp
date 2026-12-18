@@ -58,5 +58,5 @@ em.v,.sup em.v{color:#7A45F0}
 .stk{margin-bottom:clamp(24px,4.5vh,48px)}.stk .sup{margin-top:14px;max-width:56ch}
 
 /* more room under the menu for these homepage sections */
-#people.fit{padding-top:clamp(96px,12vh,120px)}#insights.fit{padding-top:clamp(104px,14vh,136px)}
-@media(max-width:760px){#people.fit,#insights.fit{padding-top:64px}}
+#people.fit,#why.fit{padding-top:clamp(96px,12vh,120px)}#insights.fit{padding-top:clamp(104px,14vh,136px)}
+@media(max-width:760px){#people.fit,#why.fit,#insights.fit{padding-top:64px}}

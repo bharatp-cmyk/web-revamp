@@ -32,7 +32,7 @@ const p = home.people as any;
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
 .sup{margin:12px 0 0;max-width:54ch}
 /* skills (outer ring) and tools (inner ring) orbit the team */
-.orbit{position:relative;width:100%;height:clamp(280px,calc(100svh - 360px),420px);margin:clamp(10px,2vh,18px) 0 clamp(8px,1.6vh,14px)}
+.orbit{position:relative;width:100%;height:clamp(260px,calc(100svh - 400px),420px);margin:clamp(10px,2vh,18px) 0 clamp(8px,1.6vh,14px)}
 .rg{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1.5px dashed #CDBDF7}
 .r1{width:var(--tr,52%);aspect-ratio:1;height:auto}.r2{width:84%;height:86%;border-style:solid;border-color:#E6DCFB}
 .core{position:absolute;left:50%;top:50%;translate:-50% -50%;width:96px;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;justify-items:center;align-content:center;gap:2px;box-shadow:0 20px 40px -22px rgba(122,69,240,.6);z-index:4}
@@ -42,7 +42,7 @@ const p = home.people as any;
 .sat{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:3px 12px 3px 3px;box-shadow:0 0 0 1px #E3DAFB,0 10px 20px -16px rgba(11,21,51,.5);white-space:nowrap;will-change:transform;z-index:3}
 .sat em{font-style:normal;font-size:12.5px;font-weight:500}
 /* photos: tall card matching the photo shape, so faces are not cropped */
-.show{position:relative;height:min(calc(100svh - 150px),740px);aspect-ratio:.64;max-width:100%;perspective:1800px;overflow:hidden;border-radius:28px;justify-self:center}
+.show{position:relative;height:min(calc(100svh - 200px),720px);aspect-ratio:.64;max-width:100%;perspective:1800px;overflow:hidden;border-radius:28px;justify-self:center}
 .ring3{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.7,0,.15,1)}
 .pho{position:absolute;inset:0;margin:0;backface-visibility:hidden;border-radius:28px;overflow:hidden;transition:filter .6s,opacity .6s;background:#1a1440}
 .pho img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
