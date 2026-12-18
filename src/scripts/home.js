@@ -103,9 +103,9 @@ hB.addEventListener('pointermove',e=>{if(!drag)return;const r=split.getBoundingC
 split.addEventListener('click',e=>{if(e.target.closest('a,button'))return;dragged=true;const r=split.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)});
 hB.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){dragged=true;setCut(cut-5)}if(e.key==='ArrowRight'){dragged=true;setCut(cut+5)}});
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-(function(){let h='';for(let x=0;x<26;x++)for(let y=0;y<14;y++){const v=Math.sin(x*.5)*Math.cos(y*.45)+rnd()*.6;const s=v>.6?7:v>.2?4:2;h+=`<rect x="${x*40+20-s/2}" y="${y*40+20-s/2}" width="${s}" height="${s}" fill="${v>.6?'#0751FF':'#7d9cf0'}" opacity="${v>.6?.9:.45}"/>`}
-for(let i=0;i<9;i++){const x=80+i*110,hh=60+rnd()*200;h+=`<rect x="${x}" y="${560-hh}" width="36" height="${hh}" rx="4" fill="#0751FF" opacity="${.12+i*.05}"/>`}$('#entSvg').innerHTML=h;
-let g='';const cs=[[220,180],[520,320],[820,160],[700,430],[300,420],[930,380]];cs.forEach(([cx,cy],k)=>{for(let i=0;i<26+k*4;i++){const a=rnd()*6.28,r=Math.pow(rnd(),.6)*70;g+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="${(2+rnd()*4).toFixed(1)}" fill="${rnd()>.5?'#9966FF':'#24D8FF'}" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`}});
+(function(){let h='';for(let x=0;x<26;x++)for(let y=0;y<14;y++){const v=Math.sin(x*.5)*Math.cos(y*.45)+rnd()*.6;const s=v>.6?7:v>.2?4:2;h+=`<rect x="${x*40+20-s/2}" y="${y*40+20-s/2}" width="${s}" height="${s}" fill="${v>.6?'#8FAEFF':'#B9CCF7'}" opacity="${v>.6?.75:.5}"/>`}
+for(let i=0;i<9;i++){const x=80+i*110,hh=60+rnd()*200;h+=`<rect x="${x}" y="${560-hh}" width="36" height="${hh}" rx="4" fill="#7FA2FF" opacity="${.08+i*.025}"/>`}$('#entSvg').innerHTML=h;
+let g='';const cs=[[220,180],[520,320],[820,160],[700,430],[300,420],[930,380]];cs.forEach(([cx,cy],k)=>{for(let i=0;i<26+k*4;i++){const a=rnd()*6.28,r=Math.pow(rnd(),.6)*70;g+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r).toFixed(1)}" r="${(2+rnd()*4).toFixed(1)}" fill="${rnd()>.5?'#B99CFF':'#7FE6FF'}" opacity="${(.2+rnd()*.3).toFixed(2)}"/>`}});
 for(let i=0;i<cs.length-1;i++)g+=`<path d="M${cs[i][0]} ${cs[i][1]} Q ${(cs[i][0]+cs[i+1][0])/2} ${(cs[i][1]+cs[i+1][1])/2-80} ${cs[i+1][0]} ${cs[i+1][1]}" fill="none" stroke="#9966FF" stroke-opacity=".35" stroke-dasharray="4 6"/>`;$('#socSvg').innerHTML=g})();
 
 /* ===== 7 · our work: sideways scroll ===== */
