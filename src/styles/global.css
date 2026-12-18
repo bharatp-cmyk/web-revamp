@@ -72,3 +72,15 @@ em.v,.sup em.v{color:#7A45F0}
   #glance{align-items:stretch;padding-top:clamp(64px,9vh,88px)}#glance>.w{display:flex;flex-direction:column}#glance .bento{margin-block:auto}
   #work .st{justify-content:flex-start;padding-top:clamp(64px,9vh,88px)}#work .trk{margin-block:auto}
 }
+/* Inner pages: same rule for every full-screen section whose title comes first (not the first section, where the menu shows).
+   Title sits high; content keeps its size; spare space is shared between the gap under the title and the bottom. */
+@media(min-width:761px){
+  main:not(:has(#models)) section.fit:not(:first-child):has(>.w>h2:first-child),
+  main:not(:has(#models)) section.offices{justify-content:flex-start;padding-top:clamp(64px,9vh,88px)}
+  main:not(:has(#models)) section.fit:not(:first-child)>.w:has(>h2:first-child),
+  main:not(:has(#models)) section.offices>.w{flex:1;display:flex;flex-direction:column}
+  main:not(:has(#models)) section:not(:first-child)>.w>h2:first-child+:not(.sup),
+  main:not(:has(#models)) section:not(:first-child)>.w>h2:first-child+.sup+*{margin-top:auto}
+  main:not(:has(#models)) section.fit:not(:first-child)>.w:has(>h2:first-child)>:last-child,
+  main:not(:has(#models)) section.offices>.w>:last-child{margin-bottom:auto}
+}
