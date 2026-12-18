@@ -74,7 +74,7 @@ const icons = ['team', 'outcome', 'cobuild'];
 
 <style>
 .mdl{height:400vh;position:relative;z-index:1}
-.st{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:clamp(108px,15vh,140px) 0 clamp(36px,6vh,60px);gap:clamp(16px,3vh,28px)}
+.st{--x:calc((clamp(108px,15vh,140px) - clamp(64px,9vh,88px))/2);position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:clamp(64px,9vh,88px) 0 calc(clamp(36px,6vh,60px) + var(--x));gap:calc(clamp(16px,3vh,28px) + var(--x))}
 .top{display:flex;justify-content:space-between;align-items:end;gap:24px;width:100%}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:99px;background:rgba(255,255,255,.6);text-decoration:none;font-size:14px;font-weight:500;color:var(--ink2);box-shadow:0 0 0 1px #E0D6FB;transition:all .4s var(--ease)}
