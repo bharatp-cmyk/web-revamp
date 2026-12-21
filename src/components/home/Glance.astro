@@ -64,30 +64,30 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 </section>
 
 <style>
-.gl{position:relative;z-index:1;background:radial-gradient(120% 80% at 85% 0%,#1B2A6B 0%,#0B1533 55%);color:#fff;min-height:100svh;display:flex;align-items:center;padding:clamp(104px,13vh,128px) 0 clamp(28px,4vh,44px)}
+.gl{position:relative;z-index:1;background:#EAFAFE;color:var(--ink);min-height:100svh;display:flex;align-items:center;padding:clamp(104px,13vh,128px) 0 clamp(28px,4vh,44px)}
 .gl>.w{width:100%}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(16px,3vh,28px)}
-.gl h2{color:#fff}.gl h2 :global(em),.gl h2 :global(.ac>span){color:var(--cyan)}
-.gl .sup{color:#B9C3DD;margin:0}
+.gl h2{color:var(--ink)}
+.gl .sup{color:var(--ink2);margin:0}
 .bento{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr;grid-template-rows:auto auto;gap:14px}
-.b{position:relative;overflow:hidden;border-radius:22px;padding:clamp(14px,2.2vh,22px) 22px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;min-height:0}
-.k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8FA0C8}
-.b p{margin:0;color:#C9D0DE;font-size:15px}
-.num{font-size:clamp(34px,min(3.4vw,6vh),54px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#fff,#9FE9FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.name{grid-row:span 2;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end;padding-bottom:clamp(36px,16%,110px)!important}
+.b{position:relative;overflow:hidden;border-radius:22px;padding:clamp(14px,2.2vh,22px) 22px;background:#fff;box-shadow:0 0 0 1px #CFEFF8,0 10px 28px -18px rgba(11,21,51,.25);display:flex;flex-direction:column;gap:6px;min-height:0}
+.k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6B7591}
+.b p{margin:0;color:var(--ink2);font-size:15px}
+.num{font-size:clamp(34px,min(3.4vw,6vh),54px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#0B1533,#0751FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name{grid-row:span 2;color:#fff;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end;padding-bottom:clamp(36px,16%,110px)!important}
 .name b{font-size:clamp(40px,min(4.2vw,8vh),68px);letter-spacing:.06em;font-weight:600}
-.name .say{font:13px var(--mono);color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}
+.name .say{font:13px var(--mono);color:#CFE0FF}.name .k{color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}
 .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(36,216,255,.55),transparent 65%);animation:gl-pulse 5s ease-in-out infinite alternate}
 @keyframes gl-pulse{to{transform:scale(1.25) translate(-20px,20px)}}
 .tl{display:flex;margin-top:auto;gap:4px;align-items:flex-end;padding-top:20px}
-.tl i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.12);position:relative}
+.tl i{flex:1;height:6px;border-radius:3px;background:rgba(11,21,51,.1);position:relative}
 .tl i::after{content:'';position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,var(--cyan),#9966FF);background-size:700% 100%;background-position:calc(var(--k)*16.6%) 0;transform:scaleX(0);transform-origin:left;transition:transform .35s ease;transition-delay:calc(.4s + var(--k)*.18s)}
 .year.in .tl i::after{transform:scaleX(1)}
-.tl em{position:absolute;top:-17px;left:0;font:11px var(--mono);font-style:normal;color:#8FA0C8;opacity:0}
+.tl em{position:absolute;top:-17px;left:0;font:11px var(--mono);font-style:normal;color:#6B7591;opacity:0}
 .tl i:first-child em,.tl i:last-child em{opacity:1}.tl i:last-child em{left:auto;right:0}
 .faces{margin-top:auto;display:flex;align-items:center;padding-top:10px}
-.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #0B1533;margin-left:-10px}.faces img:first-child{margin-left:0}
-.faces span{width:40px;height:40px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;background:#24D8FF;color:#0B1533;font-weight:700;border:2px solid #0B1533}
+.faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px}.faces img:first-child{margin-left:0}
+.faces span{width:40px;height:40px;border-radius:50%;margin-left:-10px;display:grid;place-items:center;background:#24D8FF;color:#0B1533;font-weight:700;border:2px solid #fff}
 .map{grid-column:span 3;display:grid;grid-template-columns:minmax(230px,.3fr) 1fr;grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px)}
 .map>.k{grid-column:1;grid-row:1}.map>.row{grid-column:1;grid-row:2;align-self:start;flex-direction:column;align-items:flex-start;gap:8px}.map>.arcs{grid-column:2;grid-row:1 / span 2;align-self:stretch;max-height:none;min-height:0;height:clamp(170px,calc(100svh - 560px),380px)}
 .row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.row p{max-width:40ch}
@@ -95,22 +95,22 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .arcs{width:100%;flex:1;min-height:200px;margin-top:2px}
 @keyframes gl-dash{to{stroke-dashoffset:-20}}
 
-.world{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.12);stroke-width:.4}
-.land{stroke:#24D8FF;stroke-width:.9;fill:rgba(36,216,255,.16);stroke-linejoin:round}
+.world{fill:rgba(11,21,51,.06);stroke:rgba(11,21,51,.14);stroke-width:.4}
+.land{stroke:#0FB3DE;stroke-width:.9;fill:rgba(36,216,255,.16);stroke-linejoin:round}
 .usa{animation:gl-hit 3s infinite}.aus{animation:gl-hit 3s infinite 1.5s}.ind{animation:gl-send 1.5s infinite}
 @keyframes gl-hit{0%,86%{fill:rgba(36,216,255,.16);filter:none}94%{fill:rgba(36,216,255,.45);filter:drop-shadow(0 0 10px rgba(36,216,255,.9))}100%{fill:rgba(36,216,255,.16)}}
 @keyframes gl-send{0%{fill:rgba(153,102,255,.4);filter:drop-shadow(0 0 8px rgba(153,102,255,.8))}40%,100%{fill:rgba(36,216,255,.16);filter:none}}
-.rt{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1;stroke-dasharray:2 4}
-.ct{fill:#E3E9F7;font:600 9px var(--font);paint-order:stroke;stroke:#0E1A45;stroke-width:4px}
-.mv{fill:#fff;filter:drop-shadow(0 0 6px #24D8FF)}
-.pl{fill:rgba(36,216,255,.15);animation:gl-ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.pin{fill:#24D8FF}
+.rt{fill:none;stroke:rgba(7,81,255,.5);stroke-width:1;stroke-dasharray:2 4}
+.ct{fill:#0B1533;font:600 9px var(--font);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.mv{fill:#0751FF;filter:drop-shadow(0 0 6px #24D8FF)}
+.pl{fill:rgba(36,216,255,.15);animation:gl-ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}.pin{fill:#0751FF}
 @keyframes gl-ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
-.cities{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#C9D0DE}
+.cities{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2)}
 .cities li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px;vertical-align:middle}
 .sec4{grid-column:4;grid-row:1}
 .name{grid-column:1;grid-row:1 / span 2}.year{grid-column:2;grid-row:1}.team{grid-column:3;grid-row:1}.map{grid-column:2 / span 3;grid-row:2}
 .ics{margin-top:auto;display:flex;gap:8px;padding-top:10px}
-.ics span{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .4s var(--ease)}
+.ics span{width:40px;height:40px;border-radius:12px;background:#EEF4FF;display:grid;place-items:center;transition:transform .4s var(--ease)}
 .ics span:hover{transform:translateY(-4px)}
 .hr{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
 .more{display:inline-flex;align-items:center;gap:8px;color:#0B1533;background:var(--cyan);font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:99px;transition:transform .3s var(--ease)}

@@ -826,10 +826,10 @@ html, body { overflow-x: clip; }
 
 /* v2: application screen */
 .dvt-app { background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 2px 4px rgba(24,32,47,.04), 0 40px 80px -40px rgba(31,92,240,.45); }
-.dvt-app-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #18202f; }
+.dvt-app-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #0751FF; }
 .dvt-app-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff6b5f; }
 .dvt-app-bar i:nth-child(2) { background: #ffbe3d; } .dvt-app-bar i:nth-child(3) { background: #3fc66b; }
-.dvt-app-bar span { margin-left: 10px; font-size: calc(0.76rem * var(--fsb)); color: #c9d2e6; background: rgba(255,255,255,.08); padding: 3px 12px; border-radius: 999px; }
+.dvt-app-bar span { margin-left: 10px; font-size: calc(0.76rem * var(--fsb)); color: #fff; background: rgba(255,255,255,.18); padding: 3px 12px; border-radius: 999px; }
 .dvt-app-body { display: grid; grid-template-columns: 52px 1fr; }
 .dvt-app-nav { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; background: var(--tint); border-right: 1px solid var(--line); }
 .dvt-app-nav span { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
@@ -1374,4 +1374,33 @@ html, body { overflow-x: clip; }
 .dvt .dvt-cta{background:linear-gradient(135deg,#6F9BFF 0%,#2F6BF5 50%,#7B5CF0 100%)}
 .dvt .dvt-cta h2{color:#fff}
 .dvt .dvt-cta .dvt-btn{background:#fff;color:var(--blue);box-shadow:0 14px 28px -14px rgba(11,21,51,.5)}.dvt .dvt-cta .dvt-btn:hover{background:var(--ink);color:#fff}
+/* ── Light mode: the challenge section uses the violet tint instead of a dark background ── */
+.dvt .dvt-section--dark{background:radial-gradient(800px 420px at 50% 0%,rgba(7,81,255,.08),transparent 70%),#F3EFFF}
+.dvt .dvt-section--dark h2,.dvt .dvt-section--dark .dvt-h2{color:var(--ink)}
+.dvt .dvt-section--dark .dvt-lede{color:var(--text)}
+.dvt .dvt-story{background:#fff;border:1px solid #E3DAFB;box-shadow:0 18px 40px -30px rgba(11,21,51,.35)}
+.dvt .dvt-story-step small{color:var(--blue)}
+.dvt .dvt-story-step h3{color:var(--ink)}
+.dvt .dvt-story-arrow{color:#B9A6EE}
+.dvt .dvt-story-note{color:var(--muted)}
+.dvt .dvt-day{background:#F2F6FF;border-color:#DCE5F7;color:var(--text)}
+.dvt .dvt-day.is-absent{background:#FFEDE3;border-color:#FFB48A;color:#C2410C}
+.dvt .dvt-anim .dvt-story .dvt-day.is-absent{background:#F2F6FF;border-color:#DCE5F7;color:var(--text)}
+.dvt .dvt-anim .dvt-story.is-in .dvt-day.is-absent{animation-name:dvt-absent-l}
+@keyframes dvt-absent-l{to{background:#FFEDE3;border-color:#FFB48A;color:#C2410C}}
+.dvt .dvt-ship span{color:var(--ink);background:#EEF4FF;border-color:#C9D7F5}
+.dvt .dvt-ship::before{border-top-color:#AFC3F2}
+.dvt .dvt-ship i,.dvt .dvt-wards i{background:var(--blue)}
+.dvt .dvt-wards span{color:var(--ink);border-color:#AFC3F2}
+.dvt .dvt-xl span{background:#F2F6FF;color:var(--ink)}
+.dvt .dvt-xl .is-bad span:last-child{background:#FFEDE3;color:#C2410C}
+.dvt .dvt-problem{border-left-color:#E3DAFB}
+.dvt .dvt-problem + .dvt-problem{border-top-color:#E3DAFB}
+.dvt .dvt-problem .dvt-ico{background:#fff;color:var(--blue);border-color:#E3DAFB}
+.dvt .dvt-problem-num{color:var(--blue)}
+.dvt .dvt-problem h3{color:var(--ink)}
+.dvt .dvt-problem p{color:var(--text)}
+.dvt .dvt-tag{color:var(--ink);border-color:#D6CBF5;background:#fff}
+.dvt .dvt-goal{box-shadow:0 0 0 1px #E3DAFB,0 30px 60px -36px rgba(11,21,51,.3)}
+.dvt .dvt-cta .dvt-btn:hover{background:#EEF4FF;color:var(--blue)}
 </style>

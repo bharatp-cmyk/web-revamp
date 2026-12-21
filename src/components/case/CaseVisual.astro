@@ -78,45 +78,45 @@ const bars = [62, 80, 45, 90, 70, 55, 85];
 </div>
 
 <style>
-.cv{position:relative;aspect-ratio:4/3;border-radius:28px;background:linear-gradient(160deg,#0B1533,#13235a);overflow:hidden;box-shadow:0 40px 80px -40px rgba(7,81,255,.55)}
-.cv::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 20%,rgba(36,216,255,.35),transparent 45%),radial-gradient(circle at 80% 80%,rgba(153,102,255,.35),transparent 45%);animation:drift 12s ease-in-out infinite alternate}
+.cv{position:relative;aspect-ratio:4/3;border-radius:28px;background:linear-gradient(160deg,#EEF4FF,#F3EFFF);overflow:hidden;box-shadow:0 0 0 1px #DCE5F7,0 40px 80px -48px rgba(7,81,255,.4)}
+.cv::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 20%,rgba(36,216,255,.22),transparent 45%),radial-gradient(circle at 80% 80%,rgba(153,102,255,.2),transparent 45%);animation:drift 12s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(6%,-4%)}}
 svg{position:relative;width:100%;height:100%}
-.ill{position:absolute;right:14px;bottom:12px;font:11px var(--mono);color:#8FA6D8;letter-spacing:.02em}
-.lbl{fill:#C9D6F5;font:13px var(--font)}
-.trk{fill:none;stroke:rgba(255,255,255,.1);stroke-width:18}
+.ill{position:absolute;right:14px;bottom:12px;font:11px var(--mono);color:#6B7591;letter-spacing:.02em}
+.lbl{fill:#0B1533;font:13px var(--font)}
+.trk{fill:none;stroke:rgba(11,21,51,.08);stroke-width:18}
 .arc{fill:none;stroke:url(#none);stroke:#24D8FF;stroke-width:18;stroke-linecap:round;stroke-dasharray:70 100;transform:rotate(130deg);transform-origin:200px 170px;animation:arc 4s ease-in-out infinite alternate}
 @keyframes arc{from{stroke-dasharray:20 100}to{stroke-dasharray:62 100}}
-.needle{transform-origin:200px 170px;animation:needle 4s ease-in-out infinite alternate}.needle line{stroke:#fff;stroke-width:4;stroke-linecap:round}.needle circle{fill:#fff}
+.needle{transform-origin:200px 170px;animation:needle 4s ease-in-out infinite alternate}.needle line{stroke:#0751FF;stroke-width:4;stroke-linecap:round}.needle circle{fill:#0751FF}
 @keyframes needle{from{transform:rotate(-80deg)}to{transform:rotate(40deg)}}
 .blip{fill:#9966FF;animation:blip 2.4s ease-in-out infinite}@keyframes blip{50%{fill:#24D8FF;transform:translateY(-6px)}}
-.lane{fill:rgba(255,255,255,.08)}.bar{fill:#24D8FF;transform-box:fill-box;transform-origin:left;animation:grow 3s ease-in-out infinite alternate}
+.lane{fill:rgba(11,21,51,.07)}.bar{fill:#24D8FF;transform-box:fill-box;transform-origin:left;animation:grow 3s ease-in-out infinite alternate}
 @keyframes grow{from{transform:scaleX(.35);fill:#0751FF}to{transform:scaleX(1);fill:#24D8FF}}
 .now{stroke:#9966FF;stroke-width:2;stroke-dasharray:4 4;animation:now 6s linear infinite}@keyframes now{to{transform:translateX(260px)}}
-.src,.dst{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.25)}.core{fill:#0751FF;animation:pulse 2.4s ease-in-out infinite}
+.src,.dst{fill:#fff;stroke:#C9D7F5}.core{fill:#0751FF;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{fill:#2a6bff}}
-.wire{fill:none;stroke:rgba(36,216,255,.45);stroke-width:2;stroke-dasharray:4 6}.pkt{fill:#24D8FF}
-.base{fill:none;stroke:rgba(255,255,255,.25);stroke-width:2}.live{fill:none;stroke:#24D8FF;stroke-width:3;stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
+.wire{fill:none;stroke:rgba(7,81,255,.4);stroke-width:2;stroke-dasharray:4 6}.pkt{fill:#0751FF}
+.base{fill:none;stroke:rgba(11,21,51,.2);stroke-width:2}.live{fill:none;stroke:#0751FF;stroke-width:3;stroke-dasharray:100;animation:draw 4s ease-in-out infinite}
 @keyframes draw{from{stroke-dashoffset:100}60%,to{stroke-dashoffset:0}}
 .hot{fill:#ff6b8a}.ring{fill:none;stroke:#ff6b8a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}
 @keyframes ring{to{transform:scale(3);opacity:0}}
 .band{fill:rgba(255,107,138,.12);stroke:rgba(255,107,138,.4)}
-.grid{stroke:rgba(255,255,255,.06)}.fence{fill:rgba(36,216,255,.06);stroke:#24D8FF;stroke-dasharray:6 6;animation:spin 30s linear infinite;transform-origin:210px 150px}
+.grid{stroke:rgba(11,21,51,.06)}.fence{fill:rgba(36,216,255,.1);stroke:#0FB3DE;stroke-dasharray:6 6;animation:spin 30s linear infinite;transform-origin:210px 150px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.dev{fill:#fff;animation:blip 3s ease-in-out infinite}.mover{fill:#ff6b8a}
+.dev{fill:#0751FF;animation:blip 3s ease-in-out infinite}.mover{fill:#ff6b8a}
 .chat{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px}
 .b{max-width:80%;padding:14px 18px;border-radius:18px;font-size:15px;line-height:1.4}
 .q{align-self:flex-end;background:#0751FF;color:#fff;border-bottom-right-radius:4px;animation:in .6s var(--ease) both}
-.a{align-self:flex-start;background:rgba(255,255,255,.1);color:#E6ECFA;border-bottom-left-radius:4px;animation:in .6s .6s var(--ease) both;position:relative;min-height:48px;min-width:200px}
-.dots{display:flex;gap:5px;animation:hide 0s 2.4s forwards}.dots i{width:7px;height:7px;border-radius:50%;background:#8FA6D8;animation:blip 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+.a{align-self:flex-start;background:#fff;color:var(--ink);box-shadow:0 0 0 1px #DCE5F7;border-bottom-left-radius:4px;animation:in .6s .6s var(--ease) both;position:relative;min-height:48px;min-width:200px}
+.dots{display:flex;gap:5px;animation:hide 0s 2.4s forwards}.dots i{width:7px;height:7px;border-radius:50%;background:#8A93A8;animation:blip 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 .ans{opacity:0;animation:show .5s 2.4s forwards;display:block}
-.src{display:flex;gap:8px;animation:in .6s 2.9s var(--ease) both}.src span{font:12px var(--mono);color:#24D8FF;border:1px solid rgba(36,216,255,.4);padding:4px 10px;border-radius:99px}
+.src{display:flex;gap:8px;animation:in .6s 2.9s var(--ease) both}.src span{font:12px var(--mono);color:#0751FF;background:#fff;border:1px solid rgba(7,81,255,.3);padding:4px 10px;border-radius:99px}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}@keyframes hide{to{display:none}}@keyframes show{to{opacity:1}}
-.card{fill:rgba(255,255,255,.08)}.shirt{fill:none;stroke:#C9D6F5;stroke-width:2}
+.card{fill:#fff}.shirt{fill:none;stroke:#6F8FE0;stroke-width:2}
 .scanline{fill:#24D8FF;opacity:.8;animation:scan 2.4s ease-in-out infinite alternate}@keyframes scan{to{transform:translateY(234px)}}
-.tagg{opacity:0;animation:tag 4.8s ease-in-out infinite}.tagg rect{fill:rgba(36,216,255,.15);stroke:#24D8FF}
+.tagg{opacity:0;animation:tag 4.8s ease-in-out infinite}.tagg rect{fill:#E3F8FD;stroke:#0FB3DE}
 @keyframes tag{10%,80%{opacity:1}100%{opacity:0}}
-.fab{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.2)}.piece{fill:rgba(36,216,255,.25);stroke:#24D8FF;opacity:0;animation:place 4s ease-in-out infinite}
+.fab{fill:rgba(255,255,255,.7);stroke:#C9D7F5}.piece{fill:rgba(36,216,255,.25);stroke:#0FB3DE;opacity:0;animation:place 4s ease-in-out infinite}
 @keyframes place{0%{opacity:0;transform:translateY(-10px)}20%,85%{opacity:1;transform:none}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.cv *{animation:none!important}}
 </style>

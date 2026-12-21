@@ -25,7 +25,7 @@ const { dark = true, topics = false } = Astro.props;
 .tp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tp button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--mist);color:var(--ink);cursor:pointer;transition:background .25s}
 .dark .tp button{background:rgba(255,255,255,.07);color:#E6EAF2}.dark .tp button:hover{background:rgba(255,255,255,.14)}
-.tp button[aria-pressed=true]{background:var(--ink);color:#fff}.dark .tp button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tp button[aria-pressed=true]{background:var(--blue);color:#fff}.dark .tp button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .fields input,.fields textarea{font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);width:100%}
 .dark .fields input,.dark .fields textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff}

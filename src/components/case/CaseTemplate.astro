@@ -149,7 +149,7 @@ const others = (await getCollection('case-studies', ({ data, id }) => id !== c.i
 .hs b{display:block;font-size:clamp(24px,2.3vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hs span{display:block;font-size:13px;color:var(--ink2);max-width:22ch;margin-top:4px}
 .bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(20px,3.5vh,32px)}
-.cover{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/10;max-height:calc(100svh - 220px);box-shadow:0 40px 80px -40px rgba(7,81,255,.45),0 0 0 1px #D3DFF6;background:#0B1533}
+.cover{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/10;max-height:calc(100svh - 220px);box-shadow:0 40px 80px -40px rgba(7,81,255,.45),0 0 0 1px #D3DFF6;background:#EEF4FF}
 .cover img{width:100%;height:100%;object-fit:cover;display:block;animation:cs-kb 18s ease-in-out infinite alternate}
 @keyframes cs-kb{to{transform:scale(1.06)}}
 .cover :global(.cv){height:100%;aspect-ratio:auto!important;border-radius:0!important}
@@ -174,16 +174,16 @@ const others = (await getCollection('case-studies', ({ data, id }) => id !== c.i
 .ladder .nd:last-child::after{display:none}
 
 /* 3 · why (dark section) */
-.dark{background:var(--ink);color:#fff}
-.dark h2{color:#fff}.dark .sup{color:#B7C2DA}
+.dark{background:#F3EFFF;color:var(--ink)}
+.dark h2{color:var(--ink)}.dark .sup{color:var(--ink2)}
 .story{list-style:none;padding:0;margin:clamp(22px,4vh,40px) 0 clamp(14px,2.4vh,22px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
 .story::before{content:"";position:absolute;left:22px;right:22px;top:20px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));opacity:.5}
 .story li{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start;transition-delay:calc(var(--i)*.2s)!important}
-.story .dot{flex:none;position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--cyan);display:grid;place-items:center;font-weight:500;color:var(--cyan)}
-.story p{margin:0;color:#DCE3F2;font-size:15px;max-width:34ch}
+.story .dot{flex:none;position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--blue);display:grid;place-items:center;font-weight:500;color:var(--blue)}
+.story p{margin:0;color:var(--ink2);font-size:15px;max-width:34ch}
 .probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.prob{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:clamp(16px,1.8vw,22px);transition-delay:calc(.2s + var(--i)*.12s)!important}
-.prob h3{font-size:clamp(17px,1.3vw,19px);margin:12px 0 6px;color:#fff}.prob p{margin:0;color:#B7C2DA;font-size:15px}
+.prob{background:#fff;border:1px solid #E3DAFB;border-radius:20px;padding:clamp(16px,1.8vw,22px);transition-delay:calc(.2s + var(--i)*.12s)!important}
+.prob h3{font-size:clamp(17px,1.3vw,19px);margin:12px 0 6px;color:var(--ink)}.prob p{margin:0;color:var(--ink2);font-size:15px}
 .obj{margin-top:14px;display:flex;align-items:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap;border-radius:20px;padding:clamp(14px,1.8vw,20px) clamp(18px,2vw,26px);background:linear-gradient(120deg,#3F6BFF 0%,#5B5CF2 55%,#8A5CF6 100%)}
 .obj b{font-size:16px;font-weight:600;white-space:nowrap}
 .obj ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -235,12 +235,12 @@ const others = (await getCollection('case-studies', ({ data, id }) => id !== c.i
 .cta::before{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:cs-shine 6s ease-in-out infinite;pointer-events:none}
 @keyframes cs-shine{0%,60%{left:-60%}100%{left:130%}}
 .cta h2{color:#fff;font-size:clamp(26px,2.8vw,42px);max-width:22ch}.cta p{margin:12px 0 0;color:rgba(255,255,255,.9);font-size:clamp(16px,1.25vw,19px);max-width:52ch}
-.btn.wh{background:#fff;color:var(--blue)}.btn.wh:hover{background:var(--ink);color:#fff}
+.btn.wh{background:#fff;color:var(--blue)}.btn.wh:hover{background:#EEF4FF;color:var(--blue)}
 .mh{font-size:clamp(20px,1.6vw,24px);margin:clamp(28px,5vh,48px) 0 16px}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .mc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #D3DFF6;transition:transform .4s var(--ease),box-shadow .4s}
 .mc:hover{transform:translateY(-5px);box-shadow:0 0 0 1px #A9C2F5,0 26px 50px -30px rgba(7,81,255,.4)}.mc:hover .arr{transform:translateX(4px)}
-.im{height:clamp(110px,17vh,170px);background:#0B1533;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;display:block}
+.im{height:clamp(110px,17vh,170px);background:#EEF4FF;overflow:hidden}.im img{width:100%;height:100%;object-fit:cover;display:block}
 .im :global(.cv){height:100%;aspect-ratio:auto!important;border-radius:0!important}
 .mb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tg{font-size:13px;font-weight:500;color:var(--blue)}.mb h4{font-size:17px;line-height:1.3;margin:0}.rm{margin-top:auto;padding-top:6px;font-weight:500;color:var(--blue);font-size:15px}
