@@ -115,7 +115,20 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .hr{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
 .more{display:inline-flex;align-items:center;gap:8px;color:#0B1533;background:var(--cyan);font-weight:600;font-size:15px;text-decoration:none;padding:10px 18px;border-radius:99px;transition:transform .3s var(--ease)}
 .more:hover{transform:translateY(-2px)}
-@media(min-width:1101px){.noname{grid-template-columns:1fr 1fr 1.2fr}.noname .year{grid-column:1}.noname .team{grid-column:2}.noname .sec4{grid-column:3}.noname .map{grid-column:1 / span 3}}
+/* About page (no name card): the three figure cards stack on the left, the map card fills the right with its text centred above the map */
+@media(min-width:1101px){
+  .noname{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:repeat(3,1fr)}
+  .noname .year{grid-column:1;grid-row:1}.noname .team{grid-column:1;grid-row:2}.noname .sec4{grid-column:1;grid-row:3}
+  .noname .map{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .noname .map>.row{width:100%;flex-direction:column;align-items:center;gap:6px;margin-top:clamp(4px,1.5vh,14px)}.noname .map>.row p{max-width:44ch;margin-inline:auto}
+  .noname .map>.arcs{flex:1 1 0;height:auto;min-height:200px;margin-top:clamp(8px,2vh,20px);overflow:visible;margin-bottom:12px}
+  .noname .b:not(.map){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(18px,2vw,28px);align-items:start}
+  .noname .b:not(.map)>.k{grid-column:1 / -1}
+  .noname .b:not(.map)>.num{grid-column:1;grid-row:2 / span 2;align-self:center}
+  .noname .b:not(.map)>p{grid-column:2;grid-row:2;align-self:end}
+  .noname .b:not(.map)>.tl,.noname .b:not(.map)>.faces,.noname .b:not(.map)>.ics{grid-column:2;grid-row:3;margin-top:0;align-self:start;padding-top:12px}
+  .noname .b.year>.tl{padding-top:26px}
+}
 @media(max-height:800px) and (min-width:761px){.tl{padding-top:16px}.b p{font-size:14px}.map>.arcs{height:clamp(150px,calc(100svh - 510px),280px)}.faces img,.faces span{width:34px;height:34px}.ics span{width:34px;height:34px}.hd{margin-bottom:12px}}
 @media(max-width:1100px){.bento{grid-template-columns:1fr 1fr}.name,.year,.team,.sec4,.map{grid-column:auto;grid-row:auto}.name,.map{grid-column:span 2}}
 @media(max-width:760px){.gl{margin:12px 10px;border-radius:28px}.hd{flex-direction:column;align-items:flex-start}.bento{grid-template-columns:1fr}.name,.map{grid-column:auto!important}.map{grid-template-columns:1fr}.map>.arcs{grid-column:1;grid-row:3;height:auto}}
