@@ -1,5 +1,8 @@
 ---
-// Tibil logo. wordColor sets the "tibil" letters; the loop keeps its brand colours.
-const { wordColor = '#0751ff', height = 30, label = 'Tibil' } = Astro.props;
+// Tibil logo: the loop, "tibil" and the tagline "Data. Decision. Action!" underneath (as on tibil.ai).
+// wordColor sets the "tibil" letters; tagColor the tagline; the loop keeps its brand colours.
+// height is the height of the whole logo; tagline={false} shows the loop and "tibil" only.
+const { wordColor = '#0751ff', tagColor = wordColor === '#ffffff' ? '#C9D0DE' : '#0B1533', height = 40, label = 'Tibil: Data. Decision. Action!', tagline = true } = Astro.props;
+const h = tagline ? 150.35 : 112;
 ---
-<svg viewBox="0 0 578 112" style={`height:${height}px;width:auto`} role="img" aria-label={label}><use href="#lm"/><use href="#lw" fill={wordColor}/></svg>
+<svg viewBox={`0 0 578 ${h}`} style={`height:${height}px;width:auto`} role="img" aria-label={label}><use href="#lm"/><use href="#lw" fill={wordColor}/>{tagline && <use href="#lt" fill={tagColor}/>}</svg>

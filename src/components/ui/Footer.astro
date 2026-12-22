@@ -28,12 +28,12 @@ const icons: Record<string, string> = {
       <ContactForm />
     </div>}
     <div class="fmid">
-      {!isHome && <div class="brand"><a href={url('/')} aria-label="Home"><Logo height={26} wordColor="#ffffff" /></a><div class="soc">{site.social.filter((x: any) => x.active !== false).map((x) => <a href={x.href} target="_blank" rel="noopener" aria-label={x.label}><svg viewBox="0 0 24 24" set:html={icons[x.label]} /></a>)}</div></div>}
+      {!isHome && <div class="brand"><a href={url('/')} aria-label="Home"><Logo height={36} wordColor="#ffffff" /></a><div class="soc">{site.social.filter((x: any) => x.active !== false).map((x) => <a href={x.href} target="_blank" rel="noopener" aria-label={x.label}><svg viewBox="0 0 24 24" set:html={icons[x.label]} /></a>)}</div></div>}
       <div><h4>Explore</h4><a href={url('/#how')}>Services</a><a href={url('/#solutions')}>Solutions</a><a href={url('/#work')}>Our work</a><a href={url('/#insights')}>Insights</a></div>
       <div><h4>Company</h4><a href={url('/about-us/')}>About</a><a href={url('/team-corner/')}>Team Updates</a><a href={url('/careers/')}>Careers</a><a href={url('/contact-us/')}>Contact</a></div>
       <div class="lt"><h4>Latest insight</h4>{latest && <a class="li" href={url(`/insights/${latest.id}/`)}><span>{latest.data.category}</span><b>{latest.data.title}</b></a>}</div>
     </div>
-    {isHome && <div class="big" aria-hidden="true"><svg viewBox="0 0 578 112"><defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="578" y2="0"><stop offset="0" stop-color="#1A2A5C"/><stop id="sw1" offset=".4" stop-color="#1A2A5C"/><stop id="sw2" offset=".5" stop-color="#24D8FF"/><stop id="sw3" offset=".6" stop-color="#1A2A5C"/><stop offset="1" stop-color="#1A2A5C"/></linearGradient></defs><use href="#lm"/><use href="#lw" fill="url(#sweep)"/></svg></div>}
+    {isHome && <div class="big" aria-hidden="true"><svg viewBox="0 0 578 151"><defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="578" y2="0"><stop offset="0" stop-color="#1A2A5C"/><stop id="sw1" offset=".4" stop-color="#1A2A5C"/><stop id="sw2" offset=".5" stop-color="#24D8FF"/><stop id="sw3" offset=".6" stop-color="#1A2A5C"/><stop offset="1" stop-color="#1A2A5C"/></linearGradient></defs><use href="#lm"/><use href="#lw" fill="url(#sweep)"/><use href="#lt" fill="url(#sweep)"/></svg></div>}
     <div class="legal"><span>© {new Date().getFullYear()} {site.name} · {site.tagline}</span><span class="lg"><a href={url('/privacy-policy/')}>Privacy policy</a><a href={url('/terms-of-use/')}>Terms of use</a><a href={url('/cookie-policy/')}>Cookie policy</a><a href={url('/accessibility/')}>Accessibility</a></span></div>
   </div>
 </footer>
