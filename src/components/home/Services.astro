@@ -1,6 +1,6 @@
 ---
 // 8 · SERVICES. Four services with a live scene for each. The tabs advance on their own; click one to stay on it.
-// Text: home.json → "services" (each service has its own button, "cta", shown in its card). Scenes are illustrative (no client data).
+// Text: home.json → "services". Scenes are illustrative (no client data).
 import home from '../../data/home.json';
 import { url, acc } from '../../scripts/url';
 import Icon from '../ui/Icon.astro';
@@ -18,6 +18,7 @@ const s = home.services;
           </button>
         ))}
       </div>
+      <div class="cta fade"><a class="btn mag" href={url(s.cta.href)}>{s.cta.label} <span class="arr">→</span></a></div>
     </div>
     <div class="stage">
       {s.items.map((it, i) => (
@@ -80,7 +81,7 @@ const s = home.services;
           <div class="info">
             <h3>{it.name}</h3><p>{it.text}</p>
             <ul>{it.points.map((pt) => <li>{pt}</li>)}</ul>
-            <div class="act"><a class="btn mag" href={url(it.cta.href)}>{it.cta.label} <span class="arr">→</span></a><a class="tl more" href={url(it.more)}>More on {it.name} <span class="arr">→</span></a></div>
+            <a class="tl more" href={url(it.more)}>More on {it.name} <span class="arr">→</span></a>
           </div>
         </div>
       ))}
@@ -169,6 +170,6 @@ const s = home.services;
 .lvl{font:600 13px var(--font);fill:#0B1533;text-anchor:middle;opacity:0;animation:sv-lvl 6s infinite}@keyframes sv-lvl{0%,46%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
 .phone{height:calc(100% - 4px)!important;width:auto!important;aspect-ratio:9/16}
 .ap{grid-template-columns:auto 1fr!important;height:100%;overflow:hidden}
-.info .act{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap;margin-top:clamp(4px,1vh,10px)}
+.info .more{grid-column:1/-1;margin-top:2px}
 .ai{padding-bottom:6px}
 </style>
