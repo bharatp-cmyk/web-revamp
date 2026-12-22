@@ -50,11 +50,4 @@ export const collections = {
       featured: z.boolean().default(false),
     }),
   }),
-  testimonials: defineCollection({
-    loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
-    schema: z.object({
-      name: z.string(), role: z.string(), organisation: z.string(), video: z.string().default(''),
-      quote: z.string(), date: z.coerce.date(), draft: z.boolean().default(true),
-    }),
-  }),
 };

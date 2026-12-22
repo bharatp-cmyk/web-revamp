@@ -23,8 +23,7 @@ Everything is plain files. Edit them in GitHub's web editor (press `.` on the re
 | Case studies | `src/content/case-studies/` (one `.md` file each) |
 | Solutions (by sector) | `src/content/solutions/` |
 | Insights / blog posts | `src/content/insights/` (the site shows the newest 3) |
-| Team's Corner posts (homepage section appears once there is a post) | `src/content/corner/`; internal submissions via `/contribute/` (not linked publicly) |
-| Client testimonials (not shown yet) | `src/content/testimonials/` |
+| Team Updates posts (homepage section appears once there is a post) | `src/content/corner/` |
 | Old tibil.ai address → new address | `src/data/redirects.json` |
 | Region-specific text (Australia, USA) | `"regional"` blocks in `src/data/home.json` |
 | Images | put files in `public/img/`, then reference them as `/img/name.jpg` |
@@ -34,8 +33,7 @@ Everything is plain files. Edit them in GitHub's web editor (press `.` on the re
 ## How publishing works
 
 - Any change to `main` rebuilds and publishes the site in a minute or two (**Actions** tab shows progress).
-- Contributions arrive as GitHub issues. Add the **approved** label and they're published automatically. See `docs/GATEKEEPER.md`.
-- Forms (contact and contribute) send to a Google Apps Script. See `apps-script/README.md`.
+- Forms (contact, assessment request, quick feedback) send to a Google Apps Script. See `apps-script/README.md`.
 
 ## Moving to the TibilAI organisation / tibil.ai
 
