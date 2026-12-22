@@ -4,7 +4,7 @@ category: "AI"
 author: "Tibil team"
 date: 2026-12-08
 summary: "Gartner expects more than 40% of agentic AI projects to be cancelled by the end of 2027. A practical test for which workflows actually need an agent, and which need something simpler."
-readMinutes: 5
+readMinutes: 3
 image: "/img/insights/rounds.svg"
 takeaways:
   - "Gartner predicts over 40% of agentic AI projects will be cancelled by the end of 2027."
@@ -12,38 +12,37 @@ takeaways:
   - "Use an agent only where the task needs planning across steps and systems, and keep a human in the loop."
 ---
 
-Agentic AI, meaning systems that plan and carry out multi-step tasks with some autonomy, is the most talked-about idea in enterprise technology right now. It is also where expectations are furthest ahead of results.
+Agentic AI is the most talked-about idea in enterprise technology, and the one where expectations run furthest ahead of results.
 
-In June 2025, Gartner predicted that more than 40% of agentic AI projects will be cancelled by the end of 2027, because of rising costs, unclear business value or inadequate risk controls. In a Gartner poll of more than 3,400 webinar attendees earlier that year, only 19% said their organisation had made significant investments in agentic AI.
+## What Is Happening
 
-The same research is optimistic about the long run. Gartner expects at least 15% of day-to-day work decisions to be made autonomously through agentic AI by 2028, up from almost none in 2024, and a third of enterprise software applications to include agentic AI by then.
+- **Many projects will be cancelled.** In June 2025, Gartner predicted that more than 40% of agentic AI projects will be cancelled by the end of 2027, because of rising costs, unclear value or weak risk controls.
+- **Few have invested seriously.** In a Gartner poll of more than 3,400 webinar attendees, only 19% said their organisation had made significant investments in agentic AI.
+- **Much of what is sold is not an agent.** Gartner calls it "agent washing": chatbots, assistants and robotic process automation relabelled as agents. It estimated only about 130 of the thousands of vendors claiming agentic capabilities offer the real thing.
+- **The long run still looks real.** Gartner expects at least 15% of day-to-day work decisions to be made autonomously through agentic AI by 2028, and a third of enterprise software applications to include it.
 
-So the question for most teams is not whether agents matter. It is which problems need one today.
+## How to Respond
 
-## Watch for agent-washing
+**First, check whether the task needs an agent at all.**
 
-Gartner also flagged "agent washing": vendors relabelling existing chatbots, assistants and robotic process automation as agents. It estimated that only about 130 of the thousands of vendors claiming agentic capabilities offer the real thing.
+- **Fixed steps, clear rules:** moving data, standard approvals, notifications. Use conventional automation: cheaper and easier to audit.
+- **One judgement, made well:** scoring a risk, classifying a document, forecasting demand. Use a focused model inside the existing workflow.
+- **Many steps, changing paths, several systems:** investigating an exception, preparing a case pack, triaging an incident. This is where an agent can earn its cost.
 
-A useful check when you evaluate a product: ask it to show a task where it chose its own next step based on what it found, across more than one system, and recovered when something failed. If every path was scripted in advance, it is automation. That may be exactly what you need, but it should be priced and governed as automation.
+**Test any product that claims to be an agent.** Ask it to show a task where it chose its own next step across more than one system and recovered when something failed. If every path was scripted, it is automation, and should be priced and governed as automation.
 
-## A simple test: does the task need an agent?
+**If you build one:**
 
-Most business tasks fall into one of three groups.
+- **Give it a narrow job.** Define what it may read, what it may change and when it must stop and ask.
+- **Keep a person on the decision that matters.** The agent gathers, drafts and recommends; people approve actions with financial, legal or customer impact.
+- **Log everything.** Every step, source and action should be traceable.
+- **Make the data reachable and trustworthy first.** Agents amplify whatever data they reach.
 
-- **Fixed steps, clear rules.** Moving data between systems, standard approvals, routine notifications. Conventional automation or a workflow tool is cheaper and easier to audit.
-- **One judgement, made well.** Scoring a risk, classifying a document, forecasting demand. A focused model inside the existing workflow usually wins.
-- **Many steps, changing paths, several systems.** Investigating an exception that needs evidence from three systems, preparing a case pack, triaging an incident. This is where an agent can earn its cost.
+## Why It Matters
 
-## If you do build one
-
-- **Give it a narrow job and clear limits.** Define what it may read, what it may change and when it must stop and ask.
-- **Keep a person on the decision that matters.** Let the agent gather, draft and recommend; let people approve actions with financial, legal or customer impact.
-- **Log everything.** Every step, source and action should be traceable, for audit and for improving the agent.
-- **Make the data reachable and trustworthy first.** Agents amplify whatever data they can reach. Gartner's separate prediction that organisations will abandon 60% of AI projects without AI-ready data applies here with extra force.
-
-## The takeaway
-
-Agentic AI will change how a lot of work gets done, but the projects that survive the next two years will be the ones matched to a real multi-step problem, built on reliable data and governed from the start. For everything else, a simpler tool is often the better answer.
+- **Agents amplify their data.** Gartner separately predicts that organisations will abandon 60% of AI projects without AI-ready data, and that applies to agents with extra force.
+- **The survivors will be well matched.** The projects that last will be tied to a real multi-step problem, built on reliable data and governed from the start.
+- **Simpler is often better.** For everything else, a simpler tool is the better answer, at a lower cost and risk.
 
 ## Sources
 

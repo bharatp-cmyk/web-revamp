@@ -1,0 +1,57 @@
+---
+// QUICK FEEDBACK, on every page: a small "Feedback" tab on the right edge opens a short form.
+// Nothing opens an email; answers go to the "Feedback" tab of the website Google Sheet (formEndpoint in site.json).
+import site from '../../data/site.json';
+---
+<button class="fbk" type="button" data-open="feedback" aria-haspopup="dialog">Feedback</button>
+<dialog class="dlg sm" id="fbDlg" aria-labelledby="fbT">
+  <form class="df" data-endpoint={site.formEndpoint} novalidate>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="step">
+      <h2 id="fbT">Quick Feedback.</h2>
+      <p class="lead">How is this page working for you?</p>
+      <fieldset class="rate"><legend class="vh">Your rating</legend>
+        {[['1', 'Poor'], ['2', 'Fair'], ['3', 'Good'], ['4', 'Very good'], ['5', 'Excellent']].map(([v, l]) => (
+          <label><input type="radio" name="rating" value={v} /><span><b>{v}</b>{l}</span></label>
+        ))}
+      </fieldset>
+      <label>What should we improve or fix?<textarea name="comment" rows="4"></textarea></label>
+      <label>Your email <span>(optional, if you would like a reply)</span><input name="email" type="email" autocomplete="email" /></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="ft"><button class="btn" type="submit">Send feedback <span class="arr">→</span></button><p class="msg" role="status"></p></div>
+    </div>
+    <div class="done" hidden>
+      <h2>Thank You.</h2>
+      <p class="lead">Your feedback has reached the team.</p>
+      <button class="btn o" type="button" data-close>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('#fbDlg').forEach((dlg) => {
+    const f = dlg.querySelector('form')!, msg = f.querySelector<HTMLElement>('.msg')!;
+    let opened = 0;
+    document.querySelectorAll('[data-open="feedback"]').forEach((b) => b.addEventListener('click', () => {
+      opened = Date.now(); f.querySelector<HTMLElement>('.step')!.hidden = false; f.querySelector<HTMLElement>('.done')!.hidden = true;
+      msg.textContent = ''; dlg.showModal();
+    }));
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f) as any) as Record<string, string>;
+      if (!d.rating && !d.comment?.trim()) { msg.textContent = 'Please choose a rating or write a comment.'; return; }
+      if (d.email && !/.+@.+\..+/.test(d.email)) { msg.textContent = 'Please check the email address.'; return; }
+      if (d.website || Date.now() - opened < 1500) return; // spam trap
+      if (!f.dataset.endpoint) { msg.textContent = 'This form is not connected yet (add formEndpoint in site.json).'; return; }
+      msg.textContent = 'Sending…';
+      try {
+        await fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'feedback', rating: d.rating || '', comment: d.comment || '', email: d.email || '',
+            page: location.pathname, screen: `${innerWidth}x${innerHeight}` }) });
+        f.reset(); f.querySelector<HTMLElement>('.step')!.hidden = true; f.querySelector<HTMLElement>('.done')!.hidden = false;
+      } catch { msg.textContent = 'Something went wrong. Please try again.'; }
+    });
+  });
+</script>

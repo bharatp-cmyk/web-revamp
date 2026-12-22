@@ -84,3 +84,37 @@ em.v,.sup em.v{color:#7A45F0}
   main:not(:has(#models)) section.fit:not(:first-child)>.w:has(>h2:first-child)>:last-child,
   main:not(:has(#models)) section.offices>.w>:last-child{margin-bottom:auto}
 }
+
+/* ── Pop-up forms (assessment request, quick feedback) ── */
+.dlg{border:0;padding:0;border-radius:24px;width:min(640px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:#fff;color:var(--ink);box-shadow:0 40px 90px -30px rgba(11,21,51,.45)}
+.dlg.sm{width:min(480px,calc(100vw - 32px))}
+.dlg::backdrop{background:rgba(238,244,255,.72);backdrop-filter:blur(6px)}
+.dlg[open]{animation:dlg-in .35s var(--ease)}
+@keyframes dlg-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.df{position:relative;padding:clamp(24px,4vw,40px)}
+.df h2{font-size:clamp(24px,2.2vw,32px);line-height:1.15;margin:0 0 8px;padding-right:40px}
+.df .lead{color:var(--ink2);margin:0 0 20px;font-size:16px}
+.df .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#EEF4FF;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.df .x:hover{background:var(--blue);color:#fff}
+.df .gr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.df .full{grid-column:1/-1}
+.df label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:0}
+.df label span{font-weight:400;color:var(--ink3)}
+.df input:not([type=radio]),.df textarea{font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border-radius:12px;border:1px solid #D9E2F2;background:#F8FAFE;resize:vertical}
+.df input:focus,.df textarea:focus{outline:2px solid var(--blue);outline-offset:0;background:#fff}
+.df .ft{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
+.df .msg{margin:0;font-size:14px;color:var(--ink2)}
+.df .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.df .done .btn{margin-top:8px}
+.df .rate{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.df .rate label{margin:0}.df .rate input{position:absolute;opacity:0;pointer-events:none}
+.df .rate span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;background:#F3F6FC;box-shadow:inset 0 0 0 1px #DFE6F3;font-size:12px;font-weight:400;color:var(--ink2);cursor:pointer;transition:background .2s,box-shadow .2s}
+.df .rate b{font-size:20px;font-weight:600;color:var(--ink)}
+.df .rate input:checked+span{background:#EEF4FF;box-shadow:inset 0 0 0 2px var(--blue)}.df .rate input:checked+span b{color:var(--blue)}
+.df .rate input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.df>.step>label{margin-bottom:14px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){.df .gr{grid-template-columns:1fr}}
+/* the Feedback tab on the right edge of every page */
+.fbk{position:fixed;right:0;bottom:clamp(96px,16vh,150px);z-index:56;transform:rotate(180deg);writing-mode:vertical-rl;border:0;border-radius:0 12px 12px 0;padding:16px 10px;background:linear-gradient(180deg,#0751FF,#4B2DCC);color:#fff;font:500 14px var(--font);letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px -12px rgba(7,81,255,.6);transition:padding .25s}
+.fbk:hover{padding-right:14px}
+@media print{.fbk{display:none}}

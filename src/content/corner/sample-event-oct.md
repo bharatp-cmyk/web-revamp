@@ -4,7 +4,7 @@ kind: "Event"
 author: "People and Culture"
 team: "Bengaluru"
 date: "2026-10-04"
-image: "/img/team/team-10.webp"
+image: "/img/team/team-9.webp"
 sample: true
 ---
 

@@ -12,27 +12,27 @@
     "clarity": ""
   },
   "nav": [
-  {
-    "label": "Services",
-    "href": "#how"
-  },
-  {
-    "label": "Solutions",
-    "href": "#solutions"
-  },
-  {
-    "label": "Our work",
-    "href": "#work"
-  },
-  {
-    "label": "About",
-    "href": "#glance"
-  },
-  {
-    "label": "Insights",
-    "href": "#insights"
-  }
-],
+    {
+      "label": "Services",
+      "href": "#how"
+    },
+    {
+      "label": "Solutions",
+      "href": "#solutions"
+    },
+    {
+      "label": "Our work",
+      "href": "#work"
+    },
+    {
+      "label": "About",
+      "href": "#glance"
+    },
+    {
+      "label": "Insights",
+      "href": "#insights"
+    }
+  ],
   "cta": {
     "label": "Talk to us",
     "href": "/contact-us/"
@@ -68,7 +68,9 @@
     },
     {
       "label": "Instagram",
-      "href": "https://www.instagram.com/tibilsolutions/"
+      "href": "https://www.instagram.com/tibilsolutions/",
+      "active": false,
+      "_note": "Set active to true (and check the address) once the Instagram account is live."
     }
   ],
   "regions": {

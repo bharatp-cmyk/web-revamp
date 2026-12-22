@@ -35,7 +35,9 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
       </article>
       <article class="b team fade">
         <span class="k">The team</span>
-        <b class="num">{st.people.prefix}<span class="cnt" data-to={st.people.value}>{st.people.value}</span></b>
+        {typeof st.people.value === 'number'
+          ? <b class="num">{st.people.prefix}<span class="cnt" data-to={st.people.value}>{st.people.value}</span></b>
+          : <b class="num wd">{st.people.value}</b>}
         <p>{st.people.label}</p>
         <div class="faces" aria-hidden="true">{[1, 4, 6, 9, 12].map((n) => <img src={url(`/img/team/team-${n}.webp`)} alt="" loading="lazy" />)}<span>+</span></div>
       </article>
@@ -74,6 +76,7 @@ const st = Object.fromEntries(g.stats.map((s: any) => [s.icon, s]));
 .k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6B7591}
 .b p{margin:0;color:var(--ink2);font-size:15px}
 .num{font-size:clamp(34px,min(3.4vw,6vh),54px);font-weight:600;letter-spacing:-.05em;line-height:1;background:linear-gradient(100deg,#0B1533,#0751FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num.wd{font-size:clamp(28px,min(2.6vw,4.8vh),42px);letter-spacing:-.03em;padding-bottom:.08em}
 .name{grid-row:span 2;color:#fff;background:linear-gradient(160deg,#0751FF,#4B2DCC);justify-content:flex-end;padding-bottom:clamp(36px,16%,110px)!important}
 .name b{font-size:clamp(40px,min(4.2vw,8vh),68px);letter-spacing:.06em;font-weight:600}
 .name .say{font:13px var(--mono);color:#CFE0FF}.name .k{color:#CFE0FF}.name p{font-size:clamp(17px,1.4vw,20px);color:#fff}

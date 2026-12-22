@@ -1,0 +1,59 @@
+---
+// SHORT ASSESSMENT REQUEST FORM, in a pop-up. Any link or button with data-open="assess" opens it.
+// It sends to the same Google Sheet as the contact form (Contact tab, topic "Data Maturity Assessment"),
+// so the same people get the email. The address is formEndpoint in src/data/site.json.
+import site from '../../data/site.json';
+---
+<dialog class="dlg" id="assessDlg" aria-labelledby="assessT">
+  <form class="df" data-endpoint={site.formEndpoint} novalidate>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <div class="step">
+      <h2 id="assessT">Book Your Assessment.</h2>
+      <p class="lead">Tell us who you are. We will reply within two working days to set up a first conversation.</p>
+      <div class="gr">
+        <label>Your name<input name="name" required autocomplete="name" /></label>
+        <label>Work email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Organisation<input name="organisation" required autocomplete="organization" /></label>
+        <label>Your role <span>(optional)</span><input name="role" autocomplete="organization-title" /></label>
+        <label class="full">What would you most like to understand? <span>(optional)</span><textarea name="message" rows="3"></textarea></label>
+      </div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="ft"><button class="btn" type="submit">Request the assessment <span class="arr">→</span></button><p class="msg" role="status"></p></div>
+    </div>
+    <div class="done" hidden>
+      <h2>Thank You.</h2>
+      <p class="lead">We have your request and will be in touch within two working days.</p>
+      <button class="btn o" type="button" data-close>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('#assessDlg').forEach((dlg) => {
+    const f = dlg.querySelector('form')!, msg = f.querySelector<HTMLElement>('.msg')!;
+    let opened = 0;
+    document.querySelectorAll('[data-open="assess"]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault(); opened = Date.now(); dlg.showModal();
+      f.querySelector<HTMLInputElement>('input[name=name]')?.focus();
+    }));
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f) as any) as Record<string, string>;
+      if (!d.name?.trim()) { msg.textContent = 'Please add your name.'; return; }
+      if (!/.+@.+\..+/.test(d.email || '')) { msg.textContent = 'Please add a valid work email.'; return; }
+      if (!d.organisation?.trim()) { msg.textContent = 'Please add your organisation.'; return; }
+      if (d.website || Date.now() - opened < 2500) return; // spam trap
+      if (!f.dataset.endpoint) { msg.textContent = 'This form is not connected yet (add formEndpoint in site.json).'; return; }
+      msg.textContent = 'Sending…';
+      try {
+        await fetch(f.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'contact', name: d.name, email: d.email, organisation: d.organisation,
+            topics: ['Data Maturity Assessment'], message: [d.role && `Role: ${d.role}`, d.message].filter(Boolean).join('\n\n'),
+            page: location.pathname, region: document.documentElement.dataset.region }) });
+        f.querySelector<HTMLElement>('.step')!.hidden = true; f.querySelector<HTMLElement>('.done')!.hidden = false;
+      } catch { msg.textContent = 'Something went wrong. Please try again.'; }
+    });
+  });
+</script>

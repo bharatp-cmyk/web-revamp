@@ -10,7 +10,9 @@ import ab from '../../data/about.json';
 import { url, acc } from '../../scripts/url';
 const a = home.about as any;
 const A = ab as any;
-const photos = [3, 8, 13, 4, 15, 10];
+const photos = [3, 8, 13, 4, 2, 5];
+// Team photos used in the Build With Us strip (10 and 15 show people eating, so they are left out)
+const strip = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16];
 ---
 <Base title="About" description="Tibil means good. Built in Bengaluru since 2009: data, AI and application engineering, accountable in India, the USA and Australia.">
 
@@ -43,23 +45,6 @@ const photos = [3, 8, 13, 4, 15, 10];
         <ol class="bel">{a.meaning.beliefs.map((b: string, i: number) => (
           <li class="fade" style={`transition-delay:${i * 120}ms`}><span class="bi"><Icon name={A.name.icons[i]} size={40} /></span><span>{b}</span></li>
         ))}</ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · WHAT WE SET OUT TO CHANGE -->
-  <section class="sec fit chg">
-    <div class="w">
-      <h2 class="rv" set:html={acc(A.change.title)} />
-      <div class="cols">
-        <span class="lbl from fade">{A.change.from}</span><span></span><span class="lbl to fade">{A.change.to}</span>
-        {A.change.pairs.map(([f, t]: string[], i: number) => (
-          <>
-            <div class="cf fade" style={`transition-delay:${i * 120}ms`}><i class="x">×</i>{f}</div>
-            <div class="arw" aria-hidden="true"><svg viewBox="0 0 80 20"><path d="M2 10 H74 M66 3 L76 10 L66 17" /></svg></div>
-            <div class="ct shine fade" style={`transition-delay:${i * 120 + 200}ms;--d:${i * .45}s`}><i class="ok">✓</i>{t}</div>
-          </>
-        ))}
       </div>
     </div>
   </section>
@@ -124,7 +109,7 @@ const photos = [3, 8, 13, 4, 15, 10];
   <section class="sec fit join">
     <div class="w jg">
       <div><h2 class="rv" set:html={acc(A.join.title)} /><p class="sup fade">{A.join.support}</p><a class="btn mag fade" href={url(A.join.cta.href)}>{A.join.cta.label} <span class="arr">→</span></a></div>
-      <div class="strip" aria-hidden="true"><div class="sq">{[...Array(16)].map((_, i) => <img src={url(`/img/team/team-${i + 1}.webp`)} alt="" loading="lazy" />)}{[...Array(16)].map((_, i) => <img src={url(`/img/team/team-${i + 1}.webp`)} alt="" loading="lazy" />)}</div></div>
+      <div class="strip" aria-hidden="true"><div class="sq">{[...strip, ...strip].map((n) => <img src={url(`/img/team/team-${n}.webp`)} alt="" loading="lazy" />)}</div></div>
     </div>
   </section>
 </Base>

@@ -161,14 +161,19 @@
    "text": "Partner apps, government records and open networks, connected for the people doing the work on the ground.",
    "links": [
     {
-     "label": "Public Programmes",
+     "label": "Livelihood Programmes",
      "href": "/solutions/public-programmes/",
-     "icon": "public"
+     "icon": "people"
     },
     {
-     "label": "Education Analytics",
+     "label": "Skilling Initiatives",
+     "href": "/solutions/public-programmes/",
+     "icon": "idea"
+    },
+    {
+     "label": "Primary Education Analytics",
      "href": "/case-studies/analytics-that-track-every-education-initiative/",
-     "icon": "pipes"
+     "icon": "chart"
     }
    ]
   }
@@ -303,10 +308,6 @@
     "alt": "The Tibil team"
    },
    {
-    "src": "/img/team/team-10.webp",
-    "alt": "The Tibil team"
-   },
-   {
     "src": "/img/team/team-11.webp",
     "alt": "The Tibil team"
    },
@@ -320,10 +321,6 @@
    },
    {
     "src": "/img/team/team-14.webp",
-    "alt": "The Tibil team"
-   },
-   {
-    "src": "/img/team/team-15.webp",
     "alt": "The Tibil team"
    },
    {
@@ -452,17 +449,13 @@
    ],
    [
     "2025",
-    "We deepened our commitment to AI as system-level change, not hype."
+    "We deepened our commitment to AI that is built into everyday work, not hype."
    ]
   ],
   "facts": [
    {
     "value": "2009",
     "label": "Building since"
-   },
-   {
-    "value": "~100",
-    "label": "Specialists"
    },
    {
     "value": "3",
@@ -591,9 +584,8 @@
     "icon": "insight"
    },
    {
-    "value": 100,
-    "prefix": "~",
-    "label": "Specialists: engineers, data scientists and designers.",
+    "value": "Specialists",
+    "label": "Engineers, data scientists and designers.",
     "icon": "people"
    },
    {

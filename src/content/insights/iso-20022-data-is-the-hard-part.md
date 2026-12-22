@@ -4,7 +4,7 @@ category: "Payments"
 author: "Tibil team"
 date: 2026-12-01
 summary: "Cross-border payments moved to ISO 20022 in November 2025, but most messages still carry free-text addresses. What the structured address deadline means for banks, payment firms and their corporate clients."
-readMinutes: 5
+readMinutes: 3
 image: "/img/insights/iso.svg"
 takeaways:
   - "The MT/ISO 20022 coexistence period for cross-border payments ended on 22 November 2025."
@@ -12,38 +12,28 @@ takeaways:
   - "Address data sits with clients and channels, so fixing it is a data project, not a message-format project."
 ---
 
-On 22 November 2025, the coexistence period between the old MT messages and ISO 20022 ended for cross-border payment instructions on Swift. By Swift's account, the community reached about 97% adoption around that weekend. On paper, the migration is done.
+Cross-border payments now run on ISO 20022. The format was the easy part; the value depends on the data inside the messages.
 
-In practice, the format was the easy part. The real value of ISO 20022 is rich, structured data: names, addresses, purposes and references in defined fields that machines can read. That data is only as good as what goes into the fields.
+## What Is Happening
 
-## The address problem
+- **The migration is done on paper.** On 22 November 2025, the coexistence period between MT messages and ISO 20022 ended for cross-border payment instructions on Swift, with about 97% adoption by Swift's account.
+- **Most addresses are still free text.** In April 2026, 61.2% of payments carried unstructured debtor addresses and 62.9% unstructured creditor addresses.
+- **The address deadline has moved, not gone.** The removal of fully unstructured addresses was planned for 14 November 2026. In August 2026 Swift agreed to extend it and to consult the industry on new timing.
+- **Other dates stand.** Other parts of Standards Release 2026 are confirmed for 12 June 2027, and November 2027 remains the end of life for remaining MT messages.
 
-The clearest example is postal addresses. ISO 20022 can carry an address as structured fields (street, building number, postcode, town, country), as a "hybrid" with at least town and country structured, or as free-text lines. Swift says structured data supports more straight-through processing, more effective compliance screening and more transparency across the payment chain.
+## How to Respond
 
-Swift's own data shows how far there is to go. In April 2026, 61.2% of payments carried unstructured debtor addresses and 62.9% unstructured creditor addresses.
-
-The removal of fully unstructured addresses was planned for 14 November 2026. In August 2026, Swift accepted an industry request to extend that migration and said it would consult banks, central banks, market infrastructures and corporates on the new timing. Other parts of Standards Release 2026 were split out and are now confirmed for 12 June 2027. Separately, Swift has kept November 2027 as the end of life for remaining MT messages.
-
-## Why a delay is not a reprieve
-
-The extension changes the date, not the direction. When the new deadline arrives, payments with free-text-only addresses can be rejected or delayed along the chain. And the root cause is upstream of the bank's payment engine:
-
-- **Addresses are captured by channels and clients.** Online banking forms, corporate ERP files and onboarding systems decide what arrives.
-- **Corporates may need to change their own systems.** Firms that still send older formats will need to produce structured or hybrid addresses.
-- **The same customer often appears with several address versions** across products and systems, with no single owner of the "right" one.
-
-That makes this a data quality and data ownership problem, closer to a master data project than a messaging upgrade.
-
-## What to do now
-
-- **Measure first.** Find what share of your outgoing payments carry structured, hybrid and free-text addresses, by channel and by client segment.
-- **Fix at the source.** Change capture forms and file specifications so new data arrives structured, then clean the existing records.
-- **Use automation carefully.** Address parsing models can split free text into fields at scale, but low-confidence results should be reviewed, and the corrected data written back to the system of record.
+- **Measure first.** Find the share of outgoing payments with structured, hybrid and free-text addresses, by channel and client segment.
+- **Fix at the source.** Change capture forms and file specifications so new data arrives structured, then clean existing records.
+- **Use automation carefully.** Address parsing models can split free text into fields at scale; review low-confidence results and write corrections back to the system of record.
 - **Talk to corporate clients early.** Their file formats and ERP changes usually take longer than the bank's.
 
-## The takeaway
+## Why It Matters
 
-ISO 20022 gave payments a richer language. Using it well depends on data that is owned, structured and kept up to date across every system that touches a payment. The extra time is best spent fixing that data, not waiting for the next deadline.
+- **Free-text addresses will fail.** When the deadline arrives, payments with free-text-only addresses can be rejected or delayed along the chain.
+- **Structured data pays off.** Swift says it supports more straight-through processing, more effective compliance screening and more transparency.
+- **The cause sits upstream.** Channels, client ERP files and onboarding systems decide what arrives, and the same customer often has several address versions with no single owner.
+- **It is a data project.** That makes this closer to a master data project than a messaging upgrade, and the extra time is best spent fixing the data.
 
 ## Sources
 

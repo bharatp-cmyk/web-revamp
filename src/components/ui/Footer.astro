@@ -28,7 +28,7 @@ const icons: Record<string, string> = {
       <ContactForm />
     </div>}
     <div class="fmid">
-      {!isHome && <div class="brand"><a href={url('/')} aria-label="Home"><Logo height={26} wordColor="#ffffff" /></a><div class="soc">{site.social.map((x) => <a href={x.href} target="_blank" rel="noopener" aria-label={x.label}><svg viewBox="0 0 24 24" set:html={icons[x.label]} /></a>)}</div></div>}
+      {!isHome && <div class="brand"><a href={url('/')} aria-label="Home"><Logo height={26} wordColor="#ffffff" /></a><div class="soc">{site.social.filter((x: any) => x.active !== false).map((x) => <a href={x.href} target="_blank" rel="noopener" aria-label={x.label}><svg viewBox="0 0 24 24" set:html={icons[x.label]} /></a>)}</div></div>}
       <div><h4>Explore</h4><a href={url('/#how')}>Services</a><a href={url('/#solutions')}>Solutions</a><a href={url('/#work')}>Our work</a><a href={url('/#insights')}>Insights</a></div>
       <div><h4>Company</h4><a href={url('/about-us/')}>About</a><a href={url('/team-corner/')}>Team Updates</a><a href={url('/careers/')}>Careers</a><a href={url('/contact-us/')}>Contact</a></div>
       <div class="lt"><h4>Latest insight</h4>{latest && <a class="li" href={url(`/insights/${latest.id}/`)}><span>{latest.data.category}</span><b>{latest.data.title}</b></a>}</div>

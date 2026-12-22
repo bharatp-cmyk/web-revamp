@@ -4,6 +4,7 @@
 // Every section fits one screen on desktop: title and support stacked on the left, content below or beside.
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/ui/Icon.astro';
+import AssessmentForm from '../../../components/ui/AssessmentForm.astro';
 import home from '../../../data/home.json';
 import { url, acc } from '../../../scripts/url';
 
@@ -22,20 +23,20 @@ const R = 150, C = 210, ang = (k: number) => -Math.PI / 2 + k * Math.PI / 4;
 const poly = (v: number[]) => v.map((x, k) => `${C + Math.cos(ang(k)) * x * R / 5},${C + Math.sin(ang(k)) * x * R / 5}`).join(' ');
 
 const challenges = [
-  { icon: 'chart', t: 'Data You Cannot Fully Trust', d: 'Fragmented, inconsistent or poorly governed data means slow answers, and decisions made on instinct instead of evidence.' },
-  { icon: 'assess', t: 'No Clear Picture of Where You Stand', d: 'Without a fact-based view of maturity, it is hard to choose what to invest in, or how to reach AI that scales.' },
-  { icon: 'ai', t: 'AI Stuck at the Pilot', d: 'Pilots and one-off use cases with unclear value, because the data, operating model and governance underneath are weak.' },
+  { icon: 'chart', t: 'Data You Cannot Fully Trust', d: 'Scattered, inconsistent data means slow answers and decisions made on instinct.' },
+  { icon: 'assess', t: 'No Clear Picture of Where You Stand', d: 'Without a fact-based view, it is hard to choose what to invest in first.' },
+  { icon: 'ai', t: 'AI Stuck at the Pilot', d: 'Pilots with unclear value, because the data and governance underneath are weak.' },
 ];
 const phases = [
-  { t: 'Discover', d: 'We map your data landscape, the capabilities you have today and the business context around them.', o: 'A documented view of your data landscape' },
-  { t: 'Assess', d: 'We score each of the eight areas on a five-level scale and compare it with industry practice.', o: 'A scored maturity profile, benchmarked' },
-  { t: 'Recommend', d: 'We turn the gaps into prioritised initiatives, in sequence, with the people and resources each needs.', o: 'A report, a roadmap and what it takes' },
+  { t: 'Discover', d: 'We map your data, your systems and the decisions they support.', o: 'A view of your data landscape' },
+  { t: 'Assess', d: 'We score eight areas on a five-level scale against industry practice.', o: 'A benchmarked maturity score' },
+  { t: 'Recommend', d: 'We turn the gaps into a prioritised, phased plan.', o: 'A roadmap you can act on' },
 ];
 const levels = ['Nascent', 'Early Adoption', 'Foundational', 'Competitive', 'Differentiated'];
 const why = [
-  { icon: 'analyst', t: 'Led by Practitioners', d: 'Assessments are run by architects who have built and run production systems, not generalist consultants.' },
-  { icon: 'connect', t: 'The Whole System', d: 'We look at how data, models, people and processes work together, not at one tool or one silo.' },
-  { icon: 'cobuild', t: 'A Roadmap We Can Build', d: 'Every recommendation is grounded in engineering. When you are ready, the same team builds it with you.' },
+  { icon: 'analyst', t: 'Led by Practitioners', d: 'Run by architects who have built production systems.' },
+  { icon: 'connect', t: 'The Whole System', d: 'Data, models, people and processes, not one tool or silo.' },
+  { icon: 'cobuild', t: 'A Roadmap We Can Build', d: 'When you are ready, the same team builds it with you.' },
 ];
 ---
 <Base title="Data Maturity Assessment" description="Led by data and AI practitioners: we score your data foundations, analytics and AI readiness across eight areas on a five-level scale, then agree what to fix first.">
@@ -45,13 +46,13 @@ const why = [
     <div class="w g2">
       <div>
         <h1 class="rv" set:html={acc('Data Maturity Assessment.\n*Know Where You Stand.*')} />
-        <p class="sup fade">Led by data and AI practitioners, we score your data foundations, analytics and AI readiness, compare them with industry practice, and turn the gaps into a roadmap you can act on.</p>
+        <p class="sup fade">Practitioners score your data, analytics and AI readiness, then turn the gaps into a roadmap.</p>
         <ul class="kp fade">
           <li><b>8</b><span>Functional areas</span></li>
           <li><b>5</b><span>Level scorecard</span></li>
           <li><b>1</b><span>Prioritised roadmap</span></li>
         </ul>
-        <div class="bt fade"><a class="btn" href={url('/contact-us/')}>Book an assessment <span class="arr">→</span></a><a class="btn o" href="#how">How it runs</a></div>
+        <div class="bt fade"><a class="btn" href={url('/contact-us/')} data-open="assess">Book an assessment <span class="arr">→</span></a><a class="btn o" href="#how">How it runs</a></div>
       </div>
       <div class="rad fade" aria-hidden="true">
         <svg viewBox="0 0 420 420">
@@ -104,37 +105,10 @@ const why = [
     </div>
   </section>
 
-  <!-- 4 · EIGHT AREAS, FIVE LEVELS: a live scorecard -->
-  <section class="sec fit bg-blue dm-areas">
-    <div class="w g2b">
-      <div>
-        <h2 class="rv" set:html={acc('Eight Areas.\n*Five Levels.*')} />
-        <p class="sup fade">From strategy to the team that runs it, each area gets a score, a target and the gap between them.</p>
-        <ul class="key fade">
-          <li><i class="kn"></i><span><b>Today</b>Where the area stands now</span></li>
-          <li><i class="kt"></i><span><b>Target</b>Where it needs to be</span></li>
-          <li><i class="kg"></i><span><b>The gap</b>What the roadmap closes</span></li>
-        </ul>
-      </div>
-      <div class="board fade" aria-label="Sample scorecard">
-        <div class="bh"><span></span>{levels.map((l, i) => <span class={`lh q${i}`}><em>{i + 1}</em>{l}</span>)}</div>
-        {areas.map((a, k) => (
-          <div class="br" style={`--k:${k};--v:${now[k]};--t:${tgt[k]}`}>
-            <span class="an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.i} /></svg>{a.n}</span>
-            <span class="lane">
-              {[0, 1, 2, 3, 4].map(() => <i class="cell"></i>)}
-              <b class="gap"></b><i class="dn"></i><i class="dt"></i>
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · DELIVERABLES -->
-  <section class="sec fit bg-white dm-get">
+  <!-- 4 · WHAT YOU GET -->
+  <section class="sec fit bg-blue dm-get">
     <div class="w">
-      <h2 class="rv" set:html={acc('What You *Walk Away With*.')} />
+      <h2 class="rv" set:html={acc('What *You Get*.')} />
       <div class="bento">
         <article class="bx big shine fade">
           <div class="vz gauge" aria-hidden="true">
@@ -146,33 +120,33 @@ const why = [
             
           </div>
           <h3>Maturity Scorecard</h3>
-          <p>A five-level score for each area, compared with industry peers.</p>
+          <p>A five-level score for each area, against industry peers.</p>
         </article>
         <article class="bx fade">
           <div class="vi" aria-hidden="true"><Icon name="design" size={56} /></div>
           <h3>Target State Blueprint</h3>
-          <p>The levels to aim for, the technology and the organisation needed to get there.</p>
+          <p>The levels to aim for, and what it takes to get there.</p>
         </article>
         <article class="bx fade">
           <div class="vi" aria-hidden="true"><Icon name="outcome" size={56} /></div>
           <h3>Implementation Roadmap</h3>
-          <p>Prioritised initiatives in phases, with resources, risks and how success is measured.</p>
+          <p>Prioritised initiatives in phases, with how success is measured.</p>
         </article>
         <article class="bx fade">
           <div class="vi" aria-hidden="true"><Icon name="team" size={56} /></div>
           <h3>Executive Workshop</h3>
-          <p>A working session with leadership to agree priorities and settle the roadmap.</p>
+          <p>A session with leadership to agree priorities.</p>
         </article>
         <article class="bx fade">
           <div class="vi" aria-hidden="true"><Icon name="chart" size={56} /></div>
           <h3>Industry Benchmarking</h3>
-          <p>Where you stand against industry standards and peers, with good practice to follow.</p>
+          <p>Where you stand against peers, and good practice to follow.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6 · WHY TIBIL + PROOF -->
+  <!-- 5 · WHY TIBIL + PROOF (its button opens the assessment form) -->
   <section class="sec fit bg-cyan dm-why">
     <div class="w">
       <h2 class="rv" set:html={acc('Assessed by People *Who Build*.')} />
@@ -186,37 +160,17 @@ const why = [
           <span class="ct">Business process outsourcing · Global</span>
           <h3>A Five-Level Scorecard for a Global Outsourcing Company</h3>
           <ul>
-            <li>Found the reporting gaps holding back productivity across functions.</li>
-            <li>Scored every area on a five-level scale, benchmarked against global standards.</li>
-            <li>Agreed a roadmap to raise data maturity and improve analytics and decision-making.</li>
+            <li>Found the reporting gaps holding back productivity.</li>
+            <li>Scored every area, benchmarked against global standards.</li>
+            <li>Agreed a roadmap to raise data maturity.</li>
           </ul>
-          <a class="btn wh" href={url('/contact-us/')}>Know your assessment now <span class="arr">→</span></a>
+          <a class="btn wh" href={url('/contact-us/')} data-open="assess">Know your assessment now <span class="arr">→</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 7 · THE LOOP -->
-  <section class="sec fit dm-loop">
-    <div class="w">
-      <h2 class="fade lt">The First Step of the <span class="inf" role="img" aria-label="infinity"><svg viewBox="0 0 250 112" aria-hidden="true"><use href="#lm" /></svg></span> <em>Loop</em>.</h2>
-      <p class="sup fade">The assessment tells you where to start. The same team then builds it with you.</p>
-      <div class="lp">
-        {home.loop.steps.map((s, i) => (
-          <div class:list={['ls fade', { 'cur shine': i === 0 }]} style={`--i:${i}`}>
-            <Icon name={s.icon} size={48} />
-            <span class="nm">{s.name}</span>
-            <small>{s.text}</small>
-            {i === 0 && <i class="you">You are here</i>}
-          </div>
-        ))}
-      </div>
-      <div class="cta fade">
-        <p>Ready to see where your data stands?</p>
-        <a class="btn" href={url('/contact-us/')}>Book an assessment <span class="arr">→</span></a>
-      </div>
-    </div>
-  </section>
+  <AssessmentForm />
 </Base>
 
 <style>
@@ -301,7 +255,7 @@ li:nth-of-type(2) .out{border-color:var(--cyan)}li:nth-of-type(3) .out{border-co
 /* deliverables */
 .dm-get h2{margin-bottom:clamp(22px,4vh,40px)}
 .bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,minmax(min-content,1fr));gap:14px;min-height:clamp(360px,calc(100svh - 290px),560px)}
-.bx{position:relative;border-radius:24px;background:#F6F8FC;box-shadow:0 0 0 1px #E3EAF7;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.bx{position:relative;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E3EAF7;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:transform .4s,box-shadow .4s}
 .bx:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #C2D3F3,0 20px 40px -24px rgba(11,21,51,.3)}
 .bx.big{justify-content:flex-end;grid-row:span 2;background:linear-gradient(155deg,#7FA2FF 0%,#4D6EF7 48%,#7B5CF0 100%);color:#fff;box-shadow:0 30px 60px -36px rgba(7,81,255,.6)}
 .bx h3{font-size:clamp(18px,1.4vw,21px);font-weight:500;margin-top:12px}.bx.big h3{color:#fff;font-size:clamp(22px,1.9vw,28px)}

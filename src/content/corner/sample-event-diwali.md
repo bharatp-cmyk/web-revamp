@@ -5,7 +5,7 @@ author: "People and Culture"
 team: "Bengaluru"
 date: "2026-11-01"
 image: "/img/team/team-14.webp"
-images: ["/img/team/team-15.webp"]
+images: ["/img/team/team-12.webp"]
 tags: ["Celebration"]
 sample: true
 ---
