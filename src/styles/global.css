@@ -118,3 +118,4 @@ em.v,.sup em.v{color:#7A45F0}
 .fbk{position:fixed;right:0;bottom:clamp(96px,16vh,150px);z-index:56;transform:rotate(180deg);writing-mode:vertical-rl;border:0;border-radius:0 12px 12px 0;padding:16px 10px;background:linear-gradient(180deg,#0751FF,#4B2DCC);color:#fff;font:500 14px var(--font);letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 30px -12px rgba(7,81,255,.6);transition:padding .25s}
 .fbk:hover{padding-right:14px}
 @media print{.fbk{display:none}}
+@media(max-width:760px){.fbk{writing-mode:horizontal-tb;transform:none;right:12px;bottom:16px;border-radius:99px;padding:0 16px;height:40px;font-size:13px;background:linear-gradient(90deg,#0751FF,#4B2DCC)}.fbk:hover{padding-right:16px}}

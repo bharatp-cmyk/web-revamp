@@ -484,7 +484,11 @@
      "5-level scorecard",
      "A prioritised roadmap"
     ],
-    "more": "/services/data-maturity-assessment/"
+    "more": "/services/data-maturity-assessment/",
+    "cta": {
+     "label": "Book a data maturity assessment",
+     "href": "/contact-us/"
+    }
    },
    {
     "name": "Data Engineering",
@@ -495,7 +499,11 @@
      "Lakehouse platforms",
      "Quality checks at every stage"
     ],
-    "more": "/services/"
+    "more": "/services/",
+    "cta": {
+     "label": "Talk to us about data engineering",
+     "href": "/contact-us/"
+    }
    },
    {
     "name": "Artificial Intelligence",
@@ -506,7 +514,11 @@
      "Forecasting and optimisation",
      "Document and image understanding"
     ],
-    "more": "/services/"
+    "more": "/services/",
+    "cta": {
+     "label": "Talk to us about AI",
+     "href": "/contact-us/"
+    }
    },
    {
     "name": "Intelligent Applications",
@@ -517,13 +529,13 @@
      "Conversational analytics",
      "Run, monitor, improve"
     ],
-    "more": "/services/"
+    "more": "/services/",
+    "cta": {
+     "label": "Talk to us about intelligent apps",
+     "href": "/contact-us/"
+    }
    }
   ],
-  "cta": {
-   "label": "Book a data maturity assessment",
-   "href": "#contact"
-  },
   "link": {
    "label": "More on our services",
    "href": "/services/"
